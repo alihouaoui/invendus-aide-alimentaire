@@ -11,6 +11,8 @@
 - **Résultat** : AUC 0,88 (atteint), précision ×1,4 (non atteint) → **hypothèse rejetée**. Le modèle est bien calibré pour **compter** les magasins isolés, pas pour en désigner un à coup sûr.
 - **Options chiffrées sur 3 ans** (scénario central) : A. ne rien faire ; B. tournées vers les 200 magasins les plus isolés : **−1,7 M€** (rentable dans 19 % des scénarios) ; C. capacité de ramasse dans les 30 bassins de vie qui perdent le plus : **+15 M€** (rentable dans 66 % des scénarios, très incertain).
 
+**En ligne** : [carte interactive](https://alihouaoui.github.io/invendus-aide-alimentaire/carte.html) · [synthèse et simulateur](https://alihouaoui.github.io/invendus-aide-alimentaire/)
+
 Rendus :
 - `carte.html` : **carte interactive** (14 533 grandes surfaces colorées par probabilité d'isolement, distance OSM ou tonnes perdues ; lieux d'aide OSM et officiels ; filtres, seuil 5/10/15 km, indicateurs de la zone affichée, 30 bassins prioritaires cliquables) ;
 - `index.html` : synthèse (chiffres clés, vérification OSM vs réalité, hypothèse, simulateur des options, classements) ;
