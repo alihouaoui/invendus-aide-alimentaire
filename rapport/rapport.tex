@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,array,xcolor,eurosym,amsmath,enumitem,caption,float}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\definecolor{acc}{HTML}{2A5BD7}\definecolor{muted}{HTML}{6B6B70}\definecolor{bad}{HTML}{B3261E}\definecolor{good}{HTML}{1F7A4D}
+\titleformat{\section}{\large\bfseries\color{acc}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\input{chiffres.tex}
+\newcommand{\encadre}[1]{\par\smallskip\noindent\fcolorbox{acc}{acc!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\par\smallskip}
+\newcommand{\M}{\,M\euro{}}
+
+\begin{document}
+
+\begin{titlepage}
+\vspace*{2cm}
+{\color{muted}\small Epitech · D-DAT-904 « Data to Decision » · Document de travail pour l'équipe}\\[1.2cm]
+{\LARGE\bfseries Invendus des grandes surfaces :\\[4pt] le problème n'est pas la distance,\\[4pt] c'est la capacité de ramasse}\\[1cm]
+{\large Croiser les grandes surfaces, les lieux d'aide alimentaire et la pauvreté pour décider où investir}\\[2cm]
+\encadre{\textbf{Problématique.} Où les invendus alimentaires des grandes surfaces finissent-ils à la poubelle faute d'association pour les récupérer, et où le réseau d'aide alimentaire doit-il investir en priorité ?}
+\vfill
+{\small Équipe : [noms] \hfill Version du \today}\\[2pt]
+{\small\color{muted} Données publiques uniquement (INSEE, OpenStreetMap, annuaires départementaux et régionaux). Aucune donnée personnelle.}
+\end{titlepage}
+
+\section*{Résumé pour l'équipe}
+\begin{itemize}
+\item \textbf{La méthode « carte des déserts » ne marche pas.} Repérer avec OpenStreetMap (OSM) les magasins éloignés de toute association signale \textbf{\facteurOSM{} fois trop} de magasins isolés : sur les \nVerite{} magasins des trois territoires dotés d'un annuaire officiel, OSM en dit \osmDixVerite{} à plus de 10\,km, il n'y en a que \vraiDixVerite{}.
+\item \textbf{Peu de magasins sont vraiment isolés} : environ \textbf{\isolesNat{} grandes surfaces sur \nMagasins{}} sont à plus de 10\,km d'un point d'aide (OSM brut : \isolesOSMNat{}).
+\item \textbf{\pctPerduProche\,\% des invendus non récupérés le sont à moins de 10\,km d'une association.} Le frein est la capacité de ramasse (froid, bénévoles, véhicules), pas la géographie.
+\item \textbf{Hypothèse rejetée} : le modèle atteint une AUC de \aucLog{} en territoire jamais vu (objectif $\geq 0{,}80$ atteint), mais sa précision n'est que \ratioPrec{} fois celle de la règle OSM (objectif : 2 fois).
+\item \textbf{Décision} : renoncer aux tournées vers les magasins isolés (B, \netB\M{} sur 3 ans) ; tester le renforcement de capacité (C, +\netC\M{}, rentable dans \pC\,\% des scénarios) dans \textbf{3 bassins pilotes} avant de l'étendre.
+\end{itemize}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Contexte et problématique}
+
+\subsection{Le cadre légal}
+Depuis la loi Garot du 11 février 2016, toute surface de vente alimentaire de plus de 400\,m\textsuperscript{2} doit proposer une convention de don de ses invendus encore consommables à une association d'aide alimentaire habilitée. La loi impose de \emph{proposer} une convention, pas de donner une quantité. Elle fixe une hiérarchie : prévention, puis don, puis alimentation animale, puis valorisation (compost, méthanisation).
+
+\subsection{Ce qu'on ne sait pas}
+Aucune donnée publique ne dit \textbf{combien chaque magasin donne réellement}. Les seuls ordres de grandeur sont nationaux ou locaux :
+\begin{itemize}
+\item les Banques Alimentaires ont collecté et acheté 128\,239 tonnes de denrées en 2024, dont 80\,383 sauvées du gaspillage, pour 6\,044 associations et CCAS partenaires (rapport d'activité 2024) ;
+\item une étude de l'ADEME à Grenoble estime que \textbf{moins de 24\,\%} des invendus des grandes surfaces sont récupérés par les associations ;
+\item un supermarché jetterait environ 20\,kg de denrées consommables par jour (estimation non officielle reprise par la presse).
+\end{itemize}
+
+\subsection{Question de décision}
+\encadre{\textbf{Problématique.} Où les invendus alimentaires des grandes surfaces finissent-ils à la poubelle faute d'association pour les récupérer, et où le réseau d'aide alimentaire doit-il investir en priorité ?}
+
+\textbf{Décideur visé} : la fédération d'un réseau d'aide alimentaire (type Banques Alimentaires) et ses financeurs publics (DREETS), qui arbitrent chaque année l'ouverture de tournées de ramasse et l'équipement des associations.
+
+\textbf{Point de départ.} Une méthode souvent proposée (et suggérée par un assistant IA au début du projet) consiste à dessiner une « carte des déserts » : extraire les grandes surfaces de la Base permanente des équipements, géolocaliser les associations avec OpenStreetMap, puis considérer qu'un magasin à plus de 15 ou 20\,km d'une association « jette au lieu de donner ». Nous l'avons \textbf{testée} au lieu de l'appliquer.
+
+%=====================================================================
+\section{Hypothèse et journal des changements}
+
+\textbf{Hypothèse fixée le 01/12/2026, avant d'entraîner le modèle} :
+\encadre{En territoire jamais vu, un modèle repère les magasins réellement à plus de 10\,km d'un point d'aide alimentaire avec une AUC $\geq 0{,}80$, \emph{et} une précision au moins 2 fois meilleure que la règle brute « distance OSM $> 10$\,km ».}
+
+\textbf{Règle de décision fixée à l'avance} : si les deux conditions sont remplies, le modèle sert à cibler des magasins un par un ; sinon il sert seulement à compter les magasins isolés par zone.
+
+\textbf{Journal (01/12/2026)} :
+\begin{enumerate}
+\item Les codes INSEE cités dans la méthode de départ (B101/B102) sont ceux des millésimes 2016--2021 ; la BPE récente utilise \textbf{B104} (hypermarché et grand magasin) et \textbf{B105} (supermarché et magasin multi-commerce). Vérifié dans le fichier officiel des modalités.
+\item La requête OSM renvoie \nOSMbrut{} éléments, dont \nOSMrues{} noms de rues, d'arrêts de bus ou de lieux-dits (« Carrefour de la Croix Rouge »...). Ils sont écartés.
+\item Découverte de trois annuaires officiels (Occitanie, Isère, Finistère) : ils deviennent la \textbf{vérité terrain}, ce qui transforme une carte non vérifiable en un problème mesurable.
+\item Constat avant le modèle : à 10\,km, la règle OSM a une précision de 15\,\% en Occitanie. L'hypothèse a été fixée après ce constat, mais avant tout entraînement.
+\item Le coût de l'option C dépendait du nombre de bassins seulement ; corrigé pour dépendre aussi du nombre de magasins couverts (le bassin de Paris en compte 2\,210).
+\end{enumerate}
+
+%=====================================================================
+\section{Données}
+
+\subsection{Sources}
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{2.3cm}p{1.7cm}}
+\toprule
+Source & Ce qu'on en garde & Licence & Extraction\\
+\midrule
+INSEE, Base permanente des équipements 2025 & \nBPE{} équipements B104/B105 ; on garde les APE 47.11D (supermarché) et 47.11F (hypermarché), en métropole, géolocalisés : \textbf{\nMagasins{} magasins} (\nSuper{} supermarchés, \nHyper{} hypermarchés) & Licence ouverte & 01/12/2026\\
+INSEE, comparateur de territoires & Population 2023 et taux de pauvreté (Filosofi) par commune et bassin de vie ; taux connu pour \communesPauv{} communes sur \communes{} (secret statistique), sinon taux départemental & Licence ouverte & 01/12/2026\\
+OpenStreetMap (Overpass) & Lieux d'aide alimentaire : \nOSMbrut{} éléments trouvés, \textbf{\nOSM{} retenus} & ODbL & 01/12/2026\\
+DREAL Occitanie & \nOffOcc{} points de distribution (2021) & non précisée & 01/12/2026\\
+Département de l'Isère & \nOffIsere{} dispositifs géolocalisés (2026) & Licence ouverte & 01/12/2026\\
+Département du Finistère & \nOffFin{} lieux (2024) & Licence ouverte & 01/12/2026\\
+\bottomrule
+\end{tabular}\end{center}
+
+\subsection{Nettoyage d'OpenStreetMap}
+La requête cherche les étiquettes \texttt{social\_facility=food\_bank} et les noms des grands réseaux (Restos du C{\oe}ur, Secours populaire, Banques Alimentaires, épiceries solidaires, Croix-Rouge, Secours catholique). Sont écartés :
+\begin{itemize}
+\item \nOSMrues{} noms de rues, arrêts, lieux-dits (étiquettes \texttt{highway}, \texttt{place}, \texttt{public\_transport}...) ;
+\item \nOSMhors{} lieux qui ne font pas d'aide alimentaire (Emmaüs, vestiboutiques, dépôts de vêtements) ;
+\item \nOSMcr{} sites Croix-Rouge ou Secours catholique non sociaux (postes de secours, centres de santé).
+\end{itemize}
+Il reste \nOSM{} lieux en métropole. À titre de comparaison, les Banques Alimentaires seules comptent 6\,044 associations partenaires : \textbf{OSM est très incomplet}.
+
+\subsection{Données personnelles}
+Les annuaires officiels contiennent des adresses mail et des téléphones de structures. Nous ne gardons que le réseau, la commune et les coordonnées. Les magasins sont des établissements commerciaux (pas de personne physique). Aucune donnée individuelle n'est utilisée.
+
+%=====================================================================
+\section{Le croisement}
+
+\subsection{Distances}
+Pour chaque magasin, on calcule la distance à vol d'oiseau (formule de haversine, arbre de recherche \texttt{BallTree}) :
+\begin{itemize}
+\item $d_\text{OSM}$ : au lieu d'aide OSM le plus proche (disponible partout) ;
+\item $d_\text{vraie}$ : au lieu d'aide le plus proche parmi \emph{l'annuaire officiel et OSM réunis} (disponible sur les trois territoires de vérité, \nVerite{} magasins).
+\end{itemize}
+Un magasin est dit \textbf{isolé} si $d_\text{vraie} > T$, avec $T = 10$\,km dans le scénario central (5 et 15\,km en sensibilité). Au-delà, une ramasse quotidienne de produits frais par des bénévoles devient difficile.
+
+\subsection{Ce que dit OSM, ce qui est vrai}
+\begin{figure}[H]\centering
+\includegraphics[width=.82\linewidth]{figures/osm_vs_verite.pdf}
+\caption{Magasins jugés isolés sur les trois territoires de vérité (\nVerite{} magasins). À 10\,km, OSM en signale \osmDixVerite{} (\pctOSMDix\,\%), il y en a \vraiDixVerite{} (\pctVraiDix\,\%).}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=.92\linewidth]{figures/occitanie_osm_vs_vrai.pdf}
+\caption{Occitanie : en rouge, les magasins à plus de 10\,km d'un point d'aide. À gauche selon OSM seul, à droite en réalité.}
+\end{figure}
+
+\subsection{Tonnes en jeu}
+Pour chaque magasin $i$, avec $p_i$ la probabilité d'être isolé (section suivante) :
+\[
+\text{pot}_i = \begin{cases} 7{,}3\ \text{t/an} & \text{supermarché}\\ 25\ \text{t/an} & \text{hypermarché}\end{cases}
+\qquad
+r_i = r_\text{proche}\,(1-p_i) + r_\text{isolé}\,p_i
+\qquad
+\text{perdu}_i = \text{pot}_i\,(1-r_i)
+\]
+avec $r_\text{proche} = 24\,\%$ (ADEME Grenoble) et $r_\text{isolé} = 5\,\%$. Au total, environ \textbf{\tPerdues{} tonnes par an} d'invendus donnables ne seraient pas récupérées, dont seulement \textbf{\the\numexpr100-\pctPerduProche\relax\,\%} chez des magasins isolés. Les zones sont agrégées par \textbf{bassin de vie} INSEE (2022) et croisées avec la population et le taux de pauvreté.
+
+%=====================================================================
+\section{Le modèle}
+
+\subsection{Pourquoi un modèle}
+La vérité n'est connue que sur trois territoires (15 départements). Ailleurs, on ne dispose que de $d_\text{OSM}$, qui surestime l'isolement. Le modèle apprend, sur les territoires de vérité, à corriger ce biais à partir de variables disponibles partout.
+
+\subsection{Variables}
+Distance OSM au 1\textsuperscript{er} et au 3\textsuperscript{e} point le plus proche ; nombre de points OSM à 10 et 30\,km ; nombre de grandes surfaces à 10\,km ; grille de densité INSEE (1 = très dense, 7 = très peu dense) ; population de la commune (log) ; taux de pauvreté ; type de magasin.
+
+\subsection{Méthodes comparées et validation}
+\begin{itemize}
+\item \textbf{Règle OSM brute} : la méthode de départ, score $= d_\text{OSM}$ ;
+\item \textbf{Régression logistique} (variables standardisées, classes pondérées pour l'évaluation) ;
+\item \textbf{Gradient boosting} (HistGradientBoosting, profondeur 3).
+\end{itemize}
+\textbf{Validation « territoire inconnu »} : on entraîne sur deux territoires et on teste sur le troisième, trois fois. C'est la situation réelle : appliquer le modèle à un département sans annuaire.
+
+\subsection{Résultats}
+\begin{table}[H]\centering\small
+\input{tables/metriques.tex}
+\caption{Seuil de 10\,km. « Signalés » : nombre de magasins à signaler pour retrouver 80\,\% des vrais isolés. Précision : part des signalés réellement isolés.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=.9\linewidth]{figures/modeles_territoires.pdf}
+\caption{Par territoire de test. La régression logistique dépasse 0,80 d'AUC partout ; sa précision reste faible car les vrais isolés sont rares.}
+\end{figure}
+
+\textbf{Verdict.} AUC \aucLog{} : objectif atteint. Précision \precLog\,\% contre \precOSM\,\% pour la règle OSM, soit $\times$\ratioPrec{} au lieu de $\times 2$ : \textbf{objectif non atteint, hypothèse rejetée}. Selon la règle fixée à l'avance, le modèle sert à \textbf{compter} les magasins isolés par zone, pas à désigner un magasin à coup sûr. Le gradient boosting, plus complexe, ne fait pas mieux : avec une centaine d'exemples positifs, la régression logistique suffit.
+
+\textbf{Calibration.} Le modèle final (sans pondération des classes) prédit \vraiDixVerite{} magasins isolés sur les territoires de vérité, pour \vraiDixVerite{} réels. Appliqué à toute la métropole, il en attend \textbf{\isolesNat} à 10\,km et \isolesNatQuinze{} à 15\,km (OSM brut : \isolesOSMNat{} et \isolesOSMNatQuinze{}).
+
+\begin{table}[H]\centering\small
+\input{tables/coefficients.tex}
+\caption{Coefficients de la régression logistique (10\,km). Le nombre de magasins et de points OSM à proximité pèse le plus : un magasin entouré d'autres magasins a presque toujours une association à côté, même si OSM ne la connaît pas.}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/carte_france.pdf}
+\caption{À gauche, probabilité d'isolement estimée pour les \nMagasins{} grandes surfaces. À droite, les lieux d'aide connus : OSM est clairsemé, les annuaires officiels ne couvrent que trois territoires. La carte interactive (\texttt{carte.html}) permet d'explorer magasin par magasin.}
+\end{figure}
+
+%=====================================================================
+\section{Options chiffrées}
+
+\subsection{Les trois options}
+\begin{description}
+\item[A. Ne rien faire.] Environ \tPerdues{} t/an d'invendus donnables non récupérées, soit \valPerdue\M{} de denrées sur 3 ans à 2\,\euro{}/kg.
+\item[B. Tournées vers les isolés] (la logique « carte ») : une tournée de ramasse pour 5 des 200 magasins au score d'isolement le plus élevé, soit 40 tournées ; le taux récupéré passe à 40\,\%.
+\item[C. Capacité dans les 30 bassins prioritaires] : coordinateur par bassin, froid et contenants par magasin, pour faire passer le taux récupéré de 24 à 40\,\% chez les \magC{} magasins des 30 bassins de vie qui perdent le plus.
+\end{description}
+Gain net sur 3 ans $=$ valeur des denrées récupérées en plus $-$ coûts (mise en place, fonctionnement, logistique par tonne).
+
+\begin{table}[H]\centering\small
+\input{tables/options.tex}
+\caption{Scénario central. P(rentable) : part des 5\,000 scénarios Monte-Carlo où le gain net est positif.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=.85\linewidth]{figures/options.pdf}
+\caption{Gain net sur 3 ans. Option B : de \mcBlo{} à \mcBhi\M{} ; option C : de \mcClo{} à \mcChi\M{} (5\,\%--95\,\% des scénarios).}
+\end{figure}
+
+\subsection{Sensibilité}
+\begin{figure}[H]\centering
+\includegraphics[width=.85\linewidth]{figures/sensibilite_C.pdf}
+\caption{Effet de chaque hypothèse, prise à sa valeur basse puis haute, sur le gain net de l'option C.}
+\end{figure}
+Trois hypothèses décident du signe : le \textbf{taux récupéré aujourd'hui} (si les associations récupèrent déjà 50\,\%, il reste peu à gagner), le \textbf{taux visé} et la \textbf{valeur d'un kilo}. L'option C devient rentable dès qu'un kilo récupéré vaut plus de \seuilC\,\euro{} ; l'option B exige \seuilB\,\euro{}. Le seuil d'isolement (5, 10 ou 15\,km) ne change presque rien : la décision ne dépend pas de ce choix arbitraire.
+
+\subsection{Où agir}
+\begin{table}[H]\centering\small
+\input{tables/zones.tex}
+\caption{Les 15 bassins de vie où le plus d'invendus ne sont pas récupérés (cibles de l'option C).}
+\end{table}
+\begin{table}[H]\centering\small
+\input{tables/isoles.tex}
+\caption{Les 12 magasins les plus probablement isolés (cibles de l'option B).}
+\end{table}
+
+%=====================================================================
+\section{Recommandation}
+\encadre{\textbf{Abandonner la logique « carte des déserts » (option B)} : elle vise \pctVraiDix\,\% des magasins et \the\numexpr100-\pctPerduProche\relax\,\% des tonnes perdues, et perd \netB\M{} en scénario central.\\[3pt]
+\textbf{Lancer une phase pilote de l'option C dans 3 bassins de vie} (un grand : Lille ou Marseille ; un moyen : Rouen ou Caen ; un rural parmi les 30), pendant 6 mois, avec une mesure réelle des tonnes données magasin par magasin.}
+
+\textbf{Critères de passage aux 30 bassins, fixés maintenant} :
+\begin{enumerate}
+\item taux récupéré mesuré avant le pilote $\leq 35\,\%$ (sinon il reste trop peu à gagner) ;
+\item hausse mesurée d'au moins 10 points pendant le pilote ;
+\item coût réel par magasin couvert $\leq 2\,000$\,\euro{}/an ;
+\item au moins 80\,\% des denrées supplémentaires distribuées avant leur date limite.
+\end{enumerate}
+
+\textbf{Ce que le pilote apprend} : il remplace par des mesures les trois hypothèses qui décident du signe (section 6.2). C'est la valeur principale de la recommandation.
+
+%=====================================================================
+\section{Conformité et éthique}
+\begin{itemize}
+\item \textbf{RGPD} : aucune donnée personnelle traitée ; les contacts des structures sont supprimés à l'import.
+\item \textbf{Licences} : OSM est sous ODbL (attribution « © contributeurs OpenStreetMap », partage à l'identique des bases dérivées) ; INSEE et annuaires départementaux sous Licence ouverte. La licence de l'annuaire Occitanie n'est pas précisée : à confirmer avant toute diffusion du jeu dérivé.
+\item \textbf{Loi Garot} : un magasin « isolé » n'est pas en infraction ; la loi impose de proposer une convention, pas de donner. Les classements ne doivent pas être présentés comme une liste de magasins fautifs.
+\item \textbf{Effet sur les territoires} : orienter les moyens vers les grands bassins (où sont les tonnes) peut délaisser les zones rurales pauvres. Le pilote inclut volontairement un bassin rural.
+\item \textbf{Usage de l'IA} : la méthode de départ venait d'un assistant IA ; elle contenait des codes INSEE périmés et une hypothèse fausse (OSM complet). Elle a été testée, pas recopiée.
+\end{itemize}
+
+%=====================================================================
+\section{Limites}
+\begin{enumerate}
+\item \textbf{Aucune mesure des dons par magasin} : les tonnes donnables sont estimées (fourchettes larges, Monte-Carlo).
+\item \textbf{Les annuaires officiels sont incomplets et datés} (Occitanie 2021) : l'isolement « réel » est une borne haute.
+\item \textbf{Trois territoires seulement} pour apprendre (15 départements) : la montagne et l'Île-de-France sont mal représentées.
+\item \textbf{Distance à vol d'oiseau}, pas par la route : sous-estime l'isolement en montagne.
+\item \textbf{Taux de récupération de 24\,\%} : une seule étude locale ; c'est l'hypothèse la plus influente.
+\item \textbf{Capacité des associations non observée} : l'option C suppose qu'elles peuvent absorber plus si on les équipe.
+\end{enumerate}
+
+%=====================================================================
+\section{Reproduire}
+{\footnotesize\begin{verbatim}
+python src/prepare.py     # magasins, lieux d'aide, territoires
+python src/model.py       # modèle, validation territoire inconnu
+python src/costs.py       # options, sensibilité, Monte-Carlo
+python src/export_web.py  # synthèse (index.html)
+python src/export_map.py  # carte interactive (carte.html)
+python src/figures.py     # figures, tableaux, chiffres
+cd rapport && xelatex rapport.tex
+\end{verbatim}}
+Toutes les hypothèses de coût sont dans \texttt{params.json}, avec leur source. Les chiffres de ce rapport sont générés (\texttt{chiffres.tex}), pas recopiés à la main.
+
+\appendix
+\section{Hypothèses de coût}
+{\small\input{tables/params.tex}}
+
+\section{Sources}
+\begin{itemize}\small
+\item INSEE, Base permanente des équipements 2025 : \url{https://www.insee.fr/fr/statistiques/8217525}
+\item INSEE, dictionnaire BPE (codes B104/B105) : \url{https://www.insee.fr/fr/metadonnees/source/fichier/BPE24_varmod.csv}
+\item INSEE, comparateur de territoires : \url{https://www.insee.fr/fr/statistiques/2521169}
+\item DREAL Occitanie, points de distribution d'aide alimentaire : \url{https://www.data.gouv.fr/datasets/points-de-distribution-daide-alimentaire-en-occitanie}
+\item Département de l'Isère, dispositifs d'aide alimentaire : \url{https://www.data.gouv.fr/datasets/dispositifs-daide-alimentaire-en-isere}
+\item Département du Finistère, aide alimentaire : \url{https://www.data.gouv.fr/datasets/aide-alimentaire-en-finistere}
+\item OpenStreetMap, via l'API Overpass (ODbL) : \url{https://www.openstreetmap.org/copyright}
+\item Banques Alimentaires, rapport d'activité 2024 : \url{https://www.banquealimentaire.org/sites/default/files/2025-06/BANQUES_ALIMENTAIRES_RA_2024.pdf}
+\item Loi n° 2016-138 du 11 février 2016 (loi Garot) et décret n° 2016-1962.
+\end{itemize}
+
+\end{document}

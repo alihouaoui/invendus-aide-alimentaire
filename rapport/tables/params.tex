@@ -1,0 +1,24 @@
+\begin{longtable}{p{4.2cm}rrrp{6.3cm}}
+\toprule
+Paramètre & Central & Bas & Haut & Source \\
+\midrule
+\endhead
+\texttt{seuil\_\allowbreak{}isolement\_\allowbreak{}km} & 10 & 5 & 15 & hypothèse d'équipe : au-delà, une ramasse quotidienne de produits frais devient difficile pour une association de bénévoles \\
+\texttt{tonnes\_\allowbreak{}donnables\_\allowbreak{}supermarche\_\allowbreak{}an} & 7,3 & 4 & 15 & $\approx$ 20 kg/jour d'invendus consommables par supermarché (estimation reprise par consoGlobe, non officielle) ; fourchette large faute de mesure ADEME par magasin \\
+\texttt{tonnes\_\allowbreak{}donnables\_\allowbreak{}hypermarche\_\allowbreak{}an} & 25 & 12 & 50 & hypothèse d'équipe : 3 à 4 fois un supermarché (surface de vente $>$ 2 500 m\textsuperscript{2} contre 400-2 500 m\textsuperscript{2}, définitions INSEE BPE) \\
+\texttt{taux\_\allowbreak{}recuperation\_\allowbreak{}proche} & 0,24 & 0,15 & 0,50 & ADEME, étude Grenoble : moins de 24 \% des invendus des grandes surfaces récupérés par les associations \\
+\texttt{taux\_\allowbreak{}recuperation\_\allowbreak{}isole} & 0,05 & 0 & 0,15 & hypothèse d'équipe : dons ponctuels en produits secs seulement \\
+\texttt{valeur\_\allowbreak{}euros\_\allowbreak{}par\_\allowbreak{}kg} & 2 & 1 & 4 & hypothèse d'équipe : prix auquel l'association devrait acheter des denrées équivalentes \\
+\texttt{repas\_\allowbreak{}par\_\allowbreak{}kg} & 2 & 2 & 2 & convention courante 1 repas $\approx$ 500 g de denrées (à confirmer avec la FFBA) \\
+\texttt{cout\_\allowbreak{}logistique\_\allowbreak{}euros\_\allowbreak{}par\_\allowbreak{}tonne} & 263 & 150 & 500 & évaluation d'un dispositif de dernier kilomètre : 262,88 \euro{} par tonne avant mutualisation (source peu identifiée, à confirmer) \\
+\texttt{B\_\allowbreak{}magasins\_\allowbreak{}cibles} & 200 & 200 & 200 & choix : les 200 magasins au score d'isolement le plus élevé \\
+\texttt{B\_\allowbreak{}magasins\_\allowbreak{}par\_\allowbreak{}tournee} & 5 & 3 & 8 & hypothèse d'équipe \\
+\texttt{B\_\allowbreak{}cout\_\allowbreak{}tournee\_\allowbreak{}euros\_\allowbreak{}an} & 30 000 & 20 000 & 45 000 & hypothèse d'équipe : véhicule frigorifique ~45 k\euro{} amorti sur 5 ans, carburant, entretien, coordination \\
+\texttt{B\_\allowbreak{}taux\_\allowbreak{}recuperation\_\allowbreak{}cible} & 0,40 & 0,25 & 0,60 & hypothèse d'équipe \\
+\texttt{C\_\allowbreak{}bassins\_\allowbreak{}cibles} & 30 & 30 & 30 & choix : les 30 bassins de vie où le plus de tonnes ne sont pas récupérées \\
+\texttt{C\_\allowbreak{}cout\_\allowbreak{}bassin\_\allowbreak{}euros\_\allowbreak{}an} & 20 000 & 10 000 & 40 000 & hypothèse d'équipe : coordinateur à temps partiel par bassin de vie \\
+\texttt{C\_\allowbreak{}cout\_\allowbreak{}magasin\_\allowbreak{}euros\_\allowbreak{}an} & 1 500 & 800 & 3 000 & hypothèse d'équipe : froid, contenants, temps bénévole encadré, par magasin couvert \\
+\texttt{C\_\allowbreak{}taux\_\allowbreak{}recuperation\_\allowbreak{}cible} & 0,40 & 0,30 & 0,60 & hypothèse d'équipe \\
+\texttt{cout\_\allowbreak{}mise\_\allowbreak{}en\_\allowbreak{}place\_\allowbreak{}euros} & 50 000 & 30 000 & 100 000 & hypothèse d'équipe : coordination nationale, conventions, suivi (une fois) \\
+\bottomrule
+\end{longtable}

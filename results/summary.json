@@ -1,0 +1,77 @@
+{
+  "magasins": 14533,
+  "options": {
+    "A": {
+      "option": "A. Ne rien faire",
+      "tonnes_en_plus_an": 0.0,
+      "cout_3ans": 0.0,
+      "valeur_3ans": 0.0,
+      "net_3ans": 0.0,
+      "tonnes_non_recuperees_an": 108807.74,
+      "valeur_non_recuperee_3ans": 652846457.4,
+      "repas_en_plus_an": 0.0,
+      "euros_par_repas": 0.0
+    },
+    "B": {
+      "option": "B. Tournées vers les magasins isolés",
+      "tonnes_en_plus_an": 365.82,
+      "cout_3ans": 3938629.74,
+      "valeur_3ans": 2194902.97,
+      "net_3ans": -1743726.77,
+      "isoles_vises": 95.33,
+      "tournees": 40,
+      "repas_en_plus_an": 731634.32,
+      "euros_par_repas": 1.79
+    },
+    "C": {
+      "option": "C. Capacité dans les 30 bassins prioritaires",
+      "tonnes_en_plus_an": 7793.04,
+      "cout_3ans": 31718211.76,
+      "valeur_3ans": 46758264.3,
+      "net_3ans": 15040052.55,
+      "magasins_couverts": 5271,
+      "repas_en_plus_an": 15586088.1,
+      "euros_par_repas": 0.68
+    }
+  },
+  "monte_carlo": {
+    "B_net_p5_p50_p95": [
+      -3895916,
+      -1469837,
+      1702679
+    ],
+    "C_net_p5_p50_p95": [
+      -30778497,
+      15266384,
+      94135587
+    ],
+    "P(B>0)": 0.194,
+    "P(C>0)": 0.659,
+    "P(C>B)": 0.679
+  },
+  "seuil_rentabilite_euros_par_kg": {
+    "B": 3.59,
+    "C": 1.36
+  },
+  "par_seuil": {
+    "5km": {
+      "isoles_attendus_modele": 2526,
+      "isoles_selon_osm_brut": 6741,
+      "net_B": -1445584,
+      "net_C": 19691348
+    },
+    "10km": {
+      "isoles_attendus_modele": 749,
+      "isoles_selon_osm_brut": 4831,
+      "net_B": -1743727,
+      "net_C": 15040053
+    },
+    "15km": {
+      "isoles_attendus_modele": 235,
+      "isoles_selon_osm_brut": 3364,
+      "net_B": -2136707,
+      "net_C": 14995127
+    }
+  },
+  "part_tonnes_perdues_chez_isoles": 0.052
+}

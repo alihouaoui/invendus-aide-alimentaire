@@ -1,0 +1,33 @@
+{
+  "points_officiels": {
+    "occitanie": 610,
+    "isere": 178,
+    "finistere": 137
+  },
+  "magasins_B104_B105": 15185,
+  "magasins_alimentaires_4711DF": 14798,
+  "magasins_metropole_geolocalises": 14533,
+  "par_type": {
+    "supermarche": 12522,
+    "hypermarche": 2011
+  },
+  "osm_elements": 4272,
+  "osm_retenus": 1115,
+  "osm_rejets": {
+    "nom_de_lieu_ou_rue": 1862,
+    "emmaus_ou_hors_aide_alim": 1047,
+    "croix_rouge_ou_sc_non_social": 216,
+    "hors_metropole": 32
+  },
+  "osm_par_reseau": {
+    "croix_rouge": 326,
+    "secours_populaire": 208,
+    "restos_du_coeur": 157,
+    "autre_banque_alimentaire": 147,
+    "epicerie_solidaire": 124,
+    "secours_catholique": 117,
+    "banque_alimentaire": 36
+  },
+  "communes_avec_taux_pauvrete": 5242,
+  "communes": 34875
+}

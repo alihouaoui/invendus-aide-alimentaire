@@ -1,0 +1,1116 @@
+osm,reseau,nom,lon,lat
+node/290756740,secours_catholique,Secours Catholique,-3.0497216,48.7817103
+node/374183349,autre_banque_alimentaire,,1.8534093,50.9451415
+node/506282741,croix_rouge,Croix rouge de Strasbourg,7.7675424,48.5875487
+node/622149607,secours_populaire,Secours Populaire Français,2.0589934,47.2251903
+node/646764741,croix_rouge,Croix-Rouge Française,6.3570253,46.9046558
+node/664058948,secours_populaire,Secours populaire,3.8634755,43.6062507
+node/732657686,croix_rouge,Croix-Rouge,1.0828118,44.1013315
+node/886132031,autre_banque_alimentaire,,3.8855869,43.5959584
+node/944966489,restos_du_coeur,Resto du Coeur,3.8631455,43.5339279
+node/1051341584,restos_du_coeur,Les Restos du Coeur,2.1765623,42.8768965
+node/1158155156,restos_du_coeur,Les Restos du Coeur - Délégation du Rhône (siège),4.8430576,45.7276631
+node/1306678369,croix_rouge,Croix-Rouge française - Unité locale de Boulogne-Billancourt,2.2437394,48.8308291
+node/1365732190,secours_catholique,Secours Catholique,5.8929377,48.6762491
+node/1407581341,secours_catholique,Secours Catholique,2.2743264,48.9919476
+node/1419563319,secours_catholique,Secours Catholique,6.0279084,47.2397628
+node/1501161971,autre_banque_alimentaire,Les Restaurants du Coeur,-1.7190407,47.2128079
+node/1531786757,epicerie_solidaire,Épicerie Solidaire et Sociale La Mission,1.4439921,43.5828
+node/1629087640,secours_populaire,Secours Populaire,5.502984,43.6897348
+node/1649071368,croix_rouge,Croix-Rouge française - Unité locale de Toulouse,1.4479756,43.6101217
+node/1670553078,secours_catholique,Secours Catholique,2.329985,48.8264682
+node/1694501890,secours_catholique,secours catholique,1.9529591,43.3200398
+node/1723385133,croix_rouge,Croix-Rouge Française,3.5518632,43.6526152
+node/1723385242,croix_rouge,Épicerie - Vestiboutique - Croix Rouge Française,3.5518173,43.6526526
+node/1840636357,secours_populaire,Le Secours Populaire,2.3057142,48.8222724
+node/1858370169,secours_catholique,Secours Catholique,2.4870403,48.7949441
+node/1873106190,croix_rouge,Croix Rouge Française,-0.4907278,46.8419578
+node/1925788156,croix_rouge,Croix Rouge Française,-1.360982,48.6849564
+node/1977608986,secours_populaire,Secours Populaire Français,5.6701625,45.0559472
+node/2031591705,epicerie_solidaire,Épicerie Solidaire,7.2842038,43.7134797
+node/2054149000,autre_banque_alimentaire,Le Rayon 34,3.8701263,43.62937
+node/2083864800,secours_populaire,Secours Populaire Français,5.9275416,45.5656253
+node/2123823976,epicerie_solidaire,Hauts Val Marché - Epicerie Solidaire,3.8133307,43.6416799
+node/2144335190,secours_catholique,Secours Catholique,-0.2210646,44.9040038
+node/2193130984,croix_rouge,Croix Rouge,0.5330463,46.8149114
+node/2211394072,secours_populaire,Secours Populaire,2.4300591,48.628263
+node/2228989384,secours_populaire,Secours Populaire,1.9559138,43.3193336
+node/2245098366,secours_populaire,Antenne du Secours Populaire,4.3885418,45.4421538
+node/2268644411,secours_populaire,Secours Populaire,0.6311463,44.2049444
+node/2279649007,autre_banque_alimentaire,Episode,2.4313934,48.6281829
+node/2352743709,secours_populaire,Secours Populaire Français,0.6989929,47.3837481
+node/2354993558,croix_rouge,Croix-Rouge Française,-3.5505738,47.8708323
+node/2364324793,restos_du_coeur,Les Restos du Cœur,5.722434,45.1909771
+node/2404865507,autre_banque_alimentaire,Antenne des Restaurants du cœur Villeurbanne,4.875726,45.7698714
+node/2406120506,croix_rouge,Croix Rouge française,4.8728655,45.5222692
+node/2411753905,epicerie_solidaire,Épicerie sociale - Le lien,4.8051912,44.1389452
+node/2435592238,autre_banque_alimentaire,Nicodème,5.7291204,45.1928486
+node/2461632953,restos_du_coeur,Restos du coeur,2.1211821,43.2419398
+node/2480900321,croix_rouge,Croix rouge française - Unité locale de Paris 13,2.3546775,48.8321255
+node/2482538497,secours_catholique,Secours Catholique,3.6978856,43.4012794
+node/2507952032,croix_rouge,Croix-Rouge Française,4.8094589,44.1368525
+node/2525414058,secours_catholique,Secours Catholique - L’Ostalada,1.439755,43.6105193
+node/2534419392,restos_du_coeur,Restos du coeur,3.5994723,44.3204459
+node/2546456748,secours_populaire,Secours populaire - Fédération de Paris,2.3471816,48.8895814
+node/2573145531,autre_banque_alimentaire,Restaurant du Cœur,2.5739054,44.3620956
+node/2575908943,secours_populaire,Secours Populaire,0.3696705,45.0374617
+node/2600329379,croix_rouge,Croix rouge,2.8876022,49.2320599
+node/2600335141,autre_banque_alimentaire,Solépi,2.8875649,49.231935
+node/2680902377,secours_populaire,Secours Populaire,5.6709898,45.0560153
+node/2788726547,secours_catholique,Boutique Solidaire Secours Catholique,-1.2239667,48.8411723
+node/2868988938,secours_catholique,Secours Catholique,2.3864263,48.8765583
+node/2871263680,croix_rouge,Restaurant social Croix-Rouge,2.7335227,47.9933915
+node/2871263681,restos_du_coeur,Restos du Coeur,2.7454374,47.9978703
+node/2973059781,autre_banque_alimentaire,Restaurants du Coeur,4.5866664,48.7184038
+node/2989421915,croix_rouge,Croix-Rouge Française IRFSS,2.147823,43.9190473
+node/3041474926,autre_banque_alimentaire,Bou'sol,7.7870245,48.8162488
+node/3106078612,secours_populaire,Secours Populaire Français,0.0837365,47.0159519
+node/3158023262,secours_populaire,Secours Populaire,3.7126674,43.5008718
+node/3198111220,restos_du_coeur,Les Restos du Cœur,5.5467021,46.6744846
+node/3198131526,secours_catholique,Secours Catholique,5.5494037,46.672646
+node/3198132906,secours_populaire,Secours Populaire,5.5701813,46.6775783
+node/3215260196,autre_banque_alimentaire,Les Restaurants du Coeur,-0.5323964,44.851837
+node/3218526299,croix_rouge,Croix Rouge Française,2.4232159,48.8487771
+node/3220765213,croix_rouge,Croix-Rouge française - Unité locale de Neuilly - Levallois-Perret,2.2620272,48.886675
+node/3247992888,restos_du_coeur,Restos du cœur,1.4357084,43.6392432
+node/3248046059,restos_du_coeur,Restos du cœur,1.4076415,43.6034767
+node/3252471641,secours_populaire,Secours Populaire Français,2.4771621,48.8094579
+node/3273787164,croix_rouge,Croix-Rouge française,0.0856367,48.4329984
+node/3273819999,secours_populaire,Secours Populaire Français,0.0967103,48.4324649
+node/3287760267,secours_populaire,Secours Populaire,2.3006655,48.930685
+node/3396828637,restos_du_coeur,Restos du coeur,-1.0549495,43.7220607
+node/3396828638,secours_populaire,Secours Populaire,-1.0548291,43.7220537
+node/3448803132,secours_catholique,Secours Catholique,0.7019571,47.3912002
+node/3467698382,croix_rouge,Croix-Rouge Française,4.4189705,45.4359486
+node/3485646127,croix_rouge,Croix Rouge Française,2.5090589,48.7041247
+node/3530237928,croix_rouge,Croix-Rouge française,5.9098842,45.6514287
+node/3618136595,secours_populaire,Secours populaire français,7.3343767,48.0729451
+node/3622428518,croix_rouge,Croix-Rouge française,6.672195,45.2008913
+node/3632237042,epicerie_solidaire,Épicerie sociale,6.2390311,46.190849
+node/3660285042,croix_rouge,La P'tite Boutik - Croix Rouge,5.8232277,44.5340252
+node/3667500481,secours_populaire,Secours Populaire Français,7.1237915,43.6648049
+node/3692352825,croix_rouge,Croix-Rouge française,2.3820203,48.857788
+node/3719398290,epicerie_solidaire,Graine d'ID Épicerie Solidaire,-1.4406159,46.6808601
+node/3744181508,secours_catholique,Secours Catholique,6.1780491,49.1166682
+node/3746697482,epicerie_solidaire,Epicerie Sociale,-1.5745884,48.8374255
+node/3760086712,autre_banque_alimentaire,,3.8878069,43.6540685
+node/3799014627,secours_populaire,Secours Populaire Français,-0.6225413,45.7435319
+node/3902156185,epicerie_solidaire,L'autre rive (épicerie sociale),2.6137614,48.5673672
+node/3918927593,secours_populaire,Secours Populaire Français,1.6457336,50.5208546
+node/3946458284,croix_rouge,Croix Rouge Française,2.3149325,45.557242
+node/4015336185,secours_populaire,Secours Populaire,-1.6580992,48.1265213
+node/4036153726,restos_du_coeur,Resto du coeur,7.2317132,47.8859926
+node/4044192682,croix_rouge,Croix Rouge française,2.4431273,44.9295289
+node/4073374393,secours_populaire,Secours Populaire Français,3.7152943,43.5567673
+node/4110781654,secours_populaire,Secours Populaire français,6.183096,49.115248
+node/4154407498,secours_catholique,Secours Catholique,4.3669608,44.6644158
+node/4160004768,croix_rouge,Croix-Rouge,4.3419553,44.4536096
+node/4160004769,croix_rouge,Croix-Rouge française Unité Locale de la Drome Provençale,4.6966801,44.3800082
+node/4160075699,croix_rouge,Croix-Rouge française Unité Locale de Le Teil,4.6844984,44.5515589
+node/4160091439,croix_rouge,Croix-Rouge française Unité locale de Montelimar,4.750333,44.5706597
+node/4160102475,croix_rouge,Croix-Rouge française Unité Locale de Vals-Aubenas,4.3669367,44.6644413
+node/4160110337,croix_rouge,Croix-Rouge française,4.6040896,44.7320917
+node/4161882789,croix_rouge,Croix-Rouge française Unité Locale de Die,5.3673959,44.756793
+node/4181201959,croix_rouge,Croix Rouge,6.4999737,47.6862522
+node/4188196715,secours_populaire,Secours Populaire Français,3.5685852,47.7995019
+node/4196876512,secours_catholique,Secours Catholique,3.9376166,43.6506736
+node/4197133793,croix_rouge,Croix-Rouge française - Unité locale de Martigues,5.0400823,43.4081368
+node/4197133796,secours_populaire,Secours Populaire,5.0401772,43.4081869
+node/4200380514,croix_rouge,Croix Rouge,3.293227,49.6556956
+node/4203075690,autre_banque_alimentaire,Restaurants Du Coeur,3.5785956,47.7984822
+node/4241611634,restos_du_coeur,Les Restos du Coeur,4.0802339,49.9234918
+node/4247915586,autre_banque_alimentaire,L'Annexe,-0.3466696,44.7761911
+node/4317197906,secours_catholique,Secours catholique,-1.7725231,46.4921342
+node/4323504834,croix_rouge,Croix rouge Française,2.4148549,48.8890637
+node/4330857295,secours_populaire,Secours Populaire Français,5.0769152,44.2418724
+node/4335707789,croix_rouge,Croix Rouge Française,5.0716176,44.2411296
+node/4335707790,secours_catholique,Secours Catholique,5.0715441,44.2409971
+node/4375322584,secours_populaire,Secours Populaire Français (Gironde),-0.5487508,44.8260414
+node/4393530246,croix_rouge,Croix-Rouge française - Unité locale de Clamart,2.2458654,48.7868419
+node/4401970356,secours_populaire,Secours populaire français,4.0607068,48.2852977
+node/4405806289,secours_populaire,Antenne - Secours Populaire Français,2.3599772,48.8297823
+node/4416910925,secours_populaire,Secours Populaire Français - Comité départemental,4.8248216,43.9416214
+node/4422317688,epicerie_solidaire,Epicerie Solidaire de l'Auxerrois,3.5669444,47.8072295
+node/4423326784,banque_alimentaire,banque alimentaire des alpes du sud,5.904497,43.9062925
+node/4460185593,restos_du_coeur,Les Restos du Cœur,2.1974865,48.9418779
+node/4460693761,secours_populaire,Secours Populaire Français,-1.1659767,48.7245865
+node/4511280991,croix_rouge,Croix Rouge Française,-4.6318879,48.4280102
+node/4523430013,secours_populaire,Secours Populaire,1.0054786,49.2850136
+node/4601781690,restos_du_coeur,Les Restos du Coeur,5.2146876,43.4175971
+node/4601916431,autre_banque_alimentaire,Les Restaurants du Cœur,-0.8731106,47.6891319
+node/4621986677,secours_populaire,Secours Populaire,-0.0753645,42.9575769
+node/4623669628,croix_rouge,Croix-Rouge française,2.2971089,48.7373362
+node/4671311691,autre_banque_alimentaire,,1.0650827,47.8089279
+node/4706535011,restos_du_coeur,Parking vélo Resto du Coeur,-0.8706693,47.0602191
+node/4764259436,croix_rouge,Croix-Rouge,5.4910624,47.0948967
+node/4772499747,croix_rouge,Croix rouge,4.468133,48.237533
+node/4783172228,croix_rouge,Croix Rouge,2.3643497,48.6744516
+node/4860213304,autre_banque_alimentaire,Solépi,1.0810765,49.4324037
+node/4861897341,restos_du_coeur,Les restos du cœur,-4.3257649,48.0971655
+node/4881489026,secours_populaire,Secours Populaire,0.2007405,48.0043053
+node/4892849998,autre_banque_alimentaire,Solépi,1.1000667,49.4379619
+node/4904653159,banque_alimentaire,Banque alimentaire,3.9127215,43.6606972
+node/4933867468,epicerie_solidaire,Epicerie Sociale et Solidaire,0.3610317,44.6035743
+node/5004608358,secours_populaire,Secours Populaire Français Oléron,-1.3484118,45.9724755
+node/5032059451,secours_populaire,Secours Populaire Français,2.8914671,42.7047919
+node/5041870835,secours_populaire,Secours Populaire Français - Fédération de Saône-et-Loire,4.8677936,46.7791018
+node/5058403834,croix_rouge,Croix-Rouge française - Unité locale de Toul,5.8930457,48.6723726
+node/5058403835,croix_rouge,Croix-Rouge française - Unité locale de Villerupt / Audun-le-Roman,5.9278209,49.4689428
+node/5058403844,croix_rouge,Croix-Rouge française - Unité locale du Bassin de Pompey,6.1638466,48.7514031
+node/5058403856,croix_rouge,Croix-Rouge française - Unité locale de Longwy,5.7774213,49.5289211
+node/5058403858,croix_rouge,Croix-Rouge française - Unité locale de Dombasle / Saint-Nicolas-de-Port / Baccarat,6.363557,48.6149682
+node/5058403869,croix_rouge,Croix-Rouge française - Unité locale de Jarny,5.8763954,49.1619718
+node/5070123837,croix_rouge,Croix-Rouge Française,6.1738102,48.7200954
+node/5076116786,croix_rouge,Croix-Rouge française - Unité locale de Châtenay-Malabry Le Plessis Robinson,2.2585306,48.7624835
+node/5076116790,croix_rouge,Croix-Rouge française - Unité locale de Bourg-la-Reine,2.3137249,48.7809917
+node/5076116796,croix_rouge,Croix-Rouge française - Unité locale de Bagneux,2.3150161,48.7925029
+node/5076116818,croix_rouge,Croix-Rouge française - Unité locale d'Asnières,2.2837776,48.9154394
+node/5076195122,croix_rouge,Croix-Rouge française - Unité locale de Châtillon,2.2994181,48.8096644
+node/5076303428,croix_rouge,Croix-Rouge française - Unité locale de Meudon,2.2364279,48.8100042
+node/5076303442,croix_rouge,Croix-Rouge française - Unité locale d'Issy-les-Moulineaux,2.2786516,48.8214426
+node/5076303445,croix_rouge,Croix-Rouge française - Unité locale d'Issy-les-Moulineaux,2.2813394,48.8294612
+node/5076303447,croix_rouge,Croix-Rouge française - Unité locale de la Boucle Nord,2.2945909,48.9268995
+node/5076303449,croix_rouge,Croix-Rouge française - Unité locale de Garches,2.1967206,48.8534231
+node/5076303450,croix_rouge,Croix-Rouge française - Unité locale de Colombes,2.256687,48.9255127
+node/5076303452,croix_rouge,Croix-Rouge française - Unité locale de Clichy,2.3076435,48.90589
+node/5077448143,croix_rouge,Croix-Rouge française - Unité locale de Sceaux,2.2917256,48.7765734
+node/5077448247,croix_rouge,Croix-Rouge française - Unité locale de Puteaux,2.2260551,48.8844834
+node/5077448295,croix_rouge,Croix-Rouge française - Unité locale de La Garenne-Colombes,2.2290954,48.9028721
+node/5077605799,croix_rouge,Croix-Rouge française,2.2232039,48.8692276
+node/5077605800,croix_rouge,Croix-Rouge française - Unité locale de Saint-Cloud - Section secourisme,2.222691,48.8490633
+node/5077605806,croix_rouge,Croix-Rouge française - Unité locale de Sèvres- Ville d'Avray,2.2082238,48.8230129
+node/5094651198,autre_banque_alimentaire,Les Restaurants du Cœur,-1.675144,48.0968041
+node/5104952333,croix_rouge,Croix-Rouge française - Unité locale de Vitry-sur-Seine,2.4041676,48.7804887
+node/5109046471,croix_rouge,Croix Rouge,6.7749391,47.9497759
+node/5166253473,croix_rouge,Croix-Rouge Française,2.3328938,48.7883031
+node/5177586849,autre_banque_alimentaire,Le local des femmes,5.7328422,45.1858538
+node/5234599261,croix_rouge,Croix Rouge Française,4.7452385,45.9826348
+node/5291357972,croix_rouge,Croix Rouge Française - Rungis,2.3496951,48.7493821
+node/5295981842,secours_catholique,Boutique Secours Catholique,-1.0492533,43.7291981
+node/5314066167,autre_banque_alimentaire,Les Restaurants du Coeur,1.0916382,49.4316207
+node/5319805224,croix_rouge,Croix Rouge Française,5.3231748,45.1540582
+node/5378181191,restos_du_coeur,Les Restos du Coeur,-0.5533733,47.4750421
+node/5383069549,croix_rouge,Garage de stockage alimentaire de la Croix Rouge,6.0784784,44.5541983
+node/5383071068,croix_rouge,Croix Rouge Française,6.0787709,44.5542273
+node/5387858333,croix_rouge,La Croix Rouge,1.6066649,50.7209162
+node/5404149167,croix_rouge,Croix Rouge,2.5422983,50.724289
+node/5414414169,croix_rouge,Croix-Rouge française - Équipe locale d'Ars-sur-Moselle,6.0762409,49.0766404
+node/5416458970,epicerie_solidaire,La Passerelle (épicerie sociale),-0.5730642,48.7523719
+node/5432949706,restos_du_coeur,Les Restos du coeur,-0.5376542,47.4891252
+node/5432961111,banque_alimentaire,La Banque Alimentaire,-0.5375054,47.4893001
+node/5433131017,restos_du_coeur,Resto du Coeur,-4.5189221,48.5694462
+node/5471174332,secours_catholique,secours catholique,4.9059729,43.9805843
+node/5478787853,secours_catholique,Secours catholique - Caritas,-0.3710227,43.3056354
+node/5534064806,epicerie_solidaire,Épicerie solidaire O Bon cœur,2.5104403,48.812359
+node/5571671572,secours_populaire,Secours Populaire,2.2948809,49.8978666
+node/5580402970,secours_populaire,Secours Populaire Français,0.2316539,47.9919493
+node/5600214435,autre_banque_alimentaire,Restaurants du Coeur,3.9764805,47.8549749
+node/5600835192,croix_rouge,Croix-Rouge française - Unité locale du Val d'Avre,2.5732067,49.647567
+node/5605228611,autre_banque_alimentaire,Les Restaurants du Cœur,6.8436005,47.6308659
+node/5635197239,restos_du_coeur,Resto du coeur,5.956044,44.042223
+node/5653382752,croix_rouge,Croix-Rouge,6.0004477,44.0794845
+node/5683190089,croix_rouge,Croix Rouge Française,4.5062267,45.474566
+node/5698560221,croix_rouge,Croix Rouge Française,-1.0886655,49.1148585
+node/5707599607,secours_catholique,Secours Catholique,4.5084142,45.4741185
+node/5714020599,secours_populaire,Secours populaire,1.0756128,49.4272939
+node/5726677723,epicerie_solidaire,Épicerie Solidaire,6.1632223,48.7111964
+node/5736210495,croix_rouge,Croix-Rouge française - Antenne locale de Brignoles,6.0591515,43.4063331
+node/5736808430,restos_du_coeur,Les Restos du Coeur,6.0648335,43.406222
+node/5744217919,secours_catholique,Secours Catholique,3.020191,50.6424495
+node/5749038828,croix_rouge,Croix Rouge française - Délégation territoriale de Seine-et-Marne,2.6245477,48.5153906
+node/5749080921,secours_catholique,Secours Catholique Saint-Lô,-1.0935574,49.1170452
+node/5753960521,secours_catholique,Secours Catholique,-1.0935467,49.1171515
+node/5753988722,croix_rouge,Croix Rouge Française,-1.0886229,49.114562
+node/5788114773,epicerie_solidaire,"Épicerie solidaire ""Chez Serge""",3.0159949,50.6428624
+node/5791133837,secours_catholique,Secours Catholique de Villebon,2.2347675,48.7003957
+node/5811122741,restos_du_coeur,Resto du Cœur,5.1139869,47.5221589
+node/5853761186,croix_rouge,Croix Rouge Française,-1.0844298,49.1134774
+node/5863351120,secours_catholique,Secours Catholique,5.7207883,45.1822008
+node/5870659276,autre_banque_alimentaire,Graines de Solidarité,-0.5700147,44.8283663
+node/5885748850,secours_populaire,Secours Populaire,2.184151,48.6971562
+node/5887567878,secours_catholique,Secours Catholique,0.9577205,43.1020557
+node/5892994616,secours_populaire,Secours Populaire Français,2.3352773,48.9065371
+node/5957021028,banque_alimentaire,Le Panier Couramiaud / Banque Alimentaire de la Loire,4.5094539,45.4704799
+node/6017722286,croix_rouge,Croix-Rouge française,-1.5608739,47.22007
+node/6034828785,autre_banque_alimentaire,Les Restaurants du cœur,-0.8703711,47.0601172
+node/6044388658,secours_populaire,Secours populaire (éducation),0.6970701,47.383884
+node/6063674733,croix_rouge,Croix-Rouge française - Délégation régionale Occitanie,1.4026919,43.6137677
+node/6064713606,croix_rouge,Croix-Rouge Française,3.0885505,50.3785118
+node/6085786744,autre_banque_alimentaire,Les Restaurants du Cœur,3.2445958,45.8035792
+node/6096780730,restos_du_coeur,Restos du Cœur,2.3021682,48.825652
+node/6133135981,secours_populaire,Secours Populaire Francais,4.8061848,43.6327815
+node/6185116001,autre_banque_alimentaire,,-0.1904395,44.5746378
+node/6186686315,epicerie_solidaire,Epicerie Sociale,2.7173384,50.4711561
+node/6189671484,secours_catholique,Secours catholique,-1.4647593,43.4956362
+node/6196044973,epicerie_solidaire,Locaux de l'association Activille : espace d'Eco-working et épicerie solidaire Wicasaya,2.4387921,48.9049204
+node/6199130411,croix_rouge,Croix-Rouge Francaise,4.8467382,47.0214375
+node/6207195409,banque_alimentaire,Banque alimentaire,2.3324999,48.8094915
+node/6220820043,croix_rouge,Croix Rouge Française,4.3836884,45.4379239
+node/6245739995,croix_rouge,Croix-Rouge Française,3.8826035,43.6170065
+node/6256695341,croix_rouge,Croix Rouge Française - Unité Locale de Lille,3.0783791,50.6227655
+node/6274914999,autre_banque_alimentaire,,3.3182091,43.7338802
+node/6299518255,secours_populaire,Secours populaire,5.5644755,45.325967
+node/6325471103,epicerie_solidaire,Le 104 AGORAé - Épicerie Solidaire Étudiante,4.815608,43.9511178
+node/6325485025,epicerie_solidaire,Épicerie sociale,4.8137353,43.9504143
+node/6340709910,secours_populaire,Secours populaire français,-0.752188,48.0765414
+node/6349042459,secours_catholique,Secours Catholique,-1.4279994,46.4933126
+node/6388656698,restos_du_coeur,"Les Restos du Coeur, etc.",2.6741163,48.8652274
+node/6389664812,secours_catholique,Secours Catholique - Accueil de jour,0.3473445,46.579737
+node/6445036505,restos_du_coeur,Les Restos du Coeur,1.9813415,46.5787581
+node/6466267813,secours_catholique,Secours Catholique,6.1284474,45.9079059
+node/6537254968,croix_rouge,DT24 Croix-Rouge française,0.6641394,45.1931884
+node/6557905900,croix_rouge,Croix Rouge,4.1152438,46.4499273
+node/6562606858,secours_catholique,Le Secours Catholique,1.0686036,47.7982843
+node/6566314504,croix_rouge,Croix-Rouge française - Délégation territoriale du Var,5.8761124,43.1303844
+node/6594865110,autre_banque_alimentaire,Restaurant du Cœur,3.0201811,50.6406818
+node/6595643416,autre_banque_alimentaire,Relais alimentaire,4.8398747,44.9447228
+node/6631848485,croix_rouge,Croix-Rouge - Centre d'accueil des demandeurs d'asile,4.3795199,43.8297726
+node/6652619593,croix_rouge,Croix Rouge - Délégation locale,1.7563692,44.1536085
+node/6655547763,secours_populaire,Secours Populaire Français,-1.6268119,48.1022691
+node/6689555991,secours_catholique,Secours Catholique,-1.6850565,47.8421311
+node/6689555992,autre_banque_alimentaire,Les Restaurants du Coeur,-1.6844952,47.8422198
+node/6690602810,secours_catholique,Secours Catholique,3.3836174,45.2939287
+node/6708627843,autre_banque_alimentaire,Restaurants du cœur,5.0410227,47.3077894
+node/6708627844,autre_banque_alimentaire,Restaurants du cœur,5.0156182,47.301138
+node/6731627785,secours_catholique,Secours Catholique,4.5838479,48.7262795
+node/6769038561,secours_catholique,Secours Catholique,5.689158,45.7586753
+node/6778205928,epicerie_solidaire,Le panier de Léontine épicerie solidaire,5.1489495,45.6067048
+node/6797571713,autre_banque_alimentaire,Le Panier Solidaire,2.3279695,48.785936
+node/6813210348,croix_rouge,Croix-rouge francaise,4.8398645,44.9447915
+node/6827277398,secours_catholique,Secours catholique,-2.8678195,47.6538823
+node/6833151562,secours_populaire,Secours Populaire,5.6827881,45.750768
+node/6833151563,croix_rouge,Croix Rouge Française,5.6826647,45.7505789
+node/6833151564,restos_du_coeur,Restos du Coeur,5.6825762,45.7504423
+node/6837343293,autre_banque_alimentaire,Les Restaurants du Coeur,6.1181126,45.9001077
+node/6844767226,croix_rouge,Croix-Rouge française,5.1590762,48.7743807
+node/6845011229,secours_catholique,Secours catholique,5.1558092,48.7743604
+node/6864925881,secours_populaire,Secours populaire français,5.159689,48.7703901
+node/6906557085,croix_rouge,Croix Rouge française,2.8963494,42.6986043
+node/6911946594,secours_populaire,Secours Populaire Français,2.3574203,48.7006476
+node/6948779223,croix_rouge,Croix-Rouge française - Unité locale Montpellier-Hérault,3.8728617,43.6143335
+node/6948779224,croix_rouge,Croix-Rouge française - Délégation territoriale de l'Hérault,3.8322457,43.6472361
+node/6949147974,croix_rouge,Croix-Rouge française - Unité locale Entre Orb et Larzac,3.3224094,43.7393501
+node/6949147975,croix_rouge,Croix-Rouge française - Unité locale d'Agde,3.4675276,43.3094419
+node/6949147976,croix_rouge,Croix-Rouge française - Unité locale Ouest-Hérault,3.2228947,43.3402691
+node/6974057986,secours_catholique,Secours Catholique,2.4701406,49.2561376
+node/6988333074,croix_rouge,Croix-Rouge,1.0977997,49.4406638
+node/6995424288,restos_du_coeur,Les Restos Du Coeur - Antenne Eysines,-0.637528,44.8906564
+node/7006169685,secours_catholique,Secours Catholique Réseau Mondial Caritas,4.0244145,49.2532044
+node/7040218369,restos_du_coeur,Resto du Coeur Tours Europe,0.6813086,47.4225499
+node/7040500701,restos_du_coeur,Les Restos du Coeur Amboise,0.987757,47.4103025
+node/7053756985,secours_populaire,Secours Populaire,4.0147465,49.2429682
+node/7058409004,secours_catholique,Secours Catholique,1.4564004,43.6152755
+node/7069877775,secours_catholique,Secours Catholique,2.3600243,48.9364423
+node/7070179414,autre_banque_alimentaire,Les Restaurants du Coeurs,-1.2333567,43.1680381
+node/7080101586,secours_catholique,Café Solidaire Secours catholique,-4.1033865,47.9937671
+node/7098194798,secours_catholique,Secours Catholique,3.4273651,46.1305083
+node/7102174567,secours_catholique,Secours Catholique,4.6259513,43.6742599
+node/7121647063,croix_rouge,Croix Rouge - Délégation régionale Pays de la Loire,-1.5689214,47.2179536
+node/7123362740,autre_banque_alimentaire,3aMIE,5.711683,45.1862248
+node/7125174485,epicerie_solidaire,Repair Café Auxerre - antenne Epicerie Solidaire de l’Auxerrois,3.5669249,47.8072749
+node/7132766896,restos_du_coeur,Les Restos du Coeur,0.4823114,44.8586699
+node/7133170685,croix_rouge,Croix-rouge,4.6284186,44.1587316
+node/7160365319,epicerie_solidaire,Épicerie Solidaire,7.2789541,43.7035484
+node/7179084155,secours_catholique,Secours catholique,-4.4721911,48.3994042
+node/7184263995,croix_rouge,Croix-Rouge française - Unité Locale Lyon Rive Gauche,4.8649629,45.7372161
+node/7188734563,secours_catholique,Secours Catholique,6.2363626,46.1984847
+node/7254576843,croix_rouge,Croix-Rouge française,4.1834331,45.5393601
+node/7282808573,restos_du_coeur,LEs Restos du Coeur d'Athis-Mons,2.3855076,48.6963972
+node/7294902431,secours_populaire,Secours Populaire Français,5.2644387,45.6079025
+node/7302384406,epicerie_solidaire,Épicerie Solidaire,2.5542762,48.8343248
+node/7318860299,croix_rouge,Croix rouge française,4.0676978,45.60561
+node/7319609716,secours_populaire,Secours populaire,6.1158877,45.9055986
+node/7333451252,banque_alimentaire,Banque Alimentaire,-0.8703874,47.0597128
+node/7333451254,croix_rouge,Croix-Rouge française,-0.8710023,47.0598139
+node/7343061998,croix_rouge,Centre Placement Familial Croix Rouge,6.047424,47.2599941
+node/7351274291,restos_du_coeur,Restos du Coeur,6.5085443,43.9666317
+node/7357803267,restos_du_coeur,Restos du Coeur de Côte d'Or,5.0723198,47.3454115
+node/7383305478,epicerie_solidaire,Épicerie Sociale Sucre d'Orge,2.2898863,48.6021726
+node/7406014969,secours_populaire,Le Secours Populaire,-0.8858388,47.0432001
+node/7410219650,secours_populaire,Secours Populaire,1.3821148,43.6399298
+node/7443741077,restos_du_coeur,Restos Bébé Poissy,2.0494553,48.932239
+node/7453410244,croix_rouge,Croix-Rouge française - Unité locale de Dijon,5.1048369,47.3077472
+node/7473566621,autre_banque_alimentaire,,-3.6238062,47.8158569
+node/7487142813,autre_banque_alimentaire,Terre'anoe,2.4803777,48.7980927
+node/7498523224,croix_rouge,Croix rouge Française - Centre maternel de Talant,5.0135108,47.3304496
+node/7502678044,secours_populaire,Secours Populaire Français,1.930747,47.9351824
+node/7513687447,secours_populaire,Secours Populaire,4.5094018,45.4704833
+node/7548420111,banque_alimentaire,Banque Alimentaire de la Marne,4.0020922,49.2702878
+node/7549122515,autre_banque_alimentaire,ADAA Bourges nord,2.4069845,47.100502
+node/7549122516,autre_banque_alimentaire,ADAA Bourges sud,2.3889427,47.0735746
+node/7576830000,epicerie_solidaire,Épicerie Sociale Coup de Pouce,-2.0606715,46.7899352
+node/7605507929,croix_rouge,Croix-Rouge - Délégation Territoriale du Cher,2.432433,47.0968741
+node/7630248085,croix_rouge,Croix Rouge,2.3436971,48.8902914
+node/7635174445,secours_catholique,Secours Catholique,6.5912618,46.1053995
+node/7682606767,secours_populaire,Secours Populaire,3.8133187,48.2667569
+node/7698571446,croix_rouge,Croix Rouge Française Challans,-1.8691202,46.8451883
+node/7698571456,secours_populaire,Secours Populaire Français Antenne de Challans,-1.8693173,46.8452883
+node/7727410247,croix_rouge,Croix-Rouge Française,6.7663933,47.2192174
+node/7803625885,autre_banque_alimentaire,,0.5080222,46.5544238
+node/7809501026,croix_rouge,EHPAD de la Croix Rouge Russe,7.2668489,43.712331
+node/7832962033,secours_populaire,Secours populaire,4.2296398,47.2781792
+node/7836879505,secours_populaire,Secours Populaire,2.1820445,42.8768464
+node/7837131896,croix_rouge,La Croix Rouge Française,2.1765693,42.8768797
+node/7837399517,epicerie_solidaire,Épicerie solidaire - BKOL,5.413382,43.2694149
+node/7840734916,croix_rouge,Croix rouge française,5.048229,45.0478468
+node/7857470206,croix_rouge,Croix-Rouge,5.8273235,46.1058656
+node/7862300464,secours_catholique,Secours catholique,-1.7176971,48.1217369
+node/7877339788,croix_rouge,Croix-Rouge,-1.4406178,46.6806875
+node/7885202506,croix_rouge,Croix-Rouge Côtes d'Armor,-2.7629483,48.5181928
+node/7890821353,secours_populaire,Secours Populaire Français,-0.471031,46.3289757
+node/7945658539,secours_catholique,Secours Catholique,1.131246,49.4591637
+node/7964454015,secours_populaire,Secours Populaire Français,4.1742729,46.1572467
+node/7988113192,croix_rouge,Croix Rouge,5.5932916,43.2015254
+node/8026086626,autre_banque_alimentaire,Le P’tit plus,1.0648118,49.4224591
+node/8026425732,autre_banque_alimentaire,Entr'aides a compiegne contre l'exclusion,2.8076392,49.4123968
+node/8037384395,epicerie_solidaire,Epicerie Solidaire,3.2009593,50.6688308
+node/8039932109,restos_du_coeur,Les Restos du Cœur,5.7115483,46.8386157
+node/8060619556,croix_rouge,Croix-Rouge,4.7598454,45.9821602
+node/8068921945,secours_populaire,Secours populaire,6.2336308,44.0886693
+node/8068921946,croix_rouge,Croix Rouge française,6.2335505,44.0886084
+node/8068921947,secours_catholique,Secours Catholique,6.2334405,44.0885319
+node/8101744114,autre_banque_alimentaire,AGORAé,4.8703672,45.7811034
+node/8118790515,secours_populaire,Secours populaire,7.7513183,48.5619979
+node/8131627643,croix_rouge,Croix-Rouge,-0.574633,44.8477716
+node/8144049360,croix_rouge,Croix-Rouge Française,2.4037843,48.885709
+node/8144049362,restos_du_coeur,Les Restos du Coeur,2.3991627,48.88853
+node/8150743949,secours_populaire,Secours Populaire Francais,0.6823383,47.4211529
+node/8150848639,restos_du_coeur,Les Restos du Cœur,5.9663654,47.2270203
+node/8176522535,banque_alimentaire,Banque Alimentaire des Bouches-du-Rhône,5.4504432,43.2917547
+node/8176952692,epicerie_solidaire,L'épicerie Solidaire,-0.566537,44.8304718
+node/8177621793,secours_populaire,Secours Populaire Français,-2.7694458,48.5011819
+node/8180098555,secours_populaire,Secours Populaire Français - Comité de Saint-Martin d'Hères,5.7554125,45.1687541
+node/8205058335,autre_banque_alimentaire,Paniers du Seignanx,-1.3865074,43.5430525
+node/8205618816,epicerie_solidaire,Épicerie Solidaire Madeleine Dietz,3.4922164,50.3634807
+node/8205906847,banque_alimentaire,Banque alimentaire de Bayonne et du Pays Basque,-1.4498076,43.4831132
+node/8214218580,autre_banque_alimentaire,Frigo Zéro Gaspi,-0.567809,44.814056
+node/8215400480,secours_populaire,Secours Populaire,2.5937819,48.8908723
+node/8224173999,epicerie_solidaire,Épicerie Solidaire,2.5523978,48.8031499
+node/8263878640,croix_rouge,Croix Rouge,-0.7100988,49.2835546
+node/8269583673,croix_rouge,Croix-rouge francaise - Unité locale de Paris 20,2.3853762,48.8698477
+node/8274448009,croix_rouge,Croix-Rouge,2.378988,48.8687243
+node/8277399256,restos_du_coeur,Resto du coeur Pouilly-en-Auxois,4.5574059,47.2636864
+node/8281297870,autre_banque_alimentaire,Le P'tit Plus,0.7881409,47.2861436
+node/8284213510,croix_rouge,Croix Rouge,-0.1629013,45.6841924
+node/8292876872,autre_banque_alimentaire,Aide alimentaire,-1.4878875,43.539152
+node/8292913019,autre_banque_alimentaire,,-1.4335331,43.6454082
+node/8292913020,secours_populaire,Secours populaire Français,-1.433582,43.6455272
+node/8293089624,autre_banque_alimentaire,,-1.3226002,43.7489376
+node/8293104043,autre_banque_alimentaire,,-1.1024306,43.5451775
+node/8293200755,autre_banque_alimentaire,AD40 : Centre d'activités d'Amou,-0.7414722,43.5934384
+node/8325866987,secours_catholique,Secours Catholique,4.0329644,49.2261474
+node/8327268566,croix_rouge,Croix Rouge,3.6072451,43.9918092
+node/8332279796,epicerie_solidaire,Epicerie solidaire La Fraternité,7.7083475,48.7303196
+node/8381781795,autre_banque_alimentaire,Espace social Grand Ramier,1.4389019,43.5901294
+node/8383158370,croix_rouge,Croix-Rouge Française,-1.4898223,43.4994061
+node/8395341143,autre_banque_alimentaire,Les Relais du Cœur,4.8034716,45.7643038
+node/8421030055,secours_populaire,Secours Populaire Français,5.3368146,45.9552814
+node/8424580253,epicerie_solidaire,Epicerie solidaire,6.4734104,43.5357666
+node/8440898991,croix_rouge,Croix Rouge Française,6.2072486,44.0626432
+node/8458506475,croix_rouge,Croix Rouge,6.3740444,47.811627
+node/8458506477,secours_catholique,Secours Catholique,6.3658892,47.813884
+node/8489027470,croix_rouge,Croix-Rouge de Sevran-Villepinte,2.5256837,48.9433629
+node/8500314741,croix_rouge,Croix-Rouge 49,-0.6064061,47.4768294
+node/8506468312,croix_rouge,Croix-Rouge,-1.0040923,46.8689913
+node/8506468313,croix_rouge,Croix-Rouge,-0.7966485,46.463413
+node/8506468314,croix_rouge,Croix-Rouge,-1.7690722,46.5069783
+node/8506468315,croix_rouge,Croix-Rouge,-1.7443851,46.4855448
+node/8506483623,secours_populaire,Secours Populaire Français - 85,-1.4136096,46.643624
+node/8521078425,secours_catholique,Délégation Secours Catholique,0.0213712,48.2825093
+node/8521078426,croix_rouge,Croix-Rouge,-0.0709529,47.6924335
+node/8521078427,croix_rouge,Croix-Rouge,0.5833363,47.7394556
+node/8521078428,croix_rouge,Croix-Rouge,0.1982597,47.9947958
+node/8521078430,croix_rouge,Croix-Rouge,0.0224585,48.2823958
+node/8521078434,secours_populaire,Secours Populaire Français - 72,0.2067685,47.9894832
+node/8521298183,croix_rouge,Croix-Rouge,-2.0297346,47.287746
+node/8521298184,croix_rouge,Croix-Rouge,-1.2648639,47.1584959
+node/8521298185,croix_rouge,Croix-Rouge,-2.2047701,47.2855636
+node/8521298186,croix_rouge,Croix-Rouge,-2.1457895,47.1708144
+node/8521298187,croix_rouge,Croix-Rouge,-2.0858002,47.4373746
+node/8521298188,croix_rouge,Croix-Rouge,-1.7493623,47.4804242
+node/8521298189,croix_rouge,Croix-Rouge,-1.9456845,47.3554561
+node/8521298190,croix_rouge,Croix-Rouge,-1.3875924,47.7011036
+node/8557149186,croix_rouge,Croix Rouge Française,-1.1856426,44.273222
+node/8558485179,croix_rouge,croix-rouge,6.8536583,47.6484608
+node/8594482186,restos_du_coeur,Restos du Cœur,2.8066156,50.5325583
+node/8632415687,croix_rouge,Croix Rouge,3.846363,45.3306556
+node/8632680919,croix_rouge,Croix-Rouge,1.3353217,43.4717962
+node/8635414984,croix_rouge,Boutique Solidaire Croix-Rouge française Biarritz,-1.5452392,43.4872673
+node/8635415004,croix_rouge,Croix-rouge,1.8815444,46.1667648
+node/8635415014,secours_populaire,Secours Populaire Français,1.2651569,45.8745937
+node/8635415015,secours_populaire,Secours Populaire,-0.1286114,45.0455665
+node/8635415016,secours_populaire,Secours Populaire,-1.1431554,46.1618503
+node/8635415017,secours_catholique,Secours Catholique,-0.9953436,46.3103944
+node/8635415018,secours_catholique,Secours Catholique,-0.520791,45.9429813
+node/8635415019,secours_catholique,Secours Catholique,-0.1358246,45.0373453
+node/8635415023,restos_du_coeur,Restos du Coeur,-1.1762311,46.1691612
+node/8635415025,restos_du_coeur,Restos du Coeur,-1.1194739,46.1505867
+node/8635415026,restos_du_coeur,Restos du Coeur,-1.1997807,46.165937
+node/8638031895,autre_banque_alimentaire,Le Panier des Batignolles,2.3180363,48.8880477
+node/8647894607,restos_du_coeur,Les Restos du cœur,-1.2282211,44.0633515
+node/8728800601,banque_alimentaire,Banque Alimentaire de Saumur,-0.0873392,47.2503408
+node/8736077579,croix_rouge,Croix-Rouge Française - Unité Locale de Saint-Amand Les Eaux,3.4290746,50.4533413
+node/8736125627,croix_rouge,Croix-Rouge Française - Unité Locale de Roubaix,3.1777101,50.6992222
+node/8736330455,croix_rouge,Croix-Rouge Française - Unité Locale de Tourcoing,3.1419788,50.7199778
+node/8736351093,croix_rouge,Croix-Rouge Française - Unité Locale de Dunkerque,2.3812549,51.0313943
+node/8736360138,croix_rouge,Croix-Rouge Française - Unité Locale de Valenciennes,3.5247783,50.3469776
+node/8736378895,croix_rouge,Croix-Rouge Française - Unité Locale de Fourmies,4.0441631,50.0168194
+node/8736384904,croix_rouge,Croix-Rouge Française - Unité Locale de Caudry,3.4045213,50.1199093
+node/8736397315,croix_rouge,Croix-Rouge Française - Unité Locale de Denain,3.3855037,50.3284483
+node/8736404395,croix_rouge,Croix-Rouge Française - Unité Locale de Douai,3.0815718,50.3819203
+node/8736437009,croix_rouge,Croix-Rouge Française - Unité Locale de Hautmont,3.9206469,50.2502566
+node/8736444923,croix_rouge,Croix-Rouge Française - Unité Locale de Hazebrouk,2.5376686,50.7245655
+node/8748760052,croix_rouge,Croix-Rouge Française - Unité Locale de Thumeries,3.0144529,50.5187223
+node/8769522420,croix_rouge,Croix Rouge,-0.3436386,46.2552747
+node/8785000488,restos_du_coeur,Restos du Cœur,6.4976208,44.5639063
+node/8824054346,croix_rouge,Croix-Rouge française,-4.2510153,48.4542321
+node/8830450878,secours_populaire,Secours populaire,-4.2640981,48.4447454
+node/8893167120,secours_populaire,Secours Populaire - Comité de Rezé,-1.5750793,47.1948126
+node/8902008401,croix_rouge,Croix Rouge Française,6.4968213,44.5637055
+node/8902937165,secours_populaire,Secours Populaire,6.4940038,44.5621726
+node/8935808152,autre_banque_alimentaire,Association Stop Misère,-0.539815,44.8295795
+node/8941074223,banque_alimentaire,La banque alimentaire,4.7565465,49.7317105
+node/8941074224,restos_du_coeur,Les restos du coeur,4.7565465,49.7316061
+node/8972522565,autre_banque_alimentaire,Les restaurants du coeur,3.9318304,44.4394528
+node/8999607268,restos_du_coeur,Resto du Coeur,0.1638706,47.2752137
+node/9016198844,secours_populaire,Secours Populaire,6.1454003,49.080314
+node/9022971495,secours_populaire,Secours Populaire,0.211857,49.1406345
+node/9063476888,restos_du_coeur,Les restos du cœur,5.4579094,43.5323984
+node/9063982522,restos_du_coeur,Restos du cœur,5.4577156,43.5363832
+node/9104908505,croix_rouge,Croix-Rouge -Unité locale Arles,4.6329061,43.6799052
+node/9133362528,croix_rouge,Croix-Rouge Française,3.8184048,47.2889206
+node/9180283199,croix_rouge,Croix-Rouge,5.4539655,46.7443409
+node/9207234967,secours_catholique,Secours Catholique,5.1703146,45.7490079
+node/9208235980,epicerie_solidaire,Épicerie solidaire L'Épice'Rill',4.9056468,45.8193843
+node/9215697517,epicerie_solidaire,Epicerie Solidaire,1.4490669,48.4474594
+node/9218132402,autre_banque_alimentaire,,0.2745488,47.7607133
+node/9221761981,autre_banque_alimentaire,Entreaide de la Baie,-1.7495633,48.5493524
+node/9244111248,croix_rouge,Croix-rouge française,2.1637226,43.9308654
+node/9250955114,croix_rouge,Croix rouge Française,6.026086,47.2409968
+node/9279895913,restos_du_coeur,Les Restos du coeur,-1.5107853,43.4878301
+node/9279895914,autre_banque_alimentaire,A.T.D. Quart-Monde,-1.5107558,43.4879352
+node/9279902994,epicerie_solidaire,Epicerie sociale,-1.5107036,43.4879164
+node/9279925406,autre_banque_alimentaire,Conférence Saint-Vincent-de-Paul,-1.5108121,43.4879118
+node/9285156922,secours_populaire,Secours Populaire Français,6.0061258,47.2415731
+node/9321940329,restos_du_coeur,Les Restos du Coeur,-1.1061578,43.5451897
+node/9346747994,secours_catholique,Estanquet - Secours catholique - boutique solidaire,-0.409078,43.5350362
+node/9360894875,restos_du_coeur,Restos du Cœur,1.8513519,47.9027322
+node/9370791269,autre_banque_alimentaire,"Les restaurants du coeur, Paris 10",2.3690413,48.877599
+node/9396841385,secours_populaire,Secours Populaire,4.6436689,43.8110106
+node/9441732692,restos_du_coeur,Restos du Coeur,-0.7372843,46.6486978
+node/9443236656,secours_populaire,Secours Populaire,-4.2785813,47.9035809
+node/9445648285,restos_du_coeur,Restos du coeur,-0.5578218,45.0386688
+node/9455530008,secours_populaire,Secours Populaire Français,1.302468,47.5969604
+node/9460832792,restos_du_coeur,Les Restos du Coeur,5.8531137,46.3811772
+node/9468161410,epicerie_solidaire,Épicerie Solidaire,-3.3496526,47.7621166
+node/9470881402,restos_du_coeur,Restos du coeur,0.81835,48.3161389
+node/9481740831,epicerie_solidaire,Agoraé (épicerie solidaire),2.3837893,48.82672
+node/9510119858,croix_rouge,Croix-Rouge Francaise,2.3138971,48.8277959
+node/9527699987,restos_du_coeur,Restos du coeur,-0.5617417,44.8302901
+node/9556815789,secours_populaire,Secours Populaire Français,-1.0341297,43.7052377
+node/9671685535,croix_rouge,Croix-Rouge Française,2.8664895,42.6382293
+node/9714532785,secours_populaire,Secours Populaire,2.4478359,48.8771236
+node/9720594297,restos_du_coeur,Restos du Coeur,-1.5579328,47.2959558
+node/9723330384,secours_populaire,Boutique solidaire - Secours Populaire Français,-0.5052334,43.9017802
+node/9724109717,epicerie_solidaire,Épicerie Solidaire,2.3649086,48.7856175
+node/9730783537,autre_banque_alimentaire,Au Petit Plus,2.4020208,48.8208485
+node/9763808347,epicerie_solidaire,Épicerie Solidaire,3.0466653,43.3279389
+node/9779398965,croix_rouge,Croix Rouge - Terre d'Argence,4.6467914,43.8079243
+node/9780876711,secours_populaire,Secours populaire,2.3604852,48.8326594
+node/9780970611,secours_populaire,Secours populaire français,0.0548564,43.236809
+node/9831003387,secours_populaire,Secours populaire français,4.6247862,45.5295774
+node/9852845874,secours_catholique,Secours catholique,1.4309072,43.6068784
+node/9853125235,secours_populaire,Secours Populaire,1.4304782,43.6355239
+node/9865150324,secours_catholique,secours catholique,6.0838056,44.5627108
+node/9871910377,epicerie_solidaire,Épicerie Solidaire Agorae,2.2135393,48.9027906
+node/9880540683,secours_catholique,Secours catholique,-1.756344,48.5502316
+node/9880540693,autre_banque_alimentaire,Solidarité Pays de Dol,-1.7555869,48.5500169
+node/9897293937,autre_banque_alimentaire,,2.036814,48.7676861
+node/9920992146,croix_rouge,Croix-Rouge,0.5706675,46.6813749
+node/9934129186,secours_catholique,Secours Catholique,6.2944619,45.7466484
+node/9981319099,croix_rouge,Croix-Rouge,-1.7524427,47.4845894
+node/10020185729,banque_alimentaire,Banque Alimentaire de la Creuse,1.8464398,46.1795724
+node/10025661149,secours_catholique,Secours catholique,-0.4907051,46.8420065
+node/10025661150,secours_populaire,Secours populaire,-0.4906956,46.8420291
+node/10026715661,epicerie_solidaire,Épicerie sociale,5.5790545,46.6746135
+node/10029521025,epicerie_solidaire,"Epicerie solidaire ""La Ruche Landaise""",-0.483061,43.8885974
+node/10033362817,autre_banque_alimentaire,Le Panier solidaire,-0.4356485,45.4466742
+node/10039911494,restos_du_coeur,Restos du Coeur,-1.0525712,46.6934043
+node/10040593832,croix_rouge,La Croix Rouge Française,-1.0314515,45.6324997
+node/10060962632,restos_du_coeur,Les Restos du Cœur,1.3324738,49.1608633
+node/10090601943,secours_catholique,Secours Catholique,0.2020307,47.993763
+node/10103287170,secours_catholique,Secours Catholique,3.8564976,44.7292925
+node/10113655040,croix_rouge,Croix-Rouge Française - Unité Locale de Rouen,1.0461482,49.484821
+node/10116494821,croix_rouge,Antenne locale de la Croix-Rouge Française,5.3676858,49.5191517
+node/10152029146,secours_catholique,Secours Catholique,6.3529328,46.9037046
+node/10214797666,autre_banque_alimentaire,Frigo Solidaire,-0.6329563,44.805258
+node/10215270307,secours_populaire,Secours Populaire Français,3.422606,43.4587501
+node/10223499079,autre_banque_alimentaire,Les Restaurants du Cœur,6.7154105,47.9955553
+node/10271474387,restos_du_coeur,Les restos du Coeur,-0.634179,44.9096402
+node/10272999753,secours_catholique,Secours Catholique,5.63734,45.2965171
+node/10291353996,secours_populaire,Secours Populaire,-0.0370253,48.7543171
+node/10294981267,croix_rouge,Croix Rouge Française,-0.8899209,43.2222449
+node/10295744872,secours_catholique,Secours Catholique,5.3425804,48.0286893
+node/10313052273,croix_rouge,Croix-Rouge,-0.4331546,45.4451554
+node/10555476029,secours_populaire,Secours Populaire Français,0.3332511,48.0259457
+node/10583955308,epicerie_solidaire,Epicerie Sociale,0.1093186,48.4378279
+node/10588534830,restos_du_coeur,Resto du cœur,-0.5183107,45.9439317
+node/10589557138,restos_du_coeur,Les Restos Du Cœur,1.8416187,42.7183675
+node/10591750212,banque_alimentaire,Banque Alimentaire des Alpes-Maritimes,7.1872299,43.7217563
+node/10592191333,epicerie_solidaire,Epicerie Sociale et Solidaire des Moulins,7.2035533,43.6761348
+node/10599412196,restos_du_coeur,Les Restos du Coeur,3.1416047,50.6186907
+node/10609127590,restos_du_coeur,Espace Jacqueline Jolivet Les Restos du cœur,0.1663593,47.9711164
+node/10612718659,restos_du_coeur,Resto du Coeur,-0.6099979,43.1938335
+node/10691885626,secours_catholique,Secours Catholique,6.6105281,47.0565858
+node/10697086374,secours_populaire,Secours populaire français - Fédération du Bas-Rhin & Boutique solidaire,7.7711141,48.5410033
+node/10704459884,autre_banque_alimentaire,Les Restaurants du cœur,4.3774778,46.6669618
+node/10707657821,restos_du_coeur,Les Resto du coeur,0.3539091,45.0340427
+node/10719903829,secours_catholique,Secours catholique,-0.4358872,45.4467097
+node/10719903832,autre_banque_alimentaire,Les Restaurants du Cœur,-0.4359072,45.4465269
+node/10744720468,secours_populaire,Secours Populaire Français,4.6412651,44.3753911
+node/10747237308,croix_rouge,Antenne locale Arlysère de la Croix-Rouge française,6.391473,45.6755343
+node/10751288509,epicerie_solidaire,Épicerie sociale - Chez Suzanne,5.7133105,45.1854656
+node/10763314369,epicerie_solidaire,Épicerie Solidaire,1.9691639,48.982392
+node/10855821776,restos_du_coeur,Resto du cœur,9.3774159,42.0573376
+node/10865096315,restos_du_coeur,Resto du coeur,3.4043746,46.3113177
+node/10873906133,secours_populaire,Secours Populaire Français,2.2959823,48.7425088
+node/10913395040,epicerie_solidaire,L'épicerie sociale,-1.1204004,46.1325741
+node/10924043977,autre_banque_alimentaire,Les Restaurants du Cœur,0.0953705,48.4333982
+node/10933576258,secours_populaire,Secours Populaire,-1.2210743,48.8407943
+node/10938275397,croix_rouge,Croix-Rouge Paris VI,2.3393992,48.8489773
+node/10942972737,autre_banque_alimentaire,L'épicerie,0.905153,45.8881157
+node/10944746465,croix_rouge,Croix-Rouge française,3.2384482,50.1791275
+node/10944746466,restos_du_coeur,Les Restos du Cœur,3.2385215,50.1789622
+node/10976401540,croix_rouge,La Croix Rouge Française,4.821956,45.2937497
+node/11015846862,epicerie_solidaire,Épicerie sociale,5.4951727,47.0977106
+node/11018283671,secours_catholique,Secours catholique,5.4940871,43.6923458
+node/11023162369,secours_catholique,Secours Catholique,6.1781658,49.1129365
+node/11028506375,autre_banque_alimentaire,,6.3429871,46.9091496
+node/11033262890,autre_banque_alimentaire,AGORAé Paris-Saclay,2.1693045,48.7001563
+node/11036822639,secours_catholique,Secours Catholique,-1.1470683,46.1556508
+node/11039918403,restos_du_coeur,Restos du Coeur,0.1437314,49.4907744
+node/11048301420,secours_populaire,Secours populaire,2.4243687,48.8699678
+node/11056140496,epicerie_solidaire,Epicerie Solidaire,2.5484543,50.4557156
+node/11062424400,croix_rouge,Croix-Rouge,1.1595324,46.2155105
+node/11067645674,croix_rouge,Les ateliers croix rouge,-0.7698988,43.3154417
+node/11077217944,restos_du_coeur,Restos du coeur,4.8760263,45.7531998
+node/11089445106,restos_du_coeur,Les Restos du Coeur,-0.0348232,43.7576065
+node/11097577560,autre_banque_alimentaire,Les Restaurants du Coeur de Chambéry,5.9168267,45.5993004
+node/11113913735,epicerie_solidaire,Épicerie sociale,2.6231541,48.8050458
+node/11138678423,autre_banque_alimentaire,Restaurant du Coeur,1.6092163,43.1165015
+node/11146334015,croix_rouge,Croix Rouge,7.3503953,47.8668149
+node/11147677468,restos_du_coeur,Les Restos du Coeur,5.2400907,46.2040725
+node/11149531713,secours_catholique,Secours Catholique,5.2170031,46.1989983
+node/11197605862,banque_alimentaire,CSE (banque alimentaire),4.8038008,45.7715067
+node/11224770087,secours_populaire,Secours Populaire Français - Antenne Orsay - Saclay,2.184194,48.6971943
+node/11246760671,secours_populaire,Secours Populaire Français,2.2413732,48.7122419
+node/11266682196,autre_banque_alimentaire,Secours alimentaire,-4.5298728,48.0173839
+node/11279812003,croix_rouge,Croix-Rouge UL La Plaine,2.3613719,48.9406926
+node/11298603714,croix_rouge,Croix-Rouge Française,5.3999407,43.3098321
+node/11298984729,secours_populaire,Secours Populaire Français,0.1576267,47.6442686
+node/11313396962,croix_rouge,Salle Croix Rouge,5.7488612,45.1862015
+node/11332770443,restos_du_coeur,Relai Resto du Coeur,2.5448929,48.7211301
+node/11332781392,autre_banque_alimentaire,Distribution alimentaire gratuite avec la Cuvée des Écolos,-0.6147357,44.7964291
+node/11360415851,autre_banque_alimentaire,Restaurants du Cœur,0.689478,47.3777984
+node/11369087613,restos_du_coeur,Restos du Cœur,2.0494937,48.9322262
+node/11372247961,epicerie_solidaire,Epicerie Sociale La Clairière,2.3063759,48.6362556
+node/11383723166,autre_banque_alimentaire,La Part du Colibri,4.4009592,45.4467829
+node/11396070045,restos_du_coeur,Les Restos du Coeur,4.3939779,45.4355133
+node/11407434114,croix_rouge,La Croix Rouge,2.2900949,48.6021802
+node/11420041984,croix_rouge,Croix-Rouge Française,5.5933097,45.3669446
+node/11425809664,restos_du_coeur,Restos du Coeur,2.3849291,48.9554439
+node/11453222105,restos_du_coeur,Restos du Coeur Drancy,2.4390969,48.9272477
+node/11459226073,epicerie_solidaire,L'épicerie solidaire,-1.1859336,46.1676696
+node/11473869654,restos_du_coeur,Restos du coeurs,-1.005144,46.8661983
+node/11509580099,autre_banque_alimentaire,Le Panier des Gones,4.8513826,45.7582834
+node/11545659057,secours_populaire,Secours Populaire,1.9451207,47.9064324
+node/11547229950,croix_rouge,Croix-Rouge Française Unité Locale Paris XVII,2.3156225,48.8834866
+node/11563961334,restos_du_coeur,Les Restos du Cœur de l'Orne,0.0910318,48.4427999
+node/11564274844,croix_rouge,Croix-Rouge Française,2.4494767,48.847961
+node/11590636312,autre_banque_alimentaire,Restaurant du Cœur,-4.0787107,48.5026709
+node/11592214655,autre_banque_alimentaire,Les Restaurants du Cœur,6.4375836,48.187666
+node/11598949557,secours_populaire,Secours Populaire Français,5.9734221,47.2239599
+node/11616436743,autre_banque_alimentaire,,6.7729718,47.3844435
+node/11618146807,restos_du_coeur,Restos du Cœur 91 - Orsay Université,2.1693108,48.7001118
+node/11638949044,croix_rouge,Croix-rouge française,2.3623851,48.869977
+node/11649674875,epicerie_solidaire,Épicerie sociale GALI,5.1807645,45.7485718
+node/11653980124,secours_catholique,Secours catholique,0.9806846,45.6520348
+node/11659220748,autre_banque_alimentaire,Epicerie Aubervilliers Solidarité,2.3815289,48.9125785
+node/11659815773,restos_du_coeur,Restos Du Coeur - Gers,0.5986667,43.6731279
+node/11660308396,restos_du_coeur,Resto du coeur,2.6387994,48.5180704
+node/11667150582,secours_populaire,Secours Populaire Français,3.0219194,50.5516466
+node/11690800862,restos_du_coeur,Les Restos du Coeur Orthez,-0.7658032,43.48723
+node/11690828272,secours_populaire,Le Secours Populaire Orthez,-0.7658539,43.4871643
+node/11693675168,restos_du_coeur,Les Restos du Coeur,3.5274351,43.3560408
+node/11705148503,croix_rouge,Croix-Rouge Unité locale Midi-Corrézien,1.6737429,45.0537004
+node/11751123806,croix_rouge,Croix Rouge 31,1.3373946,43.6102656
+node/11780923295,secours_populaire,Secours Populaire,0.982077,45.6549891
+node/11784619069,croix_rouge,Croix Rouge,1.564955,50.4096017
+node/11787227734,croix_rouge,Croix-Rouge St-Brieuc,-2.7865762,48.5195301
+node/11828172743,restos_du_coeur,Restos du coeur et Banque alimentaire,-1.2169508,48.8421688
+node/11873983976,autre_banque_alimentaire,La Salamandre,5.3904207,46.5301682
+node/11937411671,secours_populaire,Secours Populaire Français,2.6926907,50.4442097
+node/11937411672,autre_banque_alimentaire,Ressources du Samaritain,2.6927415,50.4441534
+node/11949695868,secours_populaire,Secours Populaire Français,1.4834909,43.6565387
+node/11960307729,autre_banque_alimentaire,Restaurant du coeur,-1.3228199,43.7490119
+node/11960730027,secours_populaire,Secours Populaire Français,-0.4835256,43.8887326
+node/11960730028,autre_banque_alimentaire,Panier Montois,-0.4836208,43.8888071
+node/11960730029,autre_banque_alimentaire,Restaurant du Coeur,-0.4836959,43.8888786
+node/11960730030,banque_alimentaire,Banque Alimentaire,-0.4838233,43.8890033
+node/11982817770,croix_rouge,Croix-Rouge Unité locale de Bugey,5.7797285,45.8504524
+node/11990683830,autre_banque_alimentaire,Le Cabas,4.3930833,45.4315514
+node/12019870373,secours_catholique,Caritas - Secours Catholique,2.3227384,48.8913393
+node/12019870374,secours_catholique,Caritas - Secours Catholique,2.3245328,48.8917123
+node/12039366326,secours_populaire,Secours populaire français,3.8951947,43.6185321
+node/12066075373,croix_rouge,Croix Rouge Française Délégation Locale,0.1424752,45.6481542
+node/12067745455,croix_rouge,Site d'Ambert de la Croix Rouge,3.7415593,45.5502022
+node/12080225513,epicerie_solidaire,Épicerie Solidaire Ti ar Sikour,-4.3339869,48.568169
+node/12080582220,croix_rouge,Croix-Rouge Française de Lesneven,-4.3269656,48.5720351
+node/12110366402,autre_banque_alimentaire,Boutique des Solidarités,0.0387178,43.6031089
+node/12149259974,autre_banque_alimentaire,réfrigérateur solidaire,-0.2110405,46.4131904
+node/12149259975,autre_banque_alimentaire,réfrigérateur solidaire,0.3425203,46.5833987
+node/12149259976,autre_banque_alimentaire,réfrigérateur solidaire,0.346277,46.5791279
+node/12185860501,secours_populaire,Secours populaire Pays des Écrins,6.5596213,44.789617
+node/12196884492,epicerie_solidaire,Epicerie Solidaire,3.8302171,43.6107449
+node/12197489916,epicerie_solidaire,Epicerie solidaire,2.3603871,48.9367229
+node/12231213467,autre_banque_alimentaire,Le P'tit magasin,-1.0053882,46.8662294
+node/12246722535,epicerie_solidaire,Epicerie Solidaire Dum,-1.6838534,48.1004481
+node/12247918085,restos_du_coeur,Resto du coeur,3.8847452,44.1058114
+node/12250337758,croix_rouge,Croix-Rouge,5.2226738,46.6301163
+node/12250498823,secours_populaire,Secours Populaire,3.0149205,50.6358377
+node/12251076449,croix_rouge,Centre de Santé de la Croix-Rouge,2.3328714,48.9339949
+node/12271576524,epicerie_solidaire,Épicerie solidaire des étudiants,0.148258,45.653764
+node/12271983044,epicerie_solidaire,L'épicerie sociale,0.116763,45.650231
+node/12273443980,autre_banque_alimentaire,Les Restaurants du Cœur,6.1383817,49.0728469
+node/12279049579,restos_du_coeur,Les Restos du Cœur de Moselle Ouest,6.1207102,49.0728357
+node/12285226642,epicerie_solidaire,"Épicerie sociale, solidaire et mixte la Cazerie",1.08481,43.2054033
+node/12301283700,secours_populaire,Secours Populaire,-2.0008693,48.6371594
+node/12312474840,epicerie_solidaire,Epicerie solidaire,7.322089,47.7721709
+node/12318869294,croix_rouge,Croix-Rouge Française – Pôle de Paris 16,2.2674795,48.8401543
+node/12323186278,secours_populaire,Secours Populaire,-1.1994171,48.3565202
+node/12323186279,secours_populaire,Secours Populaire,-1.1862109,48.3558749
+node/12323241466,secours_populaire,Secours Populaire,-2.0858012,47.6476342
+node/12378503417,restos_du_coeur,Les Restos du Cœur,2.4368026,48.8081762
+node/12402915727,epicerie_solidaire,L'arbre à pain - épicerie sociale,-0.9128711,43.9312545
+node/12402984111,epicerie_solidaire,L'arbre à pain - épicerie sociale,-0.8083391,43.8284562
+node/12404867452,secours_catholique,Secours Catholique,-0.9271072,43.7874229
+node/12404867453,autre_banque_alimentaire,Restaurant du coeur,-0.9271139,43.7873415
+node/12404867454,epicerie_solidaire,L'arbre à pain - épicerie sociale,-0.927122,43.7872438
+node/12415864664,epicerie_solidaire,"Épicerie Solidaire La Pigne de ""Pain""",-1.1679172,44.3961032
+node/12423130323,epicerie_solidaire,Epicerie sociale et solidaire,-1.0425529,43.7324163
+node/12427194967,secours_catholique,Secours Catholique,2.1916045,48.8116469
+node/12439071618,secours_catholique,Le Village - Secours catholique,2.302845,48.761632
+node/12460951264,autre_banque_alimentaire,Les restaurants du cœur,2.0743104,44.5691053
+node/12461002801,banque_alimentaire,Banque alimentaire,2.0743354,44.568975
+node/12473604926,secours_populaire,Secours Populaire Caritas France,3.2428309,50.4750723
+node/12481591316,croix_rouge,Croix-Rouge française - Unité locale de L'Isle-Jourdain,1.0827623,43.6127294
+node/12486671939,banque_alimentaire,Banque Alimentaire,2.3569388,48.8964143
+node/12503151756,secours_catholique,Secours Catholique - Délégation de Loire-Atlantique,-1.5535686,47.2434508
+node/12523843468,restos_du_coeur,Restos du Coeur - Centre d'activités,1.4109602,43.5930179
+node/12534290921,banque_alimentaire,Banque Alimentaire des Côtes-d'Armor,-3.4669785,48.7512232
+node/12578603698,croix_rouge,Vesti' Boutique - Croix Rouge Française,1.6547962,50.5129282
+node/12581859051,autre_banque_alimentaire,AGORAé,5.4412189,43.5258766
+node/12596648177,secours_populaire,Secours populaire du pays d'Arles,4.6327412,43.6860098
+node/12597970472,restos_du_coeur,resto du coeur,3.5213217,47.4617623
+node/12608537887,secours_catholique,Café Solidaire - Secours Catholique,-1.1699042,44.3929084
+node/12621499830,autre_banque_alimentaire,Les Restaurants du Coeur,-0.8084308,43.828225
+node/12628281441,autre_banque_alimentaire,,1.0802806,49.459071
+node/12629272713,secours_populaire,Secours Populaire Français,4.8605483,45.5422654
+node/12630006009,epicerie_solidaire,Epicerie Sociale  Sans Façon,-0.9128938,44.0298331
+node/12639663257,autre_banque_alimentaire,Epi’Sol,-0.5947077,43.6564708
+node/12641793124,secours_populaire,Comité de Morcenx du Secours Populaire,-0.9113025,44.0336864
+node/12641800489,secours_catholique,Antenne Secours Catholique de Morcenx,-0.9077614,44.0285967
+node/12646082060,epicerie_solidaire,L'Idéal Epicerie Sociale,-0.9170193,44.2136214
+node/12646455242,secours_catholique,Boutique Solidaire « Arc en ciel » Secours Catholique,-0.9190544,44.2004952
+node/12646462003,autre_banque_alimentaire,Restaurant du coeur,-0.9201444,44.2169137
+node/12652652682,autre_banque_alimentaire,Les restaurant du Coeur,-0.7802009,44.3118947
+node/12672776000,croix_rouge,Délégation du Pas-de-Calais Croix-Rouge française,2.7695655,50.290559
+node/12687593024,epicerie_solidaire,Épicerie solidaire SAWA,2.3651843,48.8950321
+node/12697529736,croix_rouge,Croix-Rouge française - Unité locale de Nancy,6.173354,48.6877262
+node/12706695701,croix_rouge,Croix Rouge Française,-0.7997486,48.070932
+node/12709233129,croix_rouge,Croix-Rouge française - Unité locale de Brest,-4.4570486,48.4110024
+node/12728411513,restos_du_coeur,Restos du Coeur,-0.3889051,49.1865857
+node/12754211488,epicerie_solidaire,Epicerie Solidaire et Responsable,1.468925,43.5722367
+node/12754440486,epicerie_solidaire,L'Épicerie Solidaire,2.9766505,42.5968449
+node/12758076201,epicerie_solidaire,Épicerie solidaire pour Tous,4.6462575,44.3710728
+node/12759042675,secours_populaire,Secours Populaire,-4.491624,48.4106581
+node/12759706136,epicerie_solidaire,L'épicerie solidaire,-2.7568523,48.5119813
+node/12762032723,croix_rouge,Croix-Rouge française,-0.3738436,49.1847854
+node/12784758356,croix_rouge,Croix Rouge - Paris 6,2.324423,48.8461294
+node/12802391516,autre_banque_alimentaire,Cop1,6.0211341,47.2344095
+node/12802479198,secours_catholique,Secours Catholique,2.3879266,51.0428999
+node/12804517035,autre_banque_alimentaire,Epicerie Le P’ty Breizh,-3.3098537,48.235406
+node/12804517036,secours_populaire,Secours Populaire Rostrenen,-3.3187554,48.2358514
+node/12817295905,epicerie_solidaire,Épicerie Solidaire,3.4339047,46.1311395
+node/12819999850,croix_rouge,Croix-Rouge Paris XIV,2.3310195,48.8291647
+node/12825796437,epicerie_solidaire,Épicerie sociale,0.4234039,47.1166973
+node/12862386934,croix_rouge,Croix-Rouge française - Unité locale de Vaucresson-Marne-la-Coquette,2.1693782,48.8432836
+node/12874283060,autre_banque_alimentaire,L’esprit de Barbara,0.1959769,48.0020479
+node/12909193395,restos_du_coeur,Les Restos du Cœur,2.3442539,48.9656745
+node/12966870869,restos_du_coeur,Les Restos du Cœur,2.5799986,44.372764
+node/12973586990,croix_rouge,Croix Rouge Française,2.349401,48.8689878
+node/12983333702,croix_rouge,Croix-Rouge Français Délégation Départmentale de Corse du Sud,8.7354151,41.919494
+node/12985765431,epicerie_solidaire,Épicerie solidaire,-3.0917539,48.0293542
+node/12994252458,restos_du_coeur,Restos du coeur,-0.122133,49.2888913
+node/13007301490,secours_populaire,Secours populaire français - antenne Montgallet,2.3869191,48.8430341
+node/13019529757,secours_catholique,Secours Catholique,1.6134662,43.1155763
+node/13030442425,croix_rouge,Croix-Rouge Française,4.7459683,44.5705467
+node/13040996365,epicerie_solidaire,Épicerie Solidaire,0.1636281,44.4984569
+node/13050071155,secours_populaire,Secours Populaire,2.42524,48.5970801
+node/13057678452,restos_du_coeur,Les restos du Coeur,2.2063301,43.9389623
+node/13065063133,restos_du_coeur,Restos du Coeur,3.4549318,46.8273615
+node/13069458145,secours_catholique,Secours Catholique,6.7672973,45.6167264
+node/13092552743,secours_populaire,Secours Populaire,3.8567786,44.7295014
+node/13104566861,secours_populaire,Secours populaire,2.4942577,48.6999535
+node/13105757347,epicerie_solidaire,Epicerie solidaire,-4.3296443,48.0946657
+node/13110426379,secours_populaire,Friperie Arlequin Secours Populaire Français,1.2960703,45.8832102
+node/13121975291,restos_du_coeur,Les Restos du coeur - Montélimar,4.7527649,44.5563105
+node/13147047318,restos_du_coeur,Les Restos du Cœur,0.9609994,47.4248693
+node/13154726380,secours_populaire,Secours Populaire,6.0387774,43.190429
+node/13158297801,epicerie_solidaire,Épicerie solidaire - Croix-rouge française,5.0641304,44.5229848
+node/13164816065,secours_catholique,Secours catholique (accueil de jour),4.8093706,43.9424201
+node/13165962110,secours_populaire,Secours Populaire,-0.542712,44.8162863
+node/13191117798,epicerie_solidaire,Épicerie solidaire de Bellevue,-4.5085566,48.4044671
+node/13227805525,croix_rouge,Croix Rouge,2.5052622,46.7210833
+node/13239808204,secours_populaire,Secours populaire Français - Comité de Champigny-sur-Marne,2.5145269,48.8249344
+node/13243134497,secours_catholique,Délégation de la Loire du Secours Catholique,4.3994499,45.4139571
+node/13261560961,autre_banque_alimentaire,RESTAURANT DU COEUR,-3.4913011,48.7457728
+node/13261568956,croix_rouge,ANTENNE LOCALE DE LANNION - Croix-Rouge française,-3.4511365,48.7316831
+node/13267043896,epicerie_solidaire,Épicerie Sociale,7.2612309,43.7167458
+node/13290038116,epicerie_solidaire,Épicerie solidaire le panier,0.4044947,48.0485466
+node/13325734702,restos_du_coeur,Les restos du coeur,1.7264377,44.7773311
+node/13339308349,croix_rouge,Croix-Rouge française,5.0899154,43.6405883
+node/13342879151,epicerie_solidaire,Epicerie sociale et solidaire,3.0818262,45.0365001
+node/13348156314,secours_populaire,Secours Populaire Francais,1.3554135,43.5989567
+node/13359889323,secours_catholique,Secours catholique,3.22106,49.6122805
+node/13364403145,secours_populaire,Secours populaire français,4.065064,45.6103142
+node/13380947516,secours_populaire,Secours Populaire Français,6.9790233,43.5489048
+node/13388234361,secours_catholique,Secours Catholique de Gannat,3.198694,46.0999697
+node/13388846322,secours_populaire,Secours Populaire,0.7415084,44.8393932
+node/13394988273,secours_populaire,Secours Populaire Français,5.4675603,43.4555042
+node/13414565435,croix_rouge,Unité Locale de Lyon Rive Droite - Croix-Rouge française,4.8021398,45.7681072
+node/13415208709,restos_du_coeur,Les Restos du Cœur,-0.6562152,49.0796055
+node/13433465384,restos_du_coeur,Les Restos du Cœur,2.4198702,48.8928267
+node/13453053576,restos_du_coeur,Restos du Coeur : Centre Dolet,1.9140136,47.8847943
+node/13455539701,restos_du_coeur,Restos du Coeur,4.0360982,46.2772926
+node/13511659001,secours_catholique,secours catholique,3.1111954,50.6264056
+node/13514251371,croix_rouge,Jardin de la Croix Rouge Insertion,3.4857781,43.4673812
+node/13528616700,secours_catholique,Secours Catholique,3.8896775,45.0419766
+node/13529340079,croix_rouge,CeGIDD de la Croix Rouge - Paris,2.3390856,48.8658093
+node/13546860853,secours_catholique,Secours Catholique,-1.4199309,46.6710828
+node/13583004178,restos_du_coeur,Restos du coeur,0.1046482,49.517961
+node/13658855316,secours_populaire,Secours populaire,2.2691022,49.9090839
+node/13659034776,autre_banque_alimentaire,Petit marché solidaire,3.1965498,45.7293038
+node/13684385906,secours_catholique,Secours Catholique,2.2158207,47.1445396
+node/13695130666,secours_populaire,Secours Populaire - Comité de Villetaneuse,2.3438548,48.9636423
+node/13749548260,autre_banque_alimentaire,,1.4875647,49.0829577
+node/13753288258,restos_du_coeur,Les Restos du Cœur,-1.8131394,46.9856319
+node/13759552594,banque_alimentaire,Banque Alimentaire de Charente-Maritime,-1.1042664,46.1643118
+node/13763999854,croix_rouge,Croix Rouge Francaise,1.8227913,46.4323564
+node/13767704826,secours_populaire,Secours Populaire,1.6079113,42.9650737
+node/13799487696,secours_catholique,Secours Catholique,1.9866961,46.5808025
+node/13800701001,restos_du_coeur,Restos du coeur,-0.3321663,43.31644
+node/13818357983,secours_populaire,Secours Populaire,4.0646736,45.4236325
+node/13831975707,secours_populaire,Secours populaire,2.1503264,48.4394478
+node/13834392512,restos_du_coeur,Les Restos du Coeur,7.2141705,48.4732602
+node/13839964526,croix_rouge,Croix-Rouge française,6.1233645,45.8985824
+node/13846653406,autre_banque_alimentaire,Restaurants du Cœur,2.8387565,49.4292015
+node/13846653413,banque_alimentaire,Banque Alimentaire Oise,2.8465484,49.4289593
+node/13860019297,croix_rouge,Croix-Rouge française - Unité locale de Vanves-Malakoff,2.2930822,48.8213701
+node/13861147303,croix_rouge,Croix-Rouge française - unité locale de Schirmeck Saales,7.2052068,48.4548187
+node/13888058201,epicerie_solidaire,Le panier de Temahh - Epicerie Sociale,2.1673306,43.932662
+node/13902975349,croix_rouge,Croix-Rouge française,2.2874736,48.8587318
+node/13911397939,secours_populaire,Secours Populaire Français,2.5801249,44.360767
+node/13939373127,epicerie_solidaire,Épicerie sociale Epi'Com,-1.5183499,48.1040455
+node/13947569239,autre_banque_alimentaire,,-0.4020672,44.7067397
+node/13949092993,secours_catholique,Secours catholique,6.1833423,48.6865459
+node/13976584187,banque_alimentaire,Banque Alimentaire de Moselle,6.1763337,49.1410673
+node/13981028904,autre_banque_alimentaire,,4.8330168,43.9395887
+node/13988678346,secours_catholique,Accueil de jour du Secours Catholique,6.1826616,49.117625
+node/13989641926,restos_du_coeur,Les Restos du Cœur,2.0631087,48.806429
+node/14003105675,banque_alimentaire,Banque Alimentaire,2.4381366,47.4808761
+node/14014238202,secours_populaire,Secours populaire,-4.3225848,48.0890005
+node/14027522024,epicerie_solidaire,L'Épicerie Sociale,4.4101019,45.4264165
+node/14028514320,croix_rouge,Croix-Rouge des Ardennes,4.6829794,49.7924932
+node/14045245221,secours_populaire,Secours Populaire Français,2.3643251,48.7906834
+node/14063272230,restos_du_coeur,Les Restos Du Coeur,5.7162395,45.1555942
+node/14105191772,autre_banque_alimentaire,,-3.3200847,47.7236155
+node/14115768435,restos_du_coeur,Les Restos du Cœur,6.1832259,48.7047256
+node/14120923430,secours_populaire,Secours Populaire - Comité d'Auvers-sur-Oise,2.1605185,49.0676444
+node/14122751027,restos_du_coeur,Les Restos du Coeur Pontchâteau,-2.093091,47.4384527
+node/14122751028,secours_populaire,Secours Populaire,-2.0929995,47.4382444
+node/14122751029,croix_rouge,Croix-Rouge de Pontchâteau,-2.0930284,47.4383624
+node/14127968348,secours_catholique,Secours Catholique,6.0467912,43.3287798
+node/14129801179,secours_catholique,Secours Catholique,3.2353504,50.1729514
+node/14132562160,epicerie_solidaire,AGORAÉ Brest - Épicerie solidaire étudiante,-4.4983733,48.3998511
+node/14141753629,epicerie_solidaire,ÉPICERIE SOLIDAIRE ASEM,3.1821028,46.98547
+node/14141769990,epicerie_solidaire,Epicerie sociale et solidaire du Clunisois,4.6627603,46.4336954
+node/14141773333,epicerie_solidaire,Epicerie sociale de Clamecy,3.5282146,47.4570855
+node/14141851111,epicerie_solidaire,Epicerie sociale Au brin de partage,5.2366832,47.2326923
+node/14141868904,epicerie_solidaire,Epicerie sociale du Grand Chalon,4.8393252,46.7851312
+node/14142177788,epicerie_solidaire,Epicerie Sociale et Solidaire Itinérante,3.9793016,47.8604881
+node/14155791660,croix_rouge,UNITE LOCALE D'AUBAGNE - Croix-Rouge française,5.5756047,43.2986757
+node/14182509565,epicerie_solidaire,Epicerie solidaire,6.9421044,48.2897997
+node/14203052743,croix_rouge,Croix-Rouge française - Antenne Locale du Périgord Blanc,0.7026384,45.1871688
+node/14203052744,croix_rouge,Croix-Rouge française - Délégation Territoriale de la Dordogne,0.7026761,45.187001
+node/14256301523,banque_alimentaire,Banque Alimentaire du Nord,3.0376393,50.6346976
+node/14279844536,autre_banque_alimentaire,Centre alimentaire du Trégor,-3.4662492,48.7511438
+node/14301592754,secours_populaire,Secours Populaire,-4.0877335,48.195393
+node/14336034283,secours_catholique,Secours Catholique,2.3482645,48.6521573
+node/14358002030,restos_du_coeur,Les Restos du Cœur,4.5926706,44.7317864
+node/14363298461,banque_alimentaire,Banque Alimentaire Béarn et Soule,-0.404297,43.2922241
+node/14383180380,secours_catholique,Secours Catholique,2.0647967,47.2157349
+node/14414221334,restos_du_coeur,Les Restos du Coeur,-4.4597156,48.4110927
+node/14424726303,epicerie_solidaire,Épicerie Solidaire,3.5439854,50.4006186
+way/34564432,croix_rouge,Croix Rouge française,5.7219517,45.1843486
+way/42547621,croix_rouge,Croix-Rouge française - Délégation territoriale du Finistère,-4.5386333,48.3795592
+way/42863437,secours_populaire,Secours populaire,2.3494057,48.8335188
+way/44895094,secours_populaire,Secours Populaire Français,4.838729,45.7434354
+way/48869215,croix_rouge,Croix-rouge française,6.1736165,49.1131032
+way/62400780,secours_populaire,Secours Populaire,6.1279591,45.939308
+way/62530061,banque_alimentaire,Banque Alimentaire,2.8972486,42.7358795
+way/62930972,croix_rouge,Croix-Rouge Française,-0.356917,43.3123845
+way/63262592,restos_du_coeur,Les Restos du Cœur de la Loire,4.380936,45.4651631
+way/63266542,croix_rouge,Croix-Rouge Française - Unité Locale Grand Lochois,0.9905046,47.1268073
+way/63302212,autre_banque_alimentaire,Centre Clément Myionnet,4.3782142,45.441405
+way/63415630,banque_alimentaire,Banque Alimentaire du Béarn et de la Soule,-0.3949927,43.2990798
+way/63474548,restos_du_coeur,Les Restos du Coeur,3.1654165,45.7479582
+way/63602632,restos_du_coeur,Les Restos du Coeur Corbeil-Essonnes,2.4555738,48.6085985
+way/64326378,croix_rouge,Croix-Rouge française - Délégation territoriale des Hauts-de-Seine,2.245764,48.8385073
+way/64336189,croix_rouge,Croix-Rouge française - Unité locale de Parthenay,-0.2387648,46.6453396
+way/64408966,secours_populaire,Secours Populaire,1.3823212,43.6403801
+way/64435409,croix_rouge,Croix-Rouge française - Unité locale de Vouziers,4.7016651,49.3956188
+way/64924523,epicerie_solidaire,Épicerie solidaire,-2.1394296,48.5801421
+way/65086597,secours_populaire,Secours Populaire Français,2.3927872,47.0956049
+way/65445810,croix_rouge,Croix-Rouge française,1.4380953,44.4526177
+way/65554907,autre_banque_alimentaire,Les Restaurants du cœur – Les Relais du cœur,0.2331747,47.9965857
+way/65559088,autre_banque_alimentaire,Les Restaurants du cœur – Les Relais du cœur,0.1946308,47.9904279
+way/65631427,epicerie_solidaire,Épicerie sociale,4.4459522,45.4510577
+way/66115070,secours_populaire,Secours Populaire Français,3.2555384,45.5446857
+way/66310715,epicerie_solidaire,Asav Epicerie Solidaire,4.673837,45.2441108
+way/66688021,croix_rouge,croix-rouge française,3.1206018,45.7742358
+way/67399075,banque_alimentaire,Banque alimentaire de Rennes,-1.7668794,48.1460367
+way/67420385,epicerie_solidaire,Épicerie Solidaire Étudiante du Mans,0.1675196,48.0159074
+way/67693908,restos_du_coeur,Resto du Coeur,1.6641984,46.3056279
+way/67722878,secours_populaire,Secours Populaire Français,1.8697473,46.1796679
+way/67850550,secours_populaire,Secours Populaire de Privas,4.5972494,44.7335667
+way/68889781,croix_rouge,Croix-Rouge française,6.0886885,46.2493498
+way/69446263,secours_populaire,secours populaire,5.0580253,45.3322023
+way/69639847,secours_populaire,Secours populaire français,5.3833849,43.3263699
+way/69650566,autre_banque_alimentaire,L'Après M,5.388196,43.3311031
+way/69782011,croix_rouge,Croix Rouge,6.7421473,43.4341626
+way/70211472,secours_populaire,Secours populaire,1.2957023,45.8829723
+way/71102358,restos_du_coeur,AD37 - Les Restos du Coeur,0.6671221,47.3434457
+way/71628634,croix_rouge,Croix-Rouge française - Unité locale de Rueil-Malmaison,2.1764626,48.8852651
+way/72259315,croix_rouge,Croix-Rouge française - Unité locale des Berges de l'Oise,2.2242371,49.1052003
+way/72809216,croix_rouge,Accueil Croix Rouge Française,3.288819,48.1966089
+way/72813240,epicerie_solidaire,Épicerie solidaire,3.2981169,48.1966554
+way/73117613,secours_populaire,Secours populaire,2.3961547,48.9012664
+way/74612105,croix_rouge,Croix Rouge - Village du Bois Bouchaud,-1.5800165,47.2174111
+way/74762361,epicerie_solidaire,Épicerie sociale,-0.1411292,46.2204263
+way/75017511,secours_populaire,Secours Populaire Saint-Orens,1.5294576,43.5618733
+way/75144484,secours_populaire,Secours Populaire Français,2.1422211,43.9246344
+way/76406797,restos_du_coeur,Les Restos du cœur,2.3551359,51.0254134
+way/78081209,croix_rouge,Croix-Rouge française,-0.2499816,44.5516786
+way/78128586,croix_rouge,Croix-Rouge St-Brieuc,-2.7864666,48.519708
+way/78377162,autre_banque_alimentaire,Restaurants du coeur,4.8032581,44.1518955
+way/79250984,secours_populaire,Secours populaire,4.8127751,44.1379091
+way/79285060,restos_du_coeur,Resto du coeur,-1.96672,48.1453991
+way/79764444,croix_rouge,Croix Rouge Française,6.8622731,47.6353795
+way/79768595,croix_rouge,Croix-Rouge française - Unité locale de Bois-Colombes,2.2665441,48.9170457
+way/79824857,epicerie_solidaire,Épicerie solidaire Amandine,5.5899818,45.363511
+way/80259113,restos_du_coeur,Restos du cœur,-1.6858218,48.1295557
+way/80473623,secours_populaire,Secours populaire,2.1659063,48.4364341
+way/80688058,croix_rouge,Croix-Rouge française,2.4782316,49.2600304
+way/80703254,secours_populaire,Secours Populaire,-1.6335898,48.1015632
+way/80703282,croix_rouge,Croix-Rouge française - Délégation territoriale d'Ille-et-Vilaine,-1.6342275,48.102282
+way/80716521,croix_rouge,Croix-Rouge française - Unité locale de Rennes,-1.6345985,48.0959214
+way/81562487,restos_du_coeur,Resto du cœur,2.8736594,42.6888647
+way/82556792,croix_rouge,Croix-Rouge française - Unité locale de Courbevoie,2.2425181,48.897604
+way/83206305,banque_alimentaire,Banque Alimentaire de Franche-Comté,6.8053047,47.5118234
+way/84942278,secours_populaire,Secours Populaire,3.0942098,50.6349938
+way/85101780,epicerie_solidaire,Épicerie solidaire,3.1153871,50.6275914
+way/85458255,epicerie_solidaire,Épicerie Sociale,2.2988117,48.6876725
+way/85534429,secours_populaire,Secours populaire,-1.5650759,47.2270099
+way/86229708,secours_populaire,Secours Populaire,-1.4394758,46.6582861
+way/86666299,secours_populaire,Secours Populaire Français,-1.9580955,46.7098615
+way/88122391,croix_rouge,Croix-Rouge Française,0.3739975,46.5774905
+way/88240348,croix_rouge,Maison de quartier Croix-Rouge,4.006996,49.2364685
+way/88661410,secours_populaire,Secours Populaire Français,2.6739475,50.4869745
+way/88923351,croix_rouge,Croix-Rouge française - Unité locale de Thionville,6.1694556,49.3690905
+way/90118837,restos_du_coeur,Les Restos du Coeur,4.8214026,45.1666549
+way/90207596,secours_populaire,Secours Populaire Français- Magasins des couronneries,0.358992,46.5863525
+way/90411492,restos_du_coeur,Salle de la musique & Restos du Coeur,6.3497619,47.1518767
+way/90411799,secours_catholique,Secours catholique,6.3445818,47.1486694
+way/90809046,autre_banque_alimentaire,Ordre de Malte,-0.9624275,45.9464305
+way/91775117,restos_du_coeur,Les Restos du Cœur,2.7675585,43.2005675
+way/91808263,croix_rouge,Croix-Rouge française - Unité locale de Fontenay-aux-Roses,2.278527,48.791069
+way/92061346,restos_du_coeur,Les Restos du Cœur,2.9966905,43.1828264
+way/92108284,epicerie_solidaire,Epicerie sociale,2.9965305,43.182493
+way/94285714,autre_banque_alimentaire,Restaurant du Coeur,-4.0751255,47.981559
+way/94287358,croix_rouge,Croix Rouge française,-4.1336085,47.9936335
+way/94384072,secours_populaire,Secours Populaire Francais,-3.506519,47.8628305
+way/95455710,restos_du_coeur,Binet - Resto du Coeur,6.8688005,49.1193106
+way/95456128,secours_populaire,Secours Populaire,6.8697826,49.1195999
+way/95906480,autre_banque_alimentaire,Les Restaurants du Coeur,-2.0616413,48.4568714
+way/97770900,autre_banque_alimentaire,Centre départemental des Restaurants du Cœur,5.3692575,43.342672
+way/99100813,croix_rouge,Centre de formation de la Croix-Rouge française - Unité Locale de Martgues,5.040025,43.4079332
+way/99913855,autre_banque_alimentaire,,4.8279055,49.7354025
+way/102386149,restos_du_coeur,Restos du coeur,3.0486785,50.3847045
+way/102453984,secours_populaire,Secours Populaire Français,2.11822,49.054417
+way/102947327,croix_rouge,Croix-Rouge française - Unité locale de Chartres et Délégation Territoriale d'Eure-et-Loir,1.507831,48.4330675
+way/103719853,epicerie_solidaire,Epicerie sociale Geneviève De Gaulle-Anthonioz,2.227265,49.023195
+way/105037167,secours_populaire,Secours populaires,2.419101,49.001709
+way/106153320,secours_catholique,Secours Catholique - Lens,2.829986,50.4327615
+way/108188010,croix_rouge,Croix-Rouge française - Délégation territoriale du Nord,3.0054275,50.6452965
+way/109113164,croix_rouge,Croix-Rouge française - Délégation territoriale du Val-de-Marne,2.477984,48.7540925
+way/110124949,restos_du_coeur,Resto du coeur,3.5208635,50.36548
+way/112808390,croix_rouge,Maison pour tous / Centre Social Croix-Rouge Château Gombert,5.433187,43.3364575
+way/115143188,restos_du_coeur,Restos du coeur,2.619745,48.56717
+way/115901504,croix_rouge,Croix-Rouge française - Unité locale de Lunéville,6.4877736,48.5863662
+way/116177903,croix_rouge,Croix-Rouge française - Délégation territoriale des Yvelines,2.0557514,48.7675892
+way/116181698,restos_du_coeur,"Les Restos du Coeur, etc.",2.6742855,48.8651135
+way/116196279,epicerie_solidaire,"Épicerie solidaire ""l'Oasis""",2.7887855,48.8426595
+way/116955821,croix_rouge,Croix-Rouge française - Délégation territoriale de l'Essonne,2.4124135,48.6261555
+way/117868910,epicerie_solidaire,Epicerie sociale et solidaire EPIMUT - Montbard,4.338846,47.6229715
+way/118446195,autre_banque_alimentaire,,-3.9205847,47.8723418
+way/118744404,restos_du_coeur,Restos du Cœur de Blois,1.299045,47.5988325
+way/118868197,croix_rouge,Croix Rouge,1.3171525,47.581986
+way/119355436,restos_du_coeur,Resto du cœur,-0.3336938,49.1812455
+way/120003390,croix_rouge,La Croix Rouge,5.271281,45.6032705
+way/120466863,autre_banque_alimentaire,Croix-Ruge française,3.2230268,49.6188801
+way/121489299,secours_populaire,Secours populaire,3.5045645,43.6504585
+way/121586014,secours_populaire,Secours Populaire Français,4.848021,46.7967593
+way/122537492,secours_populaire,Secours Populaire,-2.0752391,47.6561035
+way/122582246,secours_catholique,Secours Catholique,6.1639945,48.61698
+way/124361856,croix_rouge,Croix Rouge Française,2.339841,48.780459
+way/124387664,banque_alimentaire,Banque Alimentaire de l'Orne,0.089673,48.443416
+way/124603035,secours_populaire,Secours populaire,1.5507052,45.1637066
+way/125942034,croix_rouge,Maison Relais Croix-Rouge,5.0595115,47.329945
+way/127764783,croix_rouge,La Croix Rouge,1.3294355,43.984468
+way/132163720,croix_rouge,Croix-Rouge française - Unité locale de Chaville,2.1997478,48.8193646
+way/132287369,croix_rouge,Croix-Rouge française - Unité locale de Saint-Cloud,2.2050748,48.843715
+way/133044714,secours_populaire,Secours populaire,1.3721347,44.7267045
+way/135829373,secours_populaire,Secours populaire,3.6997535,43.4064355
+way/136769458,restos_du_coeur,Restos du Cœur,0.237307,49.418874
+way/138323942,secours_catholique,Secours Catholique,2.8178675,49.414158
+way/140999826,epicerie_solidaire,Epicerie Sociale,2.882891,50.5232535
+way/141941118,autre_banque_alimentaire,Les Restaurants du Coeurs,2.5115085,48.902137
+way/142251307,croix_rouge,Croix-Rouge,2.5922925,49.2136365
+way/142522564,secours_populaire,Secours Populaire,2.7461985,47.63271
+way/142715609,autre_banque_alimentaire,La Ruche,6.1599755,48.73642
+way/143507602,secours_populaire,Secours Populaire Français,2.398618,48.760398
+way/144155270,epicerie_solidaire,Épicerie Solidaire Vannes Agglo,-2.7580075,47.670299
+way/145014312,croix_rouge,Croix-Rouge française - Unité locale de Pont-à-Mousson,6.0516485,48.903141
+way/145207213,croix_rouge,Croix-Rouge française - Délégation territoriale du Haut-Rhin,7.3560894,47.900539
+way/145470245,croix_rouge,Croix-Rouge française - Unité locale d'Antony,2.3069293,48.7354555
+way/145529286,croix_rouge,Croix-Rouge française - Délégation territoriale de Seine-Saint-Denis,2.530801,48.9468735
+way/146249676,restos_du_coeur,Les Restos du Cœur,2.3070682,48.7940567
+way/147368578,epicerie_solidaire,EPICERIE SOCIALE,3.5187715,47.459313
+way/147406218,croix_rouge,Croix-Rouge,2.5252275,42.6449975
+way/149302923,autre_banque_alimentaire,,5.0583837,47.2912537
+way/151755530,croix_rouge,Croix-Rouge Française,-0.0934775,47.2395345
+way/153636465,secours_populaire,Secours populaire - Antenne de Querqueville,-1.690916,49.6635585
+way/154031745,secours_catholique,Secours Catholique,5.343937,46.0466252
+way/154154558,banque_alimentaire,Banque alimentaire,-0.5599755,44.873162
+way/155030059,restos_du_coeur,Resto du coeur,6.8073805,47.4963935
+way/157240436,autre_banque_alimentaire,Relais de la solidarité,-1.5107335,43.4878925
+way/158139471,secours_populaire,Secours populaire français Accueil solidarité,5.4149985,43.297082
+way/158401016,restos_du_coeur,Les Restos du Coeur,4.8063592,43.6359642
+way/162487803,autre_banque_alimentaire,,-0.451186,44.9920355
+way/163377567,restos_du_coeur,Restos du Coeur,-0.447001,45.1377805
+way/164539984,secours_catholique,Secours Catholique,-0.879845,47.0637965
+way/167268226,epicerie_solidaire,Epicerie Sociale,7.9532945,49.0458625
+way/170761989,croix_rouge,Croix-Rouge française - Unité locale de Nanterre,2.1951475,48.9031079
+way/171345716,epicerie_solidaire,Épicerie Sociale,4.5895029,48.715935
+way/177445892,croix_rouge,Croix Rouge,-2.4569421,47.6659642
+way/179126620,croix_rouge,Croix Rouge,7.885331,48.9345865
+way/182611265,secours_catholique,Secours Catholique,1.3655737,48.7335623
+way/189689570,croix_rouge,Croix Rouge - Vestiboutique,2.2215232,46.3507159
+way/190068569,restos_du_coeur,Les Restos du Cœur,2.9336617,50.5292147
+way/198191318,banque_alimentaire,Banque alimentaire,-0.9757035,48.107208
+way/200518088,autre_banque_alimentaire,Salle Mille Club,2.2557373,48.7338909
+way/203473458,secours_populaire,Secours Populaire - Antenne de Quettehou,-1.302816,49.5937345
+way/211539841,restos_du_coeur,Centre d'activités des Restos du Coeur,6.0756586,43.1469648
+way/218383318,secours_populaire,Secours Populaire Français,1.1162953,44.0465184
+way/222030307,croix_rouge,Croix-Rouge française - Antenne locale de Hyères,6.1312456,43.1236505
+way/225393390,autre_banque_alimentaire,,2.1767985,45.9635115
+way/225441152,autre_banque_alimentaire,Les restaurants du coeur,6.334763,48.5984805
+way/228574364,secours_populaire,Secours Populaire,3.726209,48.5224645
+way/238855095,epicerie_solidaire,Épicerie solidaire Ti Folk,-3.604619,48.610857
+way/241605363,secours_populaire,Secours Populaire,2.8926515,50.500179
+way/247250271,secours_catholique,Secours Catholique,6.875493,48.070788
+way/269500815,epicerie_solidaire,Épicerie solidaire,-0.5311244,44.8411063
+way/278825494,secours_populaire,Secours Populaire,3.166228,43.6921125
+way/282561744,secours_catholique,Secours Catholique,0.6414492,48.7555311
+way/282564959,secours_populaire,Secours populaire - Antenne de L'Aigle,0.6346637,48.7628982
+way/283572806,epicerie_solidaire,Épicerie sociale,6.6318354,45.9440743
+way/285699139,autre_banque_alimentaire,Vivre solidaire,3.0696328,48.3416798
+way/307546462,croix_rouge,Croix-Rouge française Centre de Soins infirmiers,0.8184297,45.8241327
+way/318085500,restos_du_coeur,Centre Intercommunal d'Action Sociale / Resto du coeur,-0.917002,48.286293
+way/331267133,banque_alimentaire,Banque alimentaire du Cher,2.3921928,47.0959265
+way/355319191,restos_du_coeur,Restos du coeur,2.389079,48.9782395
+way/358248989,autre_banque_alimentaire,PaniSol,-1.6836095,47.853572
+way/385759146,autre_banque_alimentaire,Le Couvent,2.7374871,43.3242932
+way/390677694,epicerie_solidaire,Epicerie sociale,2.1978065,48.9723565
+way/445039438,restos_du_coeur,Local du resto du Coeur Saint-Cyr,2.0631766,48.8063715
+way/477910709,restos_du_coeur,Les Restos du Cœur de Moselle Ouest,6.1455923,49.0812291
+way/485208943,restos_du_coeur,"MSI, Resto du Coeur et banque alimentaire",2.7953482,50.3028008
+way/509273479,secours_populaire,Secours Populaire,-1.4490719,43.4042039
+way/522275202,secours_populaire,Secours Populaire Français,-2.5090072,47.3517901
+way/524667158,restos_du_coeur,Restos du Coeur,-0.7292699,47.2141142
+way/561317453,secours_catholique,Secours catholique,0.5003941,49.2301361
+way/568795434,restos_du_coeur,"Association ""Les restos du coeur""",5.2315481,45.615802
+way/568795435,restos_du_coeur,"Association ""Les restos du coeur""",5.2317438,45.615832
+way/581942970,banque_alimentaire,Banque Alimentaire de Haute Savoie,6.2793809,46.1857292
+way/588602802,autre_banque_alimentaire,Restaurants du coeur / relais,2.4447022,48.6246864
+way/627557428,croix_rouge,Maison de quartier Croix-Rouge - Espace Billard,4.0065007,49.2363665
+way/627558694,croix_rouge,Maison de quartier Croix-Rouge - Espace La Nacelle,4.006987,49.2364488
+way/627559527,croix_rouge,Maison de quartier Croix-Rouge - Espace Pays de France,4.0061572,49.2304515
+way/627560374,croix_rouge,Maison de quartier Croix-Rouge - Espace Watteau,4.0151814,49.2262891
+way/631597859,epicerie_solidaire,Épicerie Sociale,2.2531721,48.9951248
+way/678343921,banque_alimentaire,Banque alimentaire Bouches-du-Rhône,4.954868,43.8283651
+way/680061240,epicerie_solidaire,Épicerie sociale Oasis d'amour,5.1883171,45.7672291
+way/703018459,autre_banque_alimentaire,Les Restaurants du Coeur,5.7099508,45.1846735
+way/733920301,restos_du_coeur,Restos du coeur,2.4987819,48.8148835
+way/743137504,secours_populaire,Secours Populaire Français Fédération de l'Oise,2.4730528,49.2738878
+way/744894986,secours_populaire,Secours Populaire,5.5036003,43.6836124
+way/765260312,croix_rouge,Croix-Rouge Française de Dax,-1.0410636,43.7076877
+way/765260313,autre_banque_alimentaire,Restaurants du Coeur Dax,-1.0403555,43.7076358
+way/765260314,banque_alimentaire,Banque Alimentaire,-1.0405667,43.7075649
+way/765260316,secours_populaire,Secours Populaire Français,-1.0408569,43.7076925
+way/765260317,epicerie_solidaire,Épicerie Solidaire,-1.0408997,43.7075782
+way/790789839,croix_rouge,Croix-Rouge française FAM Professeur Marc Gentilini,3.2815285,48.0841042
+way/813673381,secours_catholique,Secours catholique,0.3756106,49.2449594
+way/830461767,croix_rouge,Croix Rouge Française,4.8323978,45.8129021
+way/859800753,autre_banque_alimentaire,Pôle social,6.2336471,44.088752
+way/881460746,croix_rouge,Vestiboutique Croix-Rouge,3.2268989,45.6950323
+way/883403050,epicerie_solidaire,Epicerie Sociale,2.4128025,49.3774114
+way/913328986,restos_du_coeur,Entrepôt des Restos du Coeur,3.9467839,43.6549876
+way/913328987,restos_du_coeur,Siège départemental des Restos du Coeur,3.94696,43.6554695
+way/918965478,secours_populaire,Secours Populaire de Tournefeuille,1.3141845,43.5927866
+way/925912249,restos_du_coeur,Restos du Coeur,-0.5718809,44.8677825
+way/964309320,restos_du_coeur,Restos du Coeur,-0.6205509,44.886333
+way/1013025187,croix_rouge,Croix-Rouge Française Ballan-Miré,0.6142513,47.3402538
+way/1039109034,secours_populaire,Secours Populaire Comité de Villejuif,2.364305,48.7906643
+way/1071441094,autre_banque_alimentaire,Bébés du cœur Cambrai,3.2379621,50.1791885
+way/1089567865,restos_du_coeur,Restos du Coeur,-0.9622019,45.9462961
+way/1239908606,secours_populaire,Secours Populaire - Plateforme régionale de collectage,-1.4179365,47.075484
+way/1277781279,epicerie_solidaire,Épicerie sociale et solidaire,4.8608936,45.7485785
+way/1297284819,croix_rouge,EHPAD Croix Rouge Française,5.8173288,46.1113927
+way/1318134094,banque_alimentaire,Banque Alimentaire de Savoie,5.887624,45.5875881
+way/1376249874,epicerie_solidaire,Epicerie Solidaire,2.4135928,49.0017435
+way/1392749945,secours_catholique,Association Secours Catholique,3.0245019,42.9125817
+way/1485025493,secours_populaire,Secours populaire,2.1779912,48.9220117
+way/1485025494,secours_populaire,Secours populaire,2.1780136,48.9221456
+way/1510166342,autre_banque_alimentaire,,3.7440994,45.5455783
+way/1524343039,restos_du_coeur,Les Restos du Coeur,-0.6087038,44.8296209
+way/1527895332,epicerie_solidaire,Epicerie sociale et solidaire EPIMUT - Quetigny,5.0982983,47.314666
+way/1527911894,croix_rouge,Croix-Rouge française,5.4240191,43.5280355
+way/1578356685,secours_populaire,secours populaire,5.1846256,43.3538203
+relation/1478371,croix_rouge,Croix-Rouge française - Unité locale de Paris 7,2.3175751,48.8515188
+relation/2017781,epicerie_solidaire,Épicerie sociale l'Oasis,2.455495,48.7077342
+relation/7536278,croix_rouge,Croix-Rouge française - Unité locale de Bourg-la-Reine,2.3153774,48.7816687
+relation/7539537,croix_rouge,Croix-Rouge française - Unité locale de Saint-Cloud,2.2138482,48.8463229
+relation/8291901,croix_rouge,Campus - Croix-Rouge française,2.3294759,48.815533
+relation/21148928,croix_rouge,Croix-Rouge Française,2.5430765,48.8280106

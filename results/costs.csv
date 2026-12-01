@@ -1,0 +1,4 @@
+option,tonnes_en_plus_an,cout_3ans,valeur_3ans,net_3ans,tonnes_non_recuperees_an,valeur_non_recuperee_3ans,repas_en_plus_an,euros_par_repas,isoles_vises,tournees,magasins_couverts
+A. Ne rien faire,0.0,0.0,0.0,0.0,108807.74289950001,652846457.3970001,0.0,0.0,,,
+B. Tournées vers les magasins isolés,365.81716200000005,3938629.7408180004,2194902.9720000005,-1743726.7688179999,,,731634.3240000001,1.794443668381893,95.326,40.0,
+C. Capacité dans les 30 bassins prioritaires,7793.0440503,31718211.7556867,46758264.3018,15040052.546113297,,,15586088.1006,0.6783445072075885,,,5271.0

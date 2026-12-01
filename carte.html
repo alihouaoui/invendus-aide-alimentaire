@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte interactive — invendus et aide alimentaire</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root { --bg:#f7f6f3; --panel:#fff; --ink:#1c1c1e; --ink2:#55555c; --muted:#8a8a90; --line:#e6e4de; --acc:#2a5bd7; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --panel:#1d1d20; --ink:#ececef; --ink2:#b4b4bb; --muted:#85858d; --line:#2d2d32; --acc:#7d9cff; } }
+  * { box-sizing:border-box }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+  .wrap { display:grid; grid-template-columns:350px 1fr; height:100vh }
+  @media (max-width:800px) { .wrap { grid-template-columns:1fr; grid-template-rows:auto 70vh } }
+  aside { overflow:auto; padding:16px 18px; border-right:1px solid var(--line); background:var(--panel) }
+  #map { height:100%; width:100%; background:var(--bg) }
+  h1 { font-size:17px; margin:6px 0 4px; line-height:1.3 }
+  nav a { color:var(--muted); text-decoration:none; font-size:13px; margin-right:12px } nav a.on { color:var(--ink); font-weight:600 }
+  .sec { margin-top:14px; padding-top:12px; border-top:1px solid var(--line) }
+  .sec > b { display:block; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:7px }
+  select { width:100%; font:inherit; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink) }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden }
+  .seg button { border:0; background:var(--panel); color:var(--ink2); padding:5px 10px; font:inherit; font-size:13px; cursor:pointer }
+  .seg button.on { background:var(--acc); color:#fff }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:6px 0 }
+  .row > span { font-size:12.5px; color:var(--ink2); min-width:92px }
+  input[type=range] { flex:1 }
+  .leg { margin-top:8px }
+  .leg .cl { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--ink2); font-variant-numeric:tabular-nums; margin:2px 0 }
+  .leg .cl i { width:22px; height:12px; border-radius:2px; flex:none }
+  .leg .sz { display:flex; align-items:flex-end; gap:14px; margin-top:8px; font-size:11.5px; color:var(--ink2) }
+  .leg .sz div { display:flex; flex-direction:column; align-items:center; gap:3px }
+  .leg .sz span { display:block; border-radius:50%; border:1.5px solid var(--ink) }
+  .kpi { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+  .kpi div { border:1px solid var(--line); border-radius:8px; padding:7px 10px }
+  .kpi .v { font-size:19px; font-weight:700; font-variant-numeric:tabular-nums }
+  .kpi .l { font-size:11.5px; color:var(--ink2) }
+  .note { color:var(--muted); font-size:12px }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums }
+  td { padding:4px 2px; border-bottom:1px solid var(--line) } td.n { text-align:right }
+  tr.z { cursor:pointer } tr.z:hover td { color:var(--acc) }
+  .tuiles { filter:saturate(.25) brightness(1.05) }
+  @media (prefers-color-scheme: dark) { .tuiles { filter:invert(1) hue-rotate(180deg) saturate(.2) brightness(.8) } }
+  .leaflet-tooltip { font:12.5px/1.45 -apple-system,BlinkMacSystemFont,sans-serif; padding:7px 9px }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <nav><a href="index.html">Synthèse</a><a class="on" href="carte.html">Carte interactive</a></nav>
+  <h1>Invendus des grandes surfaces et aide alimentaire</h1>
+  <div class="note">14 533 grandes surfaces (INSEE BPE 2025), lieux d'aide OpenStreetMap et annuaires officiels, modèle d'isolement. Survole une zone pour le détail, clique pour zoomer.</div>
+
+  <div class="sec"><b>Maille</b>
+    <div class="seg" id="maille"><button data-v="departements" class="on">Départements</button><button data-v="hexagones">Hexagones 10 km</button></div>
+  </div>
+
+  <div class="sec"><b>Couleur : indicateur</b>
+    <select id="ind"></select>
+    <div class="leg" id="leg"></div>
+  </div>
+
+  <div class="sec"><b>Taille des cercles</b>
+    <select id="taille">
+      <option value="">Aucun cercle</option>
+      <option value="perdu" selected>Tonnes non récupérées / an</option>
+      <option value="n">Nombre de grandes surfaces</option>
+      <option value="iso">Magasins isolés attendus</option>
+    </select>
+    <div class="leg"><div class="sz" id="legsz"></div></div>
+  </div>
+
+  <div class="sec"><b>Filtres</b>
+    <div class="row"><span>Magasins</span><div class="seg" id="type"><button data-v="tous" class="on">Tous</button><button data-v="s">Supermarchés</button><button data-v="h">Hypermarchés</button></div></div>
+    <div class="row"><span>Seuil d'isolement</span><div class="seg" id="seuil"><button data-v="5">5 km</button><button data-v="10" class="on">10 km</button><button data-v="15">15 km</button></div></div>
+    <div class="row"><span>Au moins <b id="minv">1</b> magasin(s)</span><input type="range" id="min" min="1" max="30" value="1"></div>
+    <div class="row"><span>Opacité</span><input type="range" id="op" min="20" max="100" value="80"></div>
+  </div>
+
+  <div class="sec"><b>Dans la zone affichée</b>
+    <div class="kpi">
+      <div><div class="v" id="k_n">–</div><div class="l">grandes surfaces</div></div>
+      <div><div class="v" id="k_osm">–</div><div class="l">« isolées » selon OSM brut</div></div>
+      <div><div class="v" id="k_mod">–</div><div class="l">isolées attendues (modèle)</div></div>
+      <div><div class="v" id="k_t">–</div><div class="l">t/an non récupérées</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><b id="toptitre">Zones en tête</b>
+    <table id="top"></table>
+  </div>
+  <p class="note">Sources : INSEE (BPE 2025, comparateur de territoires), Admin Express via france-geojson (Licence ouverte), © contributeurs OpenStreetMap (ODbL), DREAL Occitanie, Départements de l'Isère et du Finistère. Modèle : régression logistique validée sur territoire jamais vu (AUC 0,88). Tonnes : scénario central de params.json.</p>
+</aside>
+<div id="map"></div>
+</div>
+<script>
+const fmt = (x, d=0) => { let r = +(+(x ?? 0)).toFixed(d); if (r === 0) r = 0; return r.toLocaleString("fr-FR", {maximumFractionDigits:d, minimumFractionDigits:d}); };
+const $ = id => document.getElementById(id);
+// rampe séquentielle à une teinte, clair -> foncé (6 classes)
+const RAMP = ["#e3ebfb","#bccdf4","#8fabea","#5e85da","#3561c2","#1a3f94"];
+// index dans les tableaux [n, i5, i10, i15, o5, o10, o15, perdu]
+const IDX = {iso:{5:1,10:2,15:3}, osm:{5:4,10:5,15:6}};
+const IND = {
+  part:     {lab:"Part de magasins réellement isolés (modèle)", unit:" %", d:0, f:v => v.n ? 100*v.iso/v.n : null},
+  iso:      {lab:"Magasins isolés attendus (modèle)", unit:"", d:1, f:v => v.iso},
+  osm:      {lab:"Magasins « isolés » selon OSM brut (méthode de départ)", unit:"", d:0, f:v => v.osm},
+  ecart:    {lab:"Surestimation par OSM (OSM brut − modèle)", unit:"", d:0, f:v => v.osm - v.iso},
+  perdu:    {lab:"Tonnes d'invendus non récupérées / an", unit:" t", d:0, f:v => v.perdu},
+  perduMag: {lab:"Tonnes non récupérées par magasin", unit:" t", d:1, f:v => v.n ? v.perdu/v.n : null},
+  aosm:     {lab:"Lieux d'aide connus d'OSM", unit:"", d:0, f:(v,p) => p.aosm},
+  magAide:  {lab:"Grandes surfaces par lieu d'aide OSM", unit:"", d:1, f:(v,p) => p.aosm ? v.n/p.aosm : null},
+  pauv:     {lab:"Taux de pauvreté (départements)", unit:" %", d:1, f:(v,p) => p.pauv ?? null, dep:true},
+  perduPauv:{lab:"Tonnes perdues pour 1 000 personnes pauvres (départements)", unit:" t", d:1, f:(v,p) => (p.pop && p.pauv) ? 1000*v.perdu/(p.pop*p.pauv/100) : null, dep:true},
+};
+const st = {maille:"departements", ind:"part", taille:"perdu", type:"tous", seuil:10, min:1, op:.8};
+Object.entries(IND).forEach(([k,o]) => $("ind").insertAdjacentHTML("beforeend", `<option value="${k}">${o.lab}</option>`));
+
+const map = L.map("map", {zoomSnap:.25}).setView([46.6, 2.4], 6);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {attribution:'© <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>', maxZoom:14, className:"tuiles"}).addTo(map);
+
+fetch("results/map_agg.json").then(r => r.json()).then(D => {
+  let layer = null, breaks = [];
+  const circles = L.layerGroup().addTo(map);
+  // centre de chaque zone, calculé une fois
+  for (const k of ["departements","hexagones"]) D[k].features.forEach(f => { f.c = L.geoJSON(f).getBounds().getCenter(); });
+
+  function vals(p){
+    const arr = st.type === "tous" ? p.s.map((x,i) => x + p.h[i]) : p[st.type];
+    return {n:arr[0], iso:arr[IDX.iso[st.seuil]], osm:arr[IDX.osm[st.seuil]], perdu:arr[7]};
+  }
+  const value = p => { const v = vals(p); if (v.n < st.min) return null; return IND[st.ind].f(v, p); };
+
+  function quantiles(xs, k){
+    const s = xs.filter(x => x != null && isFinite(x)).sort((a,b) => a-b);
+    if (!s.length) return [];
+    const b = []; for (let i=1;i<k;i++) b.push(s[Math.floor(i*s.length/k)]);
+    const d = IND[st.ind].d, k10 = 10 ** d;
+    return [...new Set(b.map(x => Math.round(x * k10) / k10))].filter(x => x > s[0]);
+  }
+  const colorOf = v => { if (v == null) return null; let i = 0; while (i < breaks.length && v >= breaks[i]) i++;
+    return RAMP[RAMP.length - 1 - breaks.length + i]; };
+
+  function tip(p){
+    const v = vals(p), o = IND[st.ind], x = value(p);
+    return `<b>${p.nom}</b>${st.maille==="departements" ? ` (${p.id})` : ""}<br>
+      <b>${o.lab} : ${x==null ? "—" : fmt(x,o.d)+o.unit}</b><br>
+      ${fmt(v.n)} grandes surfaces${st.type!=="tous" ? (st.type==="s"?" (supermarchés)":" (hypermarchés)") : ""}<br>
+      Isolées à plus de ${st.seuil} km : <b>≈ ${fmt(v.iso,1)}</b> selon le modèle, ${fmt(v.osm)} selon OSM brut<br>
+      Invendus non récupérés : ${fmt(v.perdu)} t/an<br>
+      Lieux d'aide : ${fmt(p.aosm)} dans OSM${p.aoff ? `, ${fmt(p.aoff)} dans l'annuaire officiel` : ""}
+      ${p.pauv != null ? `<br>Taux de pauvreté : ${fmt(p.pauv,1)} %` : ""}`;
+  }
+
+  const style = f => { const c = colorOf(value(f.properties)), dep = st.maille === "departements";
+    return {fillColor: c || "#000", fillOpacity: c ? st.op : 0, color: dep ? "#ffffff" : "rgba(255,255,255,.6)", weight: dep ? 1 : .4, opacity: c ? .9 : .2}; };
+
+  function draw(){
+    const fc = D[st.maille];
+    breaks = quantiles(fc.features.map(f => value(f.properties)), RAMP.length);
+    if (layer) map.removeLayer(layer);
+    layer = L.geoJSON(fc, {style,
+      onEachFeature: (f, l) => {
+        l.bindTooltip(() => tip(f.properties), {sticky:true});
+        l.on("mouseover", () => { l.setStyle({weight:2.5, color:"#1c1c1e", opacity:1}); l.bringToFront(); });
+        l.on("mouseout", () => l.setStyle(style(f)));
+        l.on("click", () => map.fitBounds(l.getBounds(), {maxZoom: st.maille==="departements" ? 9 : 11}));
+      }
+    }).addTo(map);
+    // cercles proportionnels : surface proportionnelle à la valeur
+    circles.clearLayers();
+    const sizeOf = p => { const v = vals(p); if (v.n < st.min) return 0; return {perdu:v.perdu, n:v.n, iso:v.iso}[st.taille] || 0; };
+    const smax = Math.max(...fc.features.map(f => sizeOf(f.properties)), 1);
+    const rmax = st.maille === "departements" ? 22 : 11;
+    if (st.taille) fc.features.forEach(f => { const v = sizeOf(f.properties); if (v <= 0) return;
+      L.circleMarker(f.c, {radius: Math.max(1.5, rmax*Math.sqrt(v/smax)), color:"#1c1c1e", weight:1, fillColor:"#d9822b", fillOpacity:.5, interactive:false}).addTo(circles); });
+    legend(smax, rmax); stats(); top();
+  }
+
+  function legend(smax, rmax){
+    const o = IND[st.ind], b = breaks, lo = [null, ...b], hi = [...b, null], off = RAMP.length - 1 - b.length;
+    $("leg").innerHTML = lo.map((l,i) => `<div class="cl"><i style="background:${RAMP[i+off]}"></i>${
+      l==null ? `moins de ${fmt(hi[i],o.d)}${o.unit}` : hi[i]==null ? `${fmt(l,o.d)}${o.unit} et plus` : `${fmt(l,o.d)} à ${fmt(hi[i],o.d)}${o.unit}`}</div>`).join("")
+      + `<div class="cl"><i style="border:1px dashed var(--muted)"></i>pas de donnée ou moins de ${st.min} magasin(s)</div>`;
+    if (!st.taille) { $("legsz").innerHTML = ""; return; }
+    const unit = {perdu:" t/an", n:" magasins", iso:" isolés"}[st.taille];
+    $("legsz").innerHTML = [1, .25, .05].map(f => { const r = rmax*Math.sqrt(f);
+      return `<div><span style="width:${2*r}px;height:${2*r}px;background:rgba(217,130,43,.6)"></span>${fmt(smax*f)}${unit}</div>`; }).join("");
+  }
+
+  function stats(){
+    const b = map.getBounds(); let n=0, o=0, e=0, t=0;
+    D[st.maille].features.forEach(f => { if (!b.contains(f.c)) return; const v = vals(f.properties); n += v.n; o += v.osm; e += v.iso; t += v.perdu; });
+    $("k_n").textContent = fmt(n); $("k_osm").textContent = fmt(o); $("k_mod").textContent = "≈ " + fmt(e); $("k_t").textContent = fmt(t);
+  }
+
+  function top(){
+    const o = IND[st.ind];
+    const rows = D[st.maille].features.map(f => [f, value(f.properties)]).filter(r => r[1] != null).sort((a,b) => b[1]-a[1]).slice(0,10);
+    $("toptitre").textContent = "10 zones en tête : " + o.lab.toLowerCase();
+    $("top").innerHTML = rows.map(([f,v]) => `<tr class="z" data-id="${f.properties.id}"><td>${f.properties.nom}${st.maille==="departements" ? ` <span class="note">(${f.properties.id})</span>` : ""}</td><td class="n">${fmt(v,o.d)}${o.unit}</td></tr>`).join("");
+    document.querySelectorAll("#top tr.z").forEach(tr => tr.addEventListener("click", () => {
+      layer.eachLayer(l => { if (l.feature.properties.id === tr.dataset.id) { map.fitBounds(l.getBounds(), {maxZoom: st.maille==="departements" ? 9 : 11}); l.openTooltip(); } });
+    }));
+  }
+
+  ["maille","type","seuil"].forEach(id => document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(`#${id} button`).forEach(x => x.classList.remove("on")); b.classList.add("on");
+    st[id] = id === "seuil" ? +b.dataset.v : b.dataset.v;
+    if (id === "maille" && st.maille === "hexagones" && IND[st.ind].dep) { st.ind = "part"; $("ind").value = "part"; }
+    draw(); })));
+  $("ind").addEventListener("change", e => { st.ind = e.target.value;
+    if (IND[st.ind].dep && st.maille !== "departements") document.querySelector('#maille button[data-v="departements"]').click(); else draw(); });
+  $("taille").addEventListener("change", e => { st.taille = e.target.value; draw(); });
+  $("min").addEventListener("input", e => { st.min = +e.target.value; $("minv").textContent = st.min; draw(); });
+  $("op").addEventListener("input", e => { st.op = e.target.value/100; layer.setStyle(style); });
+  map.on("moveend", stats);
+  draw();
+});
+</script>
+</body>
+</html>

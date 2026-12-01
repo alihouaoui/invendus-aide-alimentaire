@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invendus alimentaires : où agir ?</title>
+<style>
+  :root { --bg:#f7f6f3; --panel:#fff; --ink:#1c1c1e; --ink2:#55555c; --muted:#8a8a90; --line:#e6e4de;
+    --s1:#2a5bd7; --s2:#c9822b; --good:#1f7a4d; --bad:#b3261e; --grid:#eeece6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --panel:#1d1d20; --ink:#ececef; --ink2:#b4b4bb; --muted:#85858d;
+    --line:#2d2d32; --s1:#7d9cff; --s2:#e3a65a; --good:#5cc98e; --bad:#f08a80; --grid:#29292d; } }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+  main { max-width:1040px; margin:0 auto; padding:36px 22px 70px }
+  h1 { font-size:27px; line-height:1.25; margin:0 0 6px; letter-spacing:-.01em }
+  h2 { font-size:19px; margin:42px 0 6px }
+  .lede { color:var(--ink2); margin:0 0 4px; max-width:780px }
+  .kicker { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px }
+  blockquote { margin:18px 0 0; padding:14px 18px; background:var(--panel); border-left:4px solid var(--s1); border-radius:8px; font-size:16px }
+  .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px }
+  @media (max-width:760px) { .tiles { grid-template-columns:1fr } }
+  .tile { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px }
+  .tile .big { font-size:30px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+  .tile .lbl { color:var(--ink2); font-size:14px }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-top:14px }
+  .verdict { display:inline-block; font-weight:700; padding:2px 10px; border-radius:20px; font-size:13px }
+  .no { background:color-mix(in srgb,var(--bad) 14%,transparent); color:var(--bad) }
+  .yes { background:color-mix(in srgb,var(--good) 14%,transparent); color:var(--good) }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:14px }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line) }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em }
+  td.n, th.n { text-align:right }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+  @media (max-width:760px) { .two { grid-template-columns:1fr } }
+  .legend { display:flex; gap:16px; font-size:13px; color:var(--ink2); margin:4px 0 6px }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px }
+  .sliders { display:grid; grid-template-columns:repeat(2,1fr); gap:10px 26px }
+  @media (max-width:760px) { .sliders { grid-template-columns:1fr } }
+  .sl label { display:flex; justify-content:space-between; font-size:13px; color:var(--ink2) }
+  .sl label b { color:var(--ink); font-variant-numeric:tabular-nums }
+  .sl input { width:100% }
+  .opt { display:grid; grid-template-columns:240px 1fr 120px; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid var(--line) }
+  @media (max-width:760px) { .opt { grid-template-columns:1fr } }
+  .opt .bar { position:relative; height:22px; background:var(--grid); border-radius:4px }
+  .opt .bar span { position:absolute; top:0; height:100%; border-radius:4px }
+  .opt .val { text-align:right; font-weight:700; font-variant-numeric:tabular-nums }
+  .note { color:var(--muted); font-size:13px }
+  .tip { position:fixed; pointer-events:none; background:var(--ink); color:var(--bg); padding:6px 9px; border-radius:6px; font-size:12px; display:none }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden }
+  .seg button { border:0; background:var(--panel); color:var(--ink2); padding:5px 12px; font:inherit; font-size:13px; cursor:pointer }
+  .seg button.on { background:var(--s1); color:#fff }
+  ul { padding-left:20px } li { margin:4px 0 }
+</style>
+</head>
+<body>
+<main>
+  <nav style="margin-bottom:14px;font-size:14px"><a href="index.html" style="color:var(--ink);font-weight:600;margin-right:16px;text-decoration:none">Synthèse</a><a href="carte.html" style="color:var(--s1);text-decoration:none">Carte interactive →</a></nav>
+  <div class="kicker">Data to Decision · Epitech D-DAT-904 · données publiques, aucune donnée personnelle</div>
+  <h1>Invendus des grandes surfaces : le problème n'est pas la distance, c'est la capacité de ramasse</h1>
+  <blockquote><b>Problématique.</b> Où les invendus alimentaires des grandes surfaces finissent-ils à la poubelle faute d'association pour les récupérer, et où le réseau d'aide alimentaire doit-il investir en priorité ?</blockquote>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2 id="h1osm">1. La méthode « carte des déserts » se trompe</h2>
+  <p class="lede">Idée de départ : repérer avec OpenStreetMap les magasins éloignés de toute association. Problème : OSM ne recense qu'une partie des lieux d'aide. On a comparé, magasin par magasin, la distance OSM avec la distance réelle calculée sur trois annuaires officiels (Occitanie, Isère, Finistère : <span id="nverite"></span> magasins).</p>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <b>Magasins jugés « isolés » sur les territoires de vérité</b>
+      <div class="legend"><span><i style="background:var(--s2)"></i>selon OSM seul</span><span><i style="background:var(--s1)"></i>en réalité (annuaires officiels)</span></div>
+    </div>
+    <svg id="chart1" width="100%" height="240" role="img" aria-label="Magasins isolés selon OSM et en réalité"></svg>
+    <p class="note" id="osmnote"></p>
+  </div>
+
+  <h2>2. Le modèle : quels magasins sont <i>vraiment</i> isolés ?</h2>
+  <p class="lede">Pour chaque magasin, une régression logistique estime la probabilité d'être à plus de 10 km d'un point d'aide, à partir de ce qu'on sait partout en France : distance OSM, nombre de points OSM et de magasins autour, densité, population et pauvreté de la commune. Test honnête : entraîné sur deux territoires, testé sur le troisième.</p>
+  <div class="card" id="hypo"></div>
+  <div class="card"><table id="tmetrics"></table><p class="note">AUC : 0,5 = hasard, 1 = parfait. Précision : part des magasins signalés qui sont vraiment isolés, en signalant assez de magasins pour attraper 80 % des vrais isolés.</p></div>
+
+  <h2>3. Trois options, chiffrées sur 3 ans</h2>
+  <p class="lede">Bouge les hypothèses : les résultats se recalculent sur les <span id="nmag"></span> grandes surfaces de métropole. Valeurs par défaut = scénario central de <code>params.json</code>, chaque valeur y a sa source.</p>
+  <div class="card">
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap"><span class="note">Seuil d'isolement</span>
+      <div class="seg" id="seuil"><button data-v="5">5 km</button><button data-v="10" class="on">10 km</button><button data-v="15">15 km</button></div></div>
+    <div class="sliders" id="sliders"></div>
+  </div>
+  <div class="card" id="options"></div>
+  <div class="card" id="mc"></div>
+
+  <h2>4. Où agir en premier</h2>
+  <div class="two">
+    <div class="card"><b>Bassins de vie où le plus d'invendus ne sont pas récupérés</b><p class="note">Scénario central. Cibles de l'option C.</p><table id="tzones"></table></div>
+    <div class="card"><b>Magasins les plus probablement isolés</b><p class="note">Probabilité d'être à plus de 10 km d'un point d'aide. Cibles de l'option B.</p><table id="tiso"></table></div>
+  </div>
+
+  <h2>5. Limites</h2>
+  <div class="card"><ul>
+    <li><b>Aucune mesure des dons par magasin</b> n'est publique : les tonnes donnables sont une estimation (≈ 20 kg/jour par supermarché), d'où des fourchettes très larges.</li>
+    <li><b>Les annuaires officiels sont eux aussi incomplets</b> et datés (Occitanie 2021) : l'isolement « réel » est une borne haute.</li>
+    <li><b>Le modèle est appris sur 3 territoires</b> (15 départements) puis appliqué à toute la métropole : à vérifier ailleurs, notamment en montagne et en Île-de-France.</li>
+    <li><b>Le taux de récupération de 24 %</b> vient d'une étude ADEME sur Grenoble : c'est la donnée la plus influente, et elle n'est pas nationale.</li>
+  </ul>
+  <p class="note">Sources : INSEE BPE 2025 (B104/B105, APE 47.11D/F) ; INSEE comparateur de territoires (population, taux de pauvreté) ; OpenStreetMap (ODbL) ; DREAL Occitanie, Département de l'Isère, Département du Finistère (annuaires d'aide alimentaire) ; ADEME ; Banques Alimentaires, rapport 2024.</p></div>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const fmt = (x, d=0) => x.toLocaleString("fr-FR", {maximumFractionDigits:d, minimumFractionDigits:d});
+const meur = x => (x/1e6).toLocaleString("fr-FR",{maximumFractionDigits:1, minimumFractionDigits:1}) + " M€";
+const $ = id => document.getElementById(id);
+const tip = $("tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.display="block"; tip.style.left=(e.clientX+12)+"px"; tip.style.top=(e.clientY+12)+"px"; }
+function hideTip(){ tip.style.display="none"; }
+
+fetch("results/web_data.json").then(r => r.json()).then(D => {
+  const S = D.summary, P0 = Object.fromEntries(Object.entries(D.params).filter(([k,v]) => v && v.central!==undefined).map(([k,v]) => [k, v.central]));
+  const v10 = D.verite.find(v => v.seuil===10);
+  const nlab = D.metrics10[0].n;
+  $("nverite").textContent = fmt(nlab); $("nmag").textContent = fmt(D.stores.hyper.length);
+
+  // tuiles
+  const part = S.part_tonnes_perdues_chez_isoles;
+  $("tiles").innerHTML = `
+    <div class="tile"><div class="big">${fmt(100*v10.osm_brut/nlab)} % → ${fmt(100*v10.vrai/nlab,1)} %</div><div class="lbl">des magasins « isolés » à plus de 10 km : selon OSM, puis en réalité (territoires de vérité)</div></div>
+    <div class="tile"><div class="big">≈ ${fmt(v10.national_modele)}</div><div class="lbl">grandes surfaces réellement isolées en métropole (sur ${fmt(D.stores.hyper.length)}), et non ${fmt(v10.national_osm)} comme le dit OSM</div></div>
+    <div class="tile"><div class="big">${fmt(100*(1-part))} %</div><div class="lbl">des invendus non récupérés le sont <b>à moins de 10 km</b> d'une association</div></div>`;
+
+  // graphique 1 : barres groupées
+  const svg = $("chart1"), W = svg.clientWidth || 900, Hh = 240, m = {l:46, r:10, t:14, b:30};
+  const maxv = Math.max(...D.verite.map(v => v.osm_brut)) * 1.1;
+  const gw = (W-m.l-m.r)/D.verite.length, bw = Math.min(54, gw/3.2);
+  const y = v => m.t + (Hh-m.t-m.b) * (1 - v/maxv);
+  let h = "";
+  const step = [50,100,200,250,500,1000].find(s => maxv/s <= 6);
+  for (let v=0; v<=maxv; v+=step){ h += `<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${fmt(v)}</text>`; }
+  D.verite.forEach((v,i) => {
+    const cx = m.l + gw*i + gw/2;
+    [["osm_brut","var(--s2)","selon OSM seul"],["vrai","var(--s1)","en réalité"]].forEach(([key,col,lab],j) => {
+      const x = cx - bw - 1 + j*(bw+2), yy = y(v[key]), hh = y(0)-yy;
+      h += `<path d="M${x},${y(0)} V${yy+Math.min(4,hh)} q0,-4 4,-4 h${bw-8} q4,0 4,4 V${y(0)} Z" fill="${col}" data-t="${lab} · plus de ${v.seuil} km : <b>${fmt(v[key])}</b> magasins (${fmt(100*v[key]/nlab,1)} %)"/>`;
+      h += `<text x="${x+bw/2}" y="${yy-5}" text-anchor="middle" font-size="12" fill="var(--ink2)">${fmt(v[key])}</text>`;
+    });
+    h += `<text x="${cx}" y="${Hh-8}" text-anchor="middle" font-size="12" fill="var(--ink2)">plus de ${v.seuil} km</text>`;
+  });
+  h += `<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--muted)"/>`;
+  svg.innerHTML = h;
+  svg.querySelectorAll("path[data-t]").forEach(p => { p.addEventListener("mousemove", e => showTip(e, p.dataset.t)); p.addEventListener("mouseleave", hideTip); });
+  $("h1osm").textContent = `1. La méthode « carte des déserts » signale ${fmt(v10.osm_brut/v10.vrai)} fois trop de magasins isolés`;
+  $("osmnote").textContent = `À 10 km, OSM signale ${fmt(v10.osm_brut)} magasins isolés ; ${fmt(v10.vrai)} le sont vraiment. OSM ne retrouve qu'environ un point d'aide officiel sur quatre en Occitanie (et ${fmt(D.audit.osm_rejets.nom_de_lieu_ou_rue)} « lieux » OSM étaient en fait des noms de rues ou d'arrêts de bus).`;
+
+  // hypothèse
+  const L = D.metrics10.find(r => r.modele==="logistique"), R = D.metrics10.find(r => r.modele==="regle_osm");
+  const ratio = L.precision_rappel80 / R.precision_rappel80;
+  $("hypo").innerHTML = `<b>Hypothèse fixée avant l'entraînement :</b> en territoire jamais vu, le modèle repère les magasins réellement à plus de 10 km avec une AUC ≥ 0,80 <i>et</i> une précision au moins 2 fois meilleure que la règle OSM brute.
+    <p style="margin:10px 0 0">AUC ${fmt(L.auc,2)} <span class="verdict yes">atteint</span> · précision ×${fmt(ratio,1)} au lieu de ×2 <span class="verdict no">non atteint</span> → <b>hypothèse rejetée</b>. Le modèle sert à <b>compter</b> les magasins isolés (il est bien calibré : ${fmt(v10.vrai)} prédits pour ${fmt(v10.vrai)} réels sur les territoires de vérité), pas à désigner un magasin à coup sûr.</p>`;
+  const names = {regle_osm:"Règle OSM brute (méthode de départ)", logistique:"Notre modèle (régression logistique)", boosting:"Gradient boosting"};
+  $("tmetrics").innerHTML = `<tr><th>Méthode, seuil 10 km</th><th class="n">AUC</th><th class="n">Signalés pour 80 % des isolés</th><th class="n">Précision</th></tr>` +
+    ["regle_osm","logistique","boosting"].map(k => { const r = D.metrics10.find(x => x.modele===k);
+      return `<tr><td>${names[k]}</td><td class="n">${fmt(r.auc,2)}</td><td class="n">${fmt(r.alertes_rappel80)}</td><td class="n">${fmt(100*r.precision_rappel80)} %</td></tr>`; }).join("");
+
+  // simulateur
+  const SL = [
+    ["valeur_euros_par_kg","Valeur d'un kg récupéré",0.5,5,0.1,v=>fmt(v,1)+" €"],
+    ["taux_recuperation_proche","Taux récupéré aujourd'hui près d'une asso",0.05,0.7,0.01,v=>fmt(100*v)+" %"],
+    ["tonnes_donnables_supermarche_an","Invendus donnables / supermarché / an",2,20,0.1,v=>fmt(v,1)+" t"],
+    ["tonnes_donnables_hypermarche_an","Invendus donnables / hypermarché / an",8,70,1,v=>fmt(v)+" t"],
+    ["cout_logistique_euros_par_tonne","Coût logistique par tonne",100,700,10,v=>fmt(v)+" €"],
+    ["C_taux_recuperation_cible","Option C : taux récupéré visé",0.25,0.8,0.01,v=>fmt(100*v)+" %"],
+    ["C_cout_magasin_euros_an","Option C : coût par magasin couvert / an",300,4000,100,v=>fmt(v)+" €"],
+    ["B_cout_tournee_euros_an","Option B : coût d'une tournée / an",10000,60000,1000,v=>fmt(v)+" €"],
+  ];
+  const P = {...P0};
+  $("sliders").innerHTML = SL.map(([k,l,mi,ma,st]) => `<div class="sl"><label>${l}<b id="v_${k}"></b></label><input type="range" id="s_${k}" min="${mi}" max="${ma}" step="${st}" value="${P0[k]}"></div>`).join("");
+  SL.forEach(([k,,,,,f]) => { const el = $("s_"+k); const upd = () => { P[k] = +el.value; $("v_"+k).textContent = f(P[k]); render(); }; el.addEventListener("input", upd); $("v_"+k).textContent = f(P[k]); });
+  document.querySelectorAll("#seuil button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#seuil button").forEach(x => x.classList.remove("on")); b.classList.add("on"); P.seuil_isolement_km = +b.dataset.v; render(); }));
+
+  function options(P){
+    const st = D.stores, p = st["p"+P.seuil_isolement_km], H = D.params.horizon_ans, v = P.valeur_euros_par_kg*1000;
+    let perdu=0, gB=0, gC=0, nB=0, nC=0;
+    for (let i=0;i<p.length;i++){
+      const pot = st.hyper[i] ? P.tonnes_donnables_hypermarche_an : P.tonnes_donnables_supermarche_an;
+      perdu += pot*(1 - (P.taux_recuperation_proche*(1-p[i]) + P.taux_recuperation_isole*p[i]));
+      const g = c => pot*(p[i]*Math.max(c-P.taux_recuperation_isole,0) + (1-p[i])*Math.max(c-P.taux_recuperation_proche,0));
+      if (st.inB[i]) { gB += g(P.B_taux_recuperation_cible); nB++; }
+      if (st.inC[i]) { gC += g(P.C_taux_recuperation_cible); nC++; }
+    }
+    const tB = Math.ceil(nB/P.B_magasins_par_tournee);
+    const cB = P.cout_mise_en_place_euros + H*(tB*P.B_cout_tournee_euros_an + gB*P.cout_logistique_euros_par_tonne);
+    const cC = P.cout_mise_en_place_euros + H*(D.nC_bassins*P.C_cout_bassin_euros_an + nC*P.C_cout_magasin_euros_an + gC*P.cout_logistique_euros_par_tonne);
+    return {perdu, A:{net:0, t:0, c:0}, B:{net:gB*v*H-cB, t:gB, c:cB}, C:{net:gC*v*H-cC, t:gC, c:cC}, nC};
+  }
+  function render(){
+    const o = options(P), vals = [o.B.net, o.C.net, 0], lim = Math.max(...vals.map(Math.abs))*1.08 || 1;
+    const row = (lab, sub, r) => { const w = 50*Math.abs(r.net)/lim, left = r.net>=0 ? 50 : 50-w;
+      return `<div class="opt"><div><b>${lab}</b><div class="note">${sub}</div></div>
+        <div class="bar"><span style="left:50%;width:1px;background:var(--muted)"></span><span style="left:${left}%;width:${w}%;background:${r.net>=0?'var(--good)':'var(--bad)'}"></span></div>
+        <div class="val" style="color:${r.net>0?'var(--good)':r.net<0?'var(--bad)':'var(--ink2)'}">${r.net>0?'+':''}${meur(r.net)}</div></div>`; };
+    $("options").innerHTML = `<div class="note" style="margin-bottom:4px">Gain net sur 3 ans = valeur des denrées récupérées en plus − coûts. Barre verte = rentable.</div>` +
+      row("A. Ne rien faire", `${fmt(o.perdu)} t/an d'invendus donnables non récupérées (≈ ${meur(o.perdu*P.valeur_euros_par_kg*1000*3)} sur 3 ans)`, o.A) +
+      row("B. Tournées vers les isolés", `200 magasins les plus isolés · +${fmt(o.B.t)} t/an · coût ${meur(o.B.c)}`, o.B) +
+      row("C. Capacité dans 30 bassins", `${fmt(o.nC)} magasins couverts · +${fmt(o.C.t)} t/an · coût ${meur(o.C.c)}`, o.C);
+  }
+  render();
+  const mc = S.monte_carlo;
+  $("mc").innerHTML = `<b>Incertitude (5 000 scénarios tirés dans les fourchettes de params.json)</b>
+    <table style="margin-top:8px"><tr><th>Option</th><th class="n">Gain net médian</th><th class="n">Fourchette 5 %–95 %</th><th class="n">Chance d'être rentable</th><th class="n">Rentable si 1 kg vaut plus de</th></tr>
+    <tr><td>B. Tournées vers les isolés</td><td class="n">${meur(mc.B_net_p5_p50_p95[1])}</td><td class="n">${meur(mc.B_net_p5_p50_p95[0])} à ${meur(mc.B_net_p5_p50_p95[2])}</td><td class="n">${fmt(100*mc["P(B>0)"])} %</td><td class="n">${fmt(S.seuil_rentabilite_euros_par_kg.B,2)} €</td></tr>
+    <tr><td>C. Capacité dans 30 bassins</td><td class="n">${meur(mc.C_net_p5_p50_p95[1])}</td><td class="n">${meur(mc.C_net_p5_p50_p95[0])} à ${meur(mc.C_net_p5_p50_p95[2])}</td><td class="n">${fmt(100*mc["P(C>0)"])} %</td><td class="n">${fmt(S.seuil_rentabilite_euros_par_kg.C,2)} €</td></tr></table>
+    <p style="margin:10px 0 0"><b>Lecture :</b> la carte des « déserts » (B) vise le mauvais problème. Le levier est la capacité des associations là où elles sont déjà (C), mais son gain est très incertain : il faut d'abord <b>mesurer le vrai taux de récupération</b> dans 3 bassins pilotes avant d'engager les 30.</p>`;
+
+  $("tzones").innerHTML = `<tr><th>Bassin de vie</th><th class="n">Magasins</th><th class="n">t/an perdues</th><th class="n">Pauvreté</th></tr>` +
+    D.zones.map(z => `<tr><td>${z.bassin} <span class="note">(${z.dep})</span></td><td class="n">${fmt(z.magasins)}</td><td class="n">${fmt(z.tonnes)}</td><td class="n">${z.pauvrete!=null && z.pauvrete!=="" ? fmt(z.pauvrete,1)+" %" : "—"}</td></tr>`).join("");
+  const cap = s => s.charAt(0) + s.slice(1).toLowerCase();
+  $("tiso").innerHTML = `<tr><th>Commune</th><th>Type</th><th class="n">Distance OSM</th><th class="n">Proba isolé</th></tr>` +
+    D.isoles.map(r => `<tr><td>${cap(r.commune)} <span class="note">(${r.dep})</span></td><td>${r.type==="hypermarche"?"hyper":"super"}</td><td class="n">${fmt(r.d_osm,1)} km</td><td class="n">${fmt(100*r.p)} %</td></tr>`).join("");
+});
+</script>
+</body>
+</html>

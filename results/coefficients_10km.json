@@ -1,0 +1,11 @@
+{
+  "d_osm": 0.576,
+  "d_osm_3e": -0.658,
+  "n_osm_10": -2.852,
+  "n_osm_30": -0.087,
+  "n_magasins_10": -3.28,
+  "densite": 0.261,
+  "log_pop_commune": -0.958,
+  "taux_pauvrete": 0.087,
+  "hyper": -0.459
+}

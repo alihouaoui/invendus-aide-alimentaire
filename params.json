@@ -1,0 +1,106 @@
+{
+  "_lisez_moi": "Toutes les hypothèses de coût. central / bas / haut servent au calcul, à la sensibilité et au Monte-Carlo. 'source' dit d'où vient chaque valeur ; 'hypothèse d'équipe' = pas de source publique trouvée.",
+  "horizon_ans": 3,
+  "seuil_isolement_km": {
+    "central": 10,
+    "bas": 5,
+    "haut": 15,
+    "source": "hypothèse d'équipe : au-delà, une ramasse quotidienne de produits frais devient difficile pour une association de bénévoles"
+  },
+  "tonnes_donnables_supermarche_an": {
+    "central": 7.3,
+    "bas": 4,
+    "haut": 15,
+    "source": "≈ 20 kg/jour d'invendus consommables par supermarché (estimation reprise par consoGlobe, non officielle) ; fourchette large faute de mesure ADEME par magasin"
+  },
+  "tonnes_donnables_hypermarche_an": {
+    "central": 25,
+    "bas": 12,
+    "haut": 50,
+    "source": "hypothèse d'équipe : 3 à 4 fois un supermarché (surface de vente > 2 500 m² contre 400-2 500 m², définitions INSEE BPE)"
+  },
+  "taux_recuperation_proche": {
+    "central": 0.24,
+    "bas": 0.15,
+    "haut": 0.5,
+    "source": "ADEME, étude Grenoble : moins de 24 % des invendus des grandes surfaces récupérés par les associations"
+  },
+  "taux_recuperation_isole": {
+    "central": 0.05,
+    "bas": 0.0,
+    "haut": 0.15,
+    "source": "hypothèse d'équipe : dons ponctuels en produits secs seulement"
+  },
+  "valeur_euros_par_kg": {
+    "central": 2.0,
+    "bas": 1.0,
+    "haut": 4.0,
+    "source": "hypothèse d'équipe : prix auquel l'association devrait acheter des denrées équivalentes"
+  },
+  "repas_par_kg": {
+    "central": 2.0,
+    "bas": 2.0,
+    "haut": 2.0,
+    "source": "convention courante 1 repas ≈ 500 g de denrées (à confirmer avec la FFBA)"
+  },
+  "cout_logistique_euros_par_tonne": {
+    "central": 263,
+    "bas": 150,
+    "haut": 500,
+    "source": "évaluation d'un dispositif de dernier kilomètre : 262,88 € par tonne avant mutualisation (source peu identifiée, à confirmer)"
+  },
+  "B_magasins_cibles": {
+    "central": 200,
+    "bas": 200,
+    "haut": 200,
+    "source": "choix : les 200 magasins au score d'isolement le plus élevé"
+  },
+  "B_magasins_par_tournee": {
+    "central": 5,
+    "bas": 3,
+    "haut": 8,
+    "source": "hypothèse d'équipe"
+  },
+  "B_cout_tournee_euros_an": {
+    "central": 30000,
+    "bas": 20000,
+    "haut": 45000,
+    "source": "hypothèse d'équipe : véhicule frigorifique ~45 k€ amorti sur 5 ans, carburant, entretien, coordination"
+  },
+  "B_taux_recuperation_cible": {
+    "central": 0.4,
+    "bas": 0.25,
+    "haut": 0.6,
+    "source": "hypothèse d'équipe"
+  },
+  "C_bassins_cibles": {
+    "central": 30,
+    "bas": 30,
+    "haut": 30,
+    "source": "choix : les 30 bassins de vie où le plus de tonnes ne sont pas récupérées"
+  },
+  "C_cout_bassin_euros_an": {
+    "central": 20000,
+    "bas": 10000,
+    "haut": 40000,
+    "source": "hypothèse d'équipe : coordinateur à temps partiel par bassin de vie"
+  },
+  "C_cout_magasin_euros_an": {
+    "central": 1500,
+    "bas": 800,
+    "haut": 3000,
+    "source": "hypothèse d'équipe : froid, contenants, temps bénévole encadré, par magasin couvert"
+  },
+  "C_taux_recuperation_cible": {
+    "central": 0.4,
+    "bas": 0.3,
+    "haut": 0.6,
+    "source": "hypothèse d'équipe"
+  },
+  "cout_mise_en_place_euros": {
+    "central": 50000,
+    "bas": 30000,
+    "haut": 100000,
+    "source": "hypothèse d'équipe : coordination nationale, conventions, suivi (une fois)"
+  }
+}

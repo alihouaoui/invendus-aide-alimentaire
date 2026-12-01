@@ -1,0 +1,11 @@
+data/raw/
+.venv/
+__pycache__/
+.DS_Store
+.env
+rapport/*.aux
+rapport/*.log
+rapport/*.toc
+rapport/*.out
+# annuaires officiels : licence Occitanie non précisée -> non versé (régénéré par src/prepare.py)
+data/aid_officiel.csv
