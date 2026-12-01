@@ -32,6 +32,28 @@
       "magasins_couverts": 5271,
       "repas_en_plus_an": 15586088.1,
       "euros_par_repas": 0.68
+    },
+    "B_ref": {
+      "option": "B (référence). Tournées ciblées avec la règle OSM",
+      "tonnes_en_plus_an": 373.62,
+      "cout_3ans": 3944788.19,
+      "valeur_3ans": 2241735.29,
+      "net_3ans": -1703052.9,
+      "isoles_vises": 34.14,
+      "tournees": 40,
+      "net_promis_3ans": 13567.5,
+      "repas_en_plus_an": 747245.1,
+      "euros_par_repas": 1.76
+    },
+    "C_ref": {
+      "option": "C (référence). Bassins choisis avec la règle OSM",
+      "tonnes_en_plus_an": 7793.04,
+      "cout_3ans": 31718211.76,
+      "valeur_3ans": 46758264.3,
+      "net_3ans": 15040052.55,
+      "magasins_couverts": 5271,
+      "repas_en_plus_an": 15586088.1,
+      "euros_par_repas": 0.68
     }
   },
   "monte_carlo": {
@@ -47,7 +69,19 @@
     ],
     "P(B>0)": 0.194,
     "P(C>0)": 0.659,
-    "P(C>B)": 0.679
+    "P(C>B)": 0.679,
+    "Bref_net_p5_p50_p95": [
+      -4236782,
+      -1754825,
+      1835197
+    ],
+    "P(Bref>0)": 0.188,
+    "Cref_net_p5_p50_p95": [
+      -30778497,
+      15266384,
+      94135587
+    ],
+    "P(Cref>0)": 0.659
   },
   "seuil_rentabilite_euros_par_kg": {
     "B": 3.59,

@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,array,xcolor,eurosym,amsmath,enumitem,caption,float}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\definecolor{acc}{HTML}{2A5BD7}\definecolor{muted}{HTML}{6B6B70}\definecolor{bad}{HTML}{B3261E}\definecolor{good}{HTML}{1F7A4D}
+\titleformat{\section}{\large\bfseries\color{acc}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\input{chiffres.tex}
+\input{chiffres_benef.tex}
+\newcommand{\encadre}[1]{\par\smallskip\noindent\fcolorbox{acc}{acc!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\par\smallskip}
+\newcommand{\M}{\,M\euro{}}
+
+\begin{document}
+
+{\color{muted}\small Epitech · D-DAT-904 « Data to Decision » · Rapport stratégique}\\[6pt]
+{\LARGE\bfseries Invendus alimentaires : où investir, et à quelles conditions}\\[4pt]
+{\small Destinataire : la fédération d'un réseau d'aide alimentaire et ses financeurs publics (DREETS) · Équipe : [noms] · \today}
+
+\encadre{\textbf{Décision proposée.} Ne pas financer de tournées de camions vers les magasins « isolés » (option B, \netB\M{} sur 3 ans). Tester pendant 6 mois, à Lille, Rouen et Lens, le \textbf{renforcement des associations} (froid, contenants, coordination) là où les invendus se perdent (option C : +\netC\M{} sur 3 ans à l'échelle des 30 bassins, rentable dans \pC\,\% des scénarios). \textbf{Étendre seulement si 4 critères fixés aujourd'hui sont atteints.} Coût du pilote : environ \bPilC\,k\euro{}.}
+
+%=====================================================================
+\section{La situation}
+\begin{itemize}
+\item Depuis la loi Garot (2016), chaque grande surface alimentaire de plus de 400\,m\textsuperscript{2} doit \emph{proposer} ses invendus à une association. \textbf{Personne ne mesure ce qui est réellement donné}, magasin par magasin.
+\item Les \nMagasins{} grandes surfaces de métropole laissent, selon nos estimations, environ \textbf{\tPerdues{} tonnes} d'invendus encore consommables non récupérées \textbf{par an}, soit environ \bPerduRepas{} millions de repas.
+\item L'idée répandue d'une « carte des déserts » d'aide alimentaire est \textbf{fausse} : OpenStreetMap oublie environ trois associations sur quatre et signale \facteurOSM{} fois trop de magasins isolés. En réalité, \textbf{\isolesNatCorr{} à \isolesNat{} magasins} seulement sont à plus de 10\,km d'une association.
+\item \textbf{Plus de 90\,\% des invendus perdus le sont à moins de 10\,km d'une association.} Le frein n'est pas la distance mais la capacité : froid pour garder le frais, bénévoles pour passer chaque jour, véhicules adaptés.
+\end{itemize}
+
+%=====================================================================
+\section{Les options chiffrées}
+Trois options, sur 3 ans. Comme l'exige le cadrage, chaque option qui dépend de notre modèle est aussi chiffrée avec sa \textbf{référence}, la règle « distance OpenStreetMap > 10\,km ».
+\begin{table}[H]\centering\small
+\input{tables/options.tex}
+\caption{Scénario central ; valeur d'un kilo récupéré : 2\,\euro{} (prix d'achat de denrées équivalentes). P(rentable) : part de 5\,000 scénarios Monte-Carlo où le gain net est positif.}
+\end{table}
+\begin{description}
+\item[A. Ne rien faire] : aucun coût, mais les \tPerdues{} t/an restent perdues.
+\item[B. Tournées vers les magasins isolés] : 40 tournées pour les 200 magasins les plus isolés. Peu de tonnes en jeu (\bTB{} t/an) pour le prix de véhicules dédiés : une tonne récupérée coûte \bEtB\,\euro{} pour une valeur de 2\,000\,\euro{}. \textbf{Avec la référence}, le bilan réel est le même, mais la règle OSM croit les 200 magasins isolés (\isoBref{} le sont, contre \isoB{} avec le modèle) et \textbf{promet un équilibre (\netBrefPromis\M{})} : elle aurait fait passer une option perdante pour rentable.
+\item[C. Capacité dans les 30 bassins prioritaires] : coordinateur par bassin, froid et contenants pour \bMagC{} magasins, pour faire passer le taux récupéré de 24 à 40\,\%. \textbf{\bTC{} t/an} en plus, un repas récupéré coûte \bErC\,\euro{}, chaque euro rapporte \bVpeC\,\euro{} de nourriture. \textbf{Avec la référence}, les mêmes 30 bassins sont choisis : la recommandation ne dépend pas du modèle.
+\end{description}
+\begin{figure}[H]\centering
+\includegraphics[width=.78\linewidth]{figures/options.pdf}
+\caption{Gain net sur 3 ans : barre = scénario central, trait = 5\,\%--95\,\% des scénarios.}
+\end{figure}
+
+%=====================================================================
+\section{Recommandation et conditions}
+\subsection{Un pilote de 6 mois dans 3 bassins}
+\begin{table}[H]\centering\small
+\input{tables/benef_pilote.tex}
+\caption{Pilote, scénario central, y compris la part de mise en place.}
+\end{table}
+Lille (grand bassin, 22\,\% de pauvreté), Rouen (bassin moyen) et Lens (ancien bassin minier, 25\,\% de pauvreté) sont dans les 30 bassins prioritaires. Le pilote \textbf{mesure les dons magasin par magasin}, avant et pendant : c'est la donnée qui manque aujourd'hui à tout le monde.
+
+\subsection{Critères de passage aux 30 bassins (fixés maintenant)}
+\begin{enumerate}
+\item taux récupéré mesuré \textbf{avant} le pilote $\leq 35\,\%$ (sinon il reste trop peu à gagner) ;
+\item hausse mesurée d'au moins \textbf{10 points} pendant le pilote ;
+\item coût réel par magasin couvert $\leq$ \textbf{2\,000\,\euro{}/an} ;
+\item au moins \textbf{80\,\%} des denrées supplémentaires distribuées avant leur date limite.
+\end{enumerate}
+Si un critère échoue, on s'arrête : la perte est limitée au coût du pilote.
+
+\subsection{Pourquoi cette prudence}
+Le gain de l'option C est \textbf{probable mais pas certain} : de \mcClo{} à +\mcChi\M{} selon les scénarios. Trois hypothèses décident de son signe, et aucune n'est mesurée aujourd'hui : le taux déjà récupéré par les associations (24\,\%, une seule étude ADEME à Grenoble), le taux atteignable, et la valeur d'un kilo (rentable au-dessus de \seuilC\,\euro{}/kg). Le pilote les mesure.
+
+%=====================================================================
+\section{Où agir}
+\begin{table}[H]\centering\small
+\input{tables/zones.tex}
+\caption{Les 15 bassins de vie où le plus d'invendus ne sont pas récupérés (cibles de l'option C). La carte interactive (onglet « Macro ») montre les flux et compare les trois options département par département.}
+\end{table}
+
+%=====================================================================
+\section{Personnes touchées}
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+Qui & Ce qui change & Point de vigilance\\
+\midrule
+Personnes aidées & Plus de produits frais dans les colis et épiceries solidaires (\bRC{} M repas/an avec C) & Qualité et dates limites : critère n°\,4 du pilote\\
+Associations et bénévoles & Froid, contenants, coordinateur ; plus de volumes à trier et distribuer & Charge bénévole : ne pas ajouter des volumes sans moyens humains\\
+Grandes surfaces & Convention Garot mieux remplie, moins de déchets à traiter & Ne pas présenter les classements comme une liste de magasins fautifs\\
+Zones rurales pauvres & \textbf{Aucun bassin rural dans les 30} : pas de bénéfice direct & Réponse à part à prévoir (épiceries solidaires itinérantes, par exemple)\\
+Financeurs publics (DREETS) & Une décision fondée sur des mesures, pas sur une carte erronée & Financer d'abord le pilote, pas les 30 bassins\\
+\bottomrule
+\end{tabular}\end{center}
+
+%=====================================================================
+\section{Conformité}
+\begin{itemize}
+\item \textbf{Loi Garot} (loi n° 2016-138 du 11 février 2016 et décret n° 2016-1962) : elle impose de \emph{proposer} une convention de don, pas de donner une quantité. Un magasin « isolé » ou « peu donateur » dans nos estimations n'est pas en infraction.
+\item \textbf{RGPD} : aucune donnée personnelle n'est traitée. Les annuaires officiels contiennent des mails et téléphones de structures : ils sont supprimés à l'import. Le pilote, lui, collectera des données de dons par magasin (données d'entreprises, pas de personnes) ; les données éventuelles sur les bénéficiaires resteront agrégées.
+\item \textbf{Licences} : INSEE et annuaires de l'Isère et du Finistère sous Licence ouverte ; OpenStreetMap sous ODbL (attribution « © contributeurs OpenStreetMap », partage à l'identique des bases dérivées). La licence de l'annuaire Occitanie n'est pas précisée : il n'est pas redistribué dans notre dépôt.
+\item \textbf{Modèle} : il sert à compter les magasins isolés par zone, pas à décider pour une personne ; il ne relève pas d'un usage à haut risque. Ses limites (précision de 20\,\% au magasin près, surestimation de 50\,\% hors territoire d'apprentissage) sont publiées avec lui.
+\end{itemize}
+
+%=====================================================================
+\section{Prochaines étapes}
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{12.6cm}}
+\toprule
+Quand & Quoi\\
+\midrule
+Mois 0 & Valider les critères de passage ; signer les conventions avec les associations de Lille, Rouen et Lens ; mesurer le taux récupéré \textbf{avant} le pilote\\
+Mois 1 à 6 & Équiper (froid, contenants), coordonner, peser les dons magasin par magasin\\
+Mois 6 & Comparer aux 4 critères ; mettre à jour \texttt{params.json} avec les valeurs mesurées et relancer le chiffrage\\
+Mois 7 & Décider : extension aux 30 bassins, ajustement, ou arrêt\\
+En parallèle & Demander aux réseaux (Banques Alimentaires, Restos du C{\oe}ur, Secours populaire) leurs listes de lieux d'aide pour remplacer OpenStreetMap ; étudier une réponse pour les zones rurales\\
+\bottomrule
+\end{tabular}\end{center}
+
+{\small\color{muted} Méthode, données, modèle et limites : rapport de recherche. Détail des bénéfices : rapport des bénéfices. Tous les chiffres sont régénérables depuis le dépôt (\texttt{params.json}, \texttt{src/}).}
+
+\end{document}

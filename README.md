@@ -9,7 +9,7 @@
 - **Contexte** : depuis la loi Garot (2016), toute grande surface alimentaire de plus de 400 m² doit proposer une convention de don à une association. Aucune donnée publique ne dit combien chaque magasin donne réellement.
 - **Hypothèse** (fixée le 01/12/2026 avant l'entraînement du modèle) : en territoire jamais vu, un modèle repère les magasins à plus de 10 km d'un point d'aide avec une AUC ≥ 0,80 et une précision au moins 2 fois meilleure que la règle « distance OSM > 10 km ».
 - **Résultat** : AUC 0,88 (atteint), précision ×1,4 (non atteint) → **hypothèse rejetée**. Le modèle est bien calibré pour **compter** les magasins isolés, pas pour en désigner un à coup sûr.
-- **Options chiffrées sur 3 ans** (scénario central) : A. ne rien faire ; B. tournées vers les 200 magasins les plus isolés : **−1,7 M€** (rentable dans 19 % des scénarios) ; C. capacité de ramasse dans les 30 bassins de vie qui perdent le plus : **+15 M€** (rentable dans 66 % des scénarios, très incertain).
+- **Options chiffrées sur 3 ans** (scénario central, avec le modèle ; la référence « règle OSM » donne le même bilan réel mais aurait annoncé B à l'équilibre) : A. ne rien faire ; B. tournées vers les 200 magasins les plus isolés : **−1,7 M€** (rentable dans 19 % des scénarios) ; C. capacité de ramasse dans les 30 bassins de vie qui perdent le plus : **+15 M€** (rentable dans 66 % des scénarios, très incertain).
 
 **En ligne** : [carte interactive](https://alihouaoui.github.io/invendus-aide-alimentaire/carte.html) · [synthèse et simulateur](https://alihouaoui.github.io/invendus-aide-alimentaire/)
 
@@ -18,8 +18,9 @@ Rendus :
 - `carte.html` : **carte interactive** (14 533 grandes surfaces colorées par probabilité d'isolement, distance OSM ou tonnes perdues ; lieux d'aide OSM et officiels ; filtres, seuil 5/10/15 km, indicateurs de la zone affichée, 30 bassins prioritaires cliquables) ;
 - `index.html` : synthèse (chiffres clés, vérification OSM vs réalité, hypothèse, simulateur des options, classements) ;
 - `soutenance/pitch_technique.pptx` (12 diapos) et `soutenance/pitch_grand_public.pptx` (7 diapos, sans jargon), notes de présentation incluses, régénérés par `soutenance/make_decks.py` ;
+- `rapport/rapport_strategique.pdf` : **rapport stratégique** (4 pages) : situation, options A/B/C chiffrées avec le modèle **et avec la référence** (règle OSM), recommandation et pilote, personnes touchées, conformité, prochaines étapes ;
 - `rapport/benefices.pdf` : rapport des bénéfices chiffrés (5 pages, généré par `src/benefices.py`) ;
-- `rapport/rapport.pdf` : rapport détaillé en LaTeX pour l'équipe (problématique, données, croisement, modèle, options, recommandation, conformité, limites).
+- `rapport/rapport.pdf` : **rapport de recherche** (12 pages) : problématique, hypothèse, données, croisement, modèle et ses limites, options chiffrées, limites.
 
 ## Données
 
@@ -43,7 +44,8 @@ python3.12 -m venv .venv && .venv/bin/pip install pandas pyarrow scipy scikit-le
 .venv/bin/python src/export_web.py   # données de la synthèse
 .venv/bin/python src/export_map.py   # données de la carte
 .venv/bin/python src/figures.py      # figures, tableaux et chiffres du rapport
-(cd rapport && xelatex rapport.tex && xelatex rapport.tex)  # rapport PDF (TeX Live)
+.venv/bin/python src/benefices.py    # chiffres du rapport des bénéfices
+(cd rapport && for f in rapport rapport_strategique benefices; do xelatex $f.tex; xelatex $f.tex; done)  # PDF (TeX Live)
 .venv/bin/python soutenance/make_decks.py   # présentations (pip install python-pptx)
 .venv/bin/python -m http.server 5080 # puis http://localhost:5080 et /carte.html
 ```

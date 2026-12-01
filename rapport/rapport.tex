@@ -19,18 +19,12 @@
 
 \begin{document}
 
-\begin{titlepage}
-\vspace*{2cm}
-{\color{muted}\small Epitech · D-DAT-904 « Data to Decision » · Document de travail pour l'équipe}\\[1.2cm]
-{\LARGE\bfseries Invendus des grandes surfaces :\\[4pt] le problème n'est pas la distance,\\[4pt] c'est la capacité de ramasse}\\[1cm]
-{\large Croiser les grandes surfaces, les lieux d'aide alimentaire et la pauvreté pour décider où investir}\\[2cm]
+{\color{muted}\small Epitech · D-DAT-904 « Data to Decision » · Rapport de recherche et de risque}\\[6pt]
+{\LARGE\bfseries Invendus des grandes surfaces : le problème n'est pas la distance, c'est la capacité de ramasse}\\[4pt]
+{\small Équipe : [noms] · \today\ · Données publiques uniquement (INSEE, OpenStreetMap, annuaires officiels), aucune donnée personnelle. La décision et ses conditions sont dans le \textbf{rapport stratégique} ; le détail des bénéfices dans le \textbf{rapport des bénéfices}.}
 \encadre{\textbf{Problématique.} Où les invendus alimentaires des grandes surfaces finissent-ils à la poubelle faute d'association pour les récupérer, et où le réseau d'aide alimentaire doit-il investir en priorité ?}
-\vfill
-{\small Équipe : [noms] \hfill Version du \today}\\[2pt]
-{\small\color{muted} Données publiques uniquement (INSEE, OpenStreetMap, annuaires départementaux et régionaux). Aucune donnée personnelle.}
-\end{titlepage}
 
-\section*{Résumé pour l'équipe}
+\section*{Résumé}
 \begin{itemize}
 \item \textbf{La méthode « carte des déserts » ne marche pas.} Repérer avec OpenStreetMap (OSM) les magasins éloignés de toute association signale \textbf{\facteurOSM{} fois trop} de magasins isolés : sur les \nVerite{} magasins des trois territoires dotés d'un annuaire officiel, OSM en dit \osmDixVerite{} à plus de 10\,km, il n'y en a que \vraiDixVerite{}.
 \item \textbf{Peu de magasins sont vraiment isolés} : entre \textbf{\isolesNatCorr{} et \isolesNat{} grandes surfaces sur \nMagasins{}} sont à plus de 10\,km d'un point d'aide (OSM brut : \isolesOSMNat{}).
@@ -40,7 +34,6 @@
 \end{itemize}
 
 \tableofcontents
-\newpage
 
 %=====================================================================
 \section{Contexte et problématique}
@@ -211,10 +204,7 @@ Gain net sur 3 ans $=$ valeur des denrées récupérées en plus $-$ coûts (mis
 \input{tables/options.tex}
 \caption{Scénario central. P(rentable) : part des 5\,000 scénarios Monte-Carlo où le gain net est positif.}
 \end{table}
-\begin{figure}[H]\centering
-\includegraphics[width=.85\linewidth]{figures/options.pdf}
-\caption{Gain net sur 3 ans. Option B : de \mcBlo{} à \mcBhi\M{} ; option C : de \mcClo{} à \mcChi\M{} (5\,\%--95\,\% des scénarios).}
-\end{figure}
+\textbf{Avec la référence.} Comme le demande le cadrage, chaque option qui dépend du modèle est aussi chiffrée avec la règle OSM brute. Pour B, la règle OSM choisit 200 magasins dont environ \isoBref{} seulement sont réellement isolés (\isoB{} avec le modèle) ; le bilan réel est voisin (\netBref\M{}), mais la règle OSM \emph{promet} \netBrefPromis\M{} car elle croit les 200 magasins isolés : elle aurait fait passer une option perdante pour rentable. Pour C, la règle OSM choisit exactement les mêmes 30 bassins : la recommandation ne dépend pas du modèle.
 
 \subsection{Sensibilité}
 \begin{figure}[H]\centering
@@ -223,40 +213,11 @@ Gain net sur 3 ans $=$ valeur des denrées récupérées en plus $-$ coûts (mis
 \end{figure}
 Trois hypothèses décident du signe : le \textbf{taux récupéré aujourd'hui} (si les associations récupèrent déjà 50\,\%, il reste peu à gagner), le \textbf{taux visé} et la \textbf{valeur d'un kilo}. L'option C devient rentable dès qu'un kilo récupéré vaut plus de \seuilC\,\euro{} ; l'option B exige \seuilB\,\euro{}. Le seuil d'isolement (5, 10 ou 15\,km) ne change presque rien : la décision ne dépend pas de ce choix arbitraire.
 
-\subsection{Où agir}
-\begin{table}[H]\centering\small
-\input{tables/zones.tex}
-\caption{Les 15 bassins de vie où le plus d'invendus ne sont pas récupérés (cibles de l'option C).}
-\end{table}
-\begin{table}[H]\centering\small
-\input{tables/isoles.tex}
-\caption{Les 12 magasins les plus probablement isolés (cibles de l'option B).}
-\end{table}
+%
+\section{De la recherche à la décision}
+Ces résultats conduisent à \textbf{abandonner l'option B} et à \textbf{tester l'option C dans 3 bassins pilotes} (Lille, Rouen, Lens) pendant 6 mois, avec des critères de passage fixés à l'avance. La recommandation, les personnes touchées, l'analyse de conformité (loi Garot, RGPD, licences ODbL et Licence ouverte) et le calendrier sont détaillés dans le \textbf{rapport stratégique}. Le chiffrage complet des bénéfices et du pilote est dans le \textbf{rapport des bénéfices}.
 
-%=====================================================================
-\section{Recommandation}
-\encadre{\textbf{Abandonner la logique « carte des déserts » (option B)} : elle vise \pctVraiDix\,\% des magasins et \the\numexpr100-\pctPerduProche\relax\,\% des tonnes perdues, et perd \netB\M{} en scénario central.\\[3pt]
-\textbf{Lancer une phase pilote de l'option C dans 3 bassins de vie} parmi les 30 : Lille (grand, 22\,\% de pauvreté), Rouen (moyen) et Lens (ancien bassin minier, 25\,\% de pauvreté), pendant 6 mois, avec une mesure réelle des tonnes données magasin par magasin. Le rapport des bénéfices chiffre ce pilote.}
-
-\textbf{Critères de passage aux 30 bassins, fixés maintenant} :
-\begin{enumerate}
-\item taux récupéré mesuré avant le pilote $\leq 35\,\%$ (sinon il reste trop peu à gagner) ;
-\item hausse mesurée d'au moins 10 points pendant le pilote ;
-\item coût réel par magasin couvert $\leq 2\,000$\,\euro{}/an ;
-\item au moins 80\,\% des denrées supplémentaires distribuées avant leur date limite.
-\end{enumerate}
-
-\textbf{Ce que le pilote apprend} : il remplace par des mesures les trois hypothèses qui décident du signe (section 6.2). C'est la valeur principale de la recommandation.
-
-%=====================================================================
-\section{Conformité et éthique}
-\begin{itemize}
-\item \textbf{RGPD} : aucune donnée personnelle traitée ; les contacts des structures sont supprimés à l'import.
-\item \textbf{Licences} : OSM est sous ODbL (attribution « © contributeurs OpenStreetMap », partage à l'identique des bases dérivées) ; INSEE et annuaires départementaux sous Licence ouverte. La licence de l'annuaire Occitanie n'est pas précisée : à confirmer avant toute diffusion du jeu dérivé.
-\item \textbf{Loi Garot} : un magasin « isolé » n'est pas en infraction ; la loi impose de proposer une convention, pas de donner. Les classements ne doivent pas être présentés comme une liste de magasins fautifs.
-\item \textbf{Effet sur les territoires} : classer les bassins par tonnes perdues favorise les villes ; \textbf{aucun bassin rural n'est dans les 30}. Les zones rurales pauvres demandent une réponse à part (épiceries solidaires itinérantes, par exemple), non chiffrée ici.
-\item \textbf{Usage de l'IA} : la méthode de départ venait d'un assistant IA ; elle contenait des codes INSEE périmés et une hypothèse fausse (OSM complet). Elle a été testée, pas recopiée.
-\end{itemize}
+\textbf{Usage de l'IA.} La méthode de départ (« carte des déserts ») venait d'un assistant IA : codes INSEE périmés et hypothèse implicite qu'OSM est complet. Elle a été testée, pas recopiée.
 
 %=====================================================================
 \section{Limites}
@@ -278,7 +239,8 @@ python src/costs.py       # options, sensibilité, Monte-Carlo
 python src/export_web.py  # synthèse (index.html)
 python src/export_map.py  # carte interactive (carte.html)
 python src/figures.py     # figures, tableaux, chiffres
-cd rapport && xelatex rapport.tex
+python src/benefices.py   # rapport des bénéfices
+cd rapport && xelatex rapport.tex (puis rapport_strategique, benefices)
 \end{verbatim}}
 Toutes les hypothèses de coût sont dans \texttt{params.json}, avec leur source. Les chiffres de ce rapport sont générés (\texttt{chiffres.tex}), pas recopiés à la main.
 

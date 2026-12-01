@@ -234,6 +234,18 @@ d.bullets(s, [f"B rentable seulement si 1 kg vaut plus de {fr(S['seuil_rentabili
               f"C rentable dès {fr(S['seuil_rentabilite_euros_par_kg']['C'], 2)} €/kg",
               f"Mais C va de {meur(MC['C_net_p5_p50_p95'][0])} à {meur(MC['C_net_p5_p50_p95'][2])} (5 %–95 %)"], 7.3, 4.2, 5.6, 2.6, 15)
 
+s = d.slide("Modèle contre référence", "Avec la règle OSM, B aurait eu l'air rentable",
+            "Exigence du cadrage : chaque option qui dépend du modèle est chiffrée avec le modèle, puis avec sa référence (règle OSM > 10 km).")
+d.table(s, [["Option", "Isolés réellement visés", "Bilan réel 3 ans", "Bilan annoncé"],
+            ["B ciblée par le modèle", f"≈ {fr(O['B']['isoles_vises'])} sur 200", meur(O["B"]["net_3ans"]), meur(O["B"]["net_3ans"])],
+            ["B ciblée par la règle OSM", f"≈ {fr(O['B_ref']['isoles_vises'])} sur 200", meur(O["B_ref"]["net_3ans"]), "**" + meur(O["B_ref"]["net_promis_3ans"])],
+            ["C, bassins choisis par le modèle", "30 bassins", meur(O["C"]["net_3ans"]), meur(O["C"]["net_3ans"])],
+            ["C, bassins choisis par la règle OSM", "les mêmes 30", meur(O["C_ref"]["net_3ans"]), meur(O["C_ref"]["net_3ans"])]],
+        .6, 1.9, [4.4, 2.9, 2.4, 2.4], 15)
+d.bullets(s, ["B : la règle OSM croit les 200 magasins isolés et annonce un équilibre ; en réalité, B perd de l'argent dans les deux cas",
+              "C : la règle OSM et le modèle choisissent les mêmes bassins, car les tonnes sont là où sont les magasins",
+              "→ la recommandation ne dépend pas du modèle ; le modèle sert à ne pas se tromper sur B"], .6, 4.4, 12.1, 2.4, 17)
+
 s = d.slide("Sensibilité", "Trois hypothèses décident du signe : il faut les mesurer",
             "Le seuil d'isolement (5, 10, 15 km), choix arbitraire, ne change presque rien à la décision.")
 d.image(s, FIG / "sensibilite_C.png", .5, 1.8, w=7.6)

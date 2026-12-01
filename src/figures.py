@@ -196,11 +196,15 @@ lines += [" & ".join(r) + r" \\" for r in rows] + [r"\bottomrule", r"\end{longta
 (TAB / "params.tex").write_text("\n".join(lines))
 
 ct = pd.DataFrame(summ["options"]).T
-tex_table(pd.DataFrame({"o": ["A. Ne rien faire", "B. Tournées (200 isolés)", "C. Capacité (30 bassins)"],
-                        "t": [fr(ct.loc[k, "tonnes_en_plus_an"]) for k in "ABC"], "c": [fr(ct.loc[k, "cout_3ans"] / 1e6, 1) for k in "ABC"],
-                        "v": [fr(ct.loc[k, "valeur_3ans"] / 1e6, 1) for k in "ABC"],
-                        "n": [("+" if ct.loc[k, "net_3ans"] > 0 else "") + fr(ct.loc[k, "net_3ans"] / 1e6, 1) for k in "ABC"],
-                        "p": ["--", fr(100 * mc["P(B>0)"]) + r"\,\%", fr(100 * mc["P(C>0)"]) + r"\,\%"]}),
+KS = ["A", "B", "B_ref", "C", "C_ref"]
+LAB = {"A": "A. Ne rien faire", "B": "B. Tournées, ciblage par le modèle", "B_ref": r"\quad B avec la référence (règle OSM)",
+       "C": "C. Capacité, bassins par le modèle", "C_ref": r"\quad C avec la référence (règle OSM)"}
+PK = {"A": "--", "B": mc["P(B>0)"], "B_ref": mc["P(Bref>0)"], "C": mc["P(C>0)"], "C_ref": mc["P(Cref>0)"]}
+tex_table(pd.DataFrame({"o": [LAB[k] for k in KS],
+                        "t": [fr(ct.loc[k, "tonnes_en_plus_an"]) for k in KS], "c": [fr(ct.loc[k, "cout_3ans"] / 1e6, 1) for k in KS],
+                        "v": [fr(ct.loc[k, "valeur_3ans"] / 1e6, 1) for k in KS],
+                        "n": [("+" if ct.loc[k, "net_3ans"] > 0 else "") + fr(ct.loc[k, "net_3ans"] / 1e6, 1) for k in KS],
+                        "p": [PK[k] if PK[k] == "--" else fr(100 * PK[k]) + r"\,\%" for k in KS]}),
           "options.tex", "lrrrrr", ["Option", "t/an en plus", r"Coût (M\euro{})", r"Valeur (M\euro{})", r"Net (M\euro{})", "P(rentable)"])
 
 # ------------------------------------------------------------------ chiffres (macros)
@@ -231,6 +235,9 @@ ch = {
     "mcClo": fr(mc["C_net_p5_p50_p95"][0] / 1e6, 1), "mcChi": fr(mc["C_net_p5_p50_p95"][2] / 1e6, 1),
     "mcBlo": fr(mc["B_net_p5_p50_p95"][0] / 1e6, 1), "mcBhi": fr(mc["B_net_p5_p50_p95"][2] / 1e6, 1),
     "communesPauv": fr(audit["communes_avec_taux_pauvrete"]), "communes": fr(audit["communes"]),
+    "netBref": fr(summ["options"]["B_ref"]["net_3ans"] / 1e6, 1), "netBrefPromis": ("+" if summ["options"]["B_ref"]["net_promis_3ans"] > 0 else "") + fr(summ["options"]["B_ref"]["net_promis_3ans"] / 1e6, 2),
+    "isoB": fr(summ["options"]["B"]["isoles_vises"]), "isoBref": fr(summ["options"]["B_ref"]["isoles_vises"]), "pBref": fr(100 * mc["P(Bref>0)"]),
+    "netCref": fr(summ["options"]["C_ref"]["net_3ans"] / 1e6, 1),
     "calPred": fr(cal["10km"]["total"]["predit"]), "calReel": fr(cal["10km"]["total"]["reel"]),
     "calPredOcc": fr(cal["10km"]["occitanie"]["predit"]), "calReelOcc": fr(cal["10km"]["occitanie"]["reel"]),
     "isolesNatCorr": fr(round(summ["par_seuil"]["10km"]["isoles_attendus_modele"] * cal["10km"]["total"]["reel"] / cal["10km"]["total"]["predit"], -1)),

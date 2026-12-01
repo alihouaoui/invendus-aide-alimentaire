@@ -52,8 +52,23 @@ def bassins(P):
 # classement des cibles figé au scénario central (on ne re-choisit pas les cibles à chaque tirage)
 _p0, _, _ = par_magasin(CENTRAL)
 CIBLES_B = np.argsort(-_p0)[: int(CENTRAL["B_magasins_cibles"])]
+# référence (exigence du kickoff) : mêmes options, mais ciblage fait avec la règle OSM brute au lieu du modèle
+CIBLES_B_REF = np.argsort(-S.d_osm.to_numpy())[: int(CENTRAL["B_magasins_cibles"])]
 TOP_BV = bassins(CENTRAL).index[: int(CENTRAL["C_bassins_cibles"])]
 CIBLES_C = np.flatnonzero(S.bv.isin(TOP_BV).to_numpy())
+_Pref = dict(CENTRAL)
+_d = S.d_osm.to_numpy() > CENTRAL["seuil_isolement_km"]
+_pot = np.where(S.type == "hypermarche", CENTRAL["tonnes_donnables_hypermarche_an"], CENTRAL["tonnes_donnables_supermarche_an"])
+_perdu_ref = _pot * (1 - (CENTRAL["taux_recuperation_proche"] * (1 - _d) + CENTRAL["taux_recuperation_isole"] * _d))
+TOP_BV_REF = S.assign(x=_perdu_ref).groupby("bv").x.sum().sort_values(ascending=False).index[: int(CENTRAL["C_bassins_cibles"])]
+CIBLES_C_REF = np.flatnonzero(S.bv.isin(TOP_BV_REF).to_numpy())
+
+
+def _option_B(P, cibles, p_eval, pot, v):
+    g = gain(pot[cibles], p_eval[cibles], P, P["B_taux_recuperation_cible"]).sum()
+    nt = int(np.ceil(len(cibles) / P["B_magasins_par_tournee"]))
+    c = P["cout_mise_en_place_euros"] + H * (nt * P["B_cout_tournee_euros_an"] + g * P["cout_logistique_euros_par_tonne"])
+    return g, c, nt
 
 
 def options(P):
@@ -71,6 +86,17 @@ def options(P):
     cC = P["cout_mise_en_place_euros"] + H * (len(TOP_BV) * P["C_cout_bassin_euros_an"] + len(CIBLES_C) * P["C_cout_magasin_euros_an"] + gC * P["cout_logistique_euros_par_tonne"])
     out["C"] = dict(option="C. Capacité dans les 30 bassins prioritaires", tonnes_en_plus_an=gC, cout_3ans=cC,
                     valeur_3ans=gC * v * H, net_3ans=gC * v * H - cC, magasins_couverts=len(CIBLES_C))
+    # --- variantes « référence » : ciblage par la règle OSM brute
+    gR, cR, ntR = _option_B(P, CIBLES_B_REF, p, pot, v)
+    out["B_ref"] = dict(option="B (référence). Tournées ciblées avec la règle OSM", tonnes_en_plus_an=gR, cout_3ans=cR, valeur_3ans=gR * v * H,
+                        net_3ans=gR * v * H - cR, isoles_vises=float(p[CIBLES_B_REF].sum()), tournees=ntR)
+    gP, cP, _ = _option_B(P, CIBLES_B_REF, np.ones_like(p), pot, v)  # ce que la règle OSM « promet » (elle croit les 200 isolés)
+    out["B_ref"]["net_promis_3ans"] = gP * v * H - cP
+    gCr = gain(pot[CIBLES_C_REF], p[CIBLES_C_REF], P, P["C_taux_recuperation_cible"]).sum()
+    cCr = P["cout_mise_en_place_euros"] + H * (len(TOP_BV_REF) * P["C_cout_bassin_euros_an"] + len(CIBLES_C_REF) * P["C_cout_magasin_euros_an"]
+                                               + gCr * P["cout_logistique_euros_par_tonne"])
+    out["C_ref"] = dict(option="C (référence). Bassins choisis avec la règle OSM", tonnes_en_plus_an=gCr, cout_3ans=cCr, valeur_3ans=gCr * v * H,
+                        net_3ans=gCr * v * H - cCr, magasins_couverts=len(CIBLES_C_REF))
     for o in out.values():
         o["repas_en_plus_an"] = o["tonnes_en_plus_an"] * 1000 * P["repas_par_kg"]
         o["euros_par_repas"] = o["cout_3ans"] / max(o["repas_en_plus_an"] * H, 1)
@@ -100,12 +126,14 @@ def monte_carlo(n=5000, seed=0):
             if isinstance(v, dict) and v["bas"] != v["haut"] and k != "seuil_isolement_km":
                 P[k] = rng.triangular(v["bas"], v["central"], v["haut"])
         o = options(P)
-        res.append((o["B"]["net_3ans"], o["C"]["net_3ans"]))
+        res.append((o["B"]["net_3ans"], o["C"]["net_3ans"], o["B_ref"]["net_3ans"], o["C_ref"]["net_3ans"]))
     r = np.array(res)
     q = lambda x: [round(float(np.percentile(x, a))) for a in (5, 50, 95)]
     return {"B_net_p5_p50_p95": q(r[:, 0]), "C_net_p5_p50_p95": q(r[:, 1]),
             "P(B>0)": round(float((r[:, 0] > 0).mean()), 3), "P(C>0)": round(float((r[:, 1] > 0).mean()), 3),
-            "P(C>B)": round(float((r[:, 1] > r[:, 0]).mean()), 3)}
+            "P(C>B)": round(float((r[:, 1] > r[:, 0]).mean()), 3),
+            "Bref_net_p5_p50_p95": q(r[:, 2]), "P(Bref>0)": round(float((r[:, 2] > 0).mean()), 3),
+            "Cref_net_p5_p50_p95": q(r[:, 3]), "P(Cref>0)": round(float((r[:, 3] > 0).mean()), 3)}
 
 
 def seuil_rentabilite(opt):
