@@ -367,7 +367,7 @@ function initMacro(){
     $("mcmp").innerHTML = `<div class="note">Gain net cumulé (barre) et tonnes en plus, après ${mois} mois</div>` + rows.map(x => {
       const w = 50*Math.abs(x.n)/lim, left = x.n >= 0 ? 50 : 50-w;
       return `<div class="cmp"><span class="${x.k===M.opt?'on':''}">${lab[x.k]}</span><div class="bar"><span style="left:50%;width:1px;background:var(--muted)"></span><span style="left:${left}%;width:${w}%;background:${x.n>=0?'#1f7a4d':'#b3261e'}"></span></div><span style="text-align:right">${fmt(x.n/1e3)} k€</span></div>
-        <div class="note" style="margin:-3px 0 4px 84px">${fmt(x.t)} t en plus · ${fmt(x.t*1000*M.data.params.repas_par_kg)} repas</div>`; }).join("");
+        <div class="note" style="margin:-3px 0 4px 84px">${fmt(x.t)} t en plus en ${mois} mois · ${fmt(x.t*1000*M.data.params.repas_par_kg)} repas</div>`; }).join("");
     $("mois").textContent = `mois ${mois} / 36`;
   }
 

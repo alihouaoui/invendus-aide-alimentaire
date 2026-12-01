@@ -18,6 +18,7 @@ Rendus :
 - `carte.html` : **carte interactive** (14 533 grandes surfaces colorées par probabilité d'isolement, distance OSM ou tonnes perdues ; lieux d'aide OSM et officiels ; filtres, seuil 5/10/15 km, indicateurs de la zone affichée, 30 bassins prioritaires cliquables) ;
 - `index.html` : synthèse (chiffres clés, vérification OSM vs réalité, hypothèse, simulateur des options, classements) ;
 - `soutenance/pitch_technique.pptx` (12 diapos) et `soutenance/pitch_grand_public.pptx` (7 diapos, sans jargon), notes de présentation incluses, régénérés par `soutenance/make_decks.py` ;
+- `rapport/benefices.pdf` : rapport des bénéfices chiffrés (5 pages, généré par `src/benefices.py`) ;
 - `rapport/rapport.pdf` : rapport détaillé en LaTeX pour l'équipe (problématique, données, croisement, modèle, options, recommandation, conformité, limites).
 
 ## Données

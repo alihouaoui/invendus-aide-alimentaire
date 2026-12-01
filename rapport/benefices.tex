@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,array,xcolor,eurosym,amsmath,enumitem,caption,float}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\definecolor{acc}{HTML}{2A5BD7}\definecolor{muted}{HTML}{6B6B70}\definecolor{bad}{HTML}{B3261E}\definecolor{good}{HTML}{1F7A4D}
+\titleformat{\section}{\large\bfseries\color{acc}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\input{chiffres_benef.tex}
+\newcommand{\encadre}[1]{\par\smallskip\noindent\fcolorbox{acc}{acc!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\par\smallskip}
+\newcommand{\M}{\,M\euro{}}
+\newcommand{\chiffre}[2]{\begin{minipage}[t]{.235\linewidth}\centering{\Large\bfseries\color{acc}#1}\\[2pt]{\small #2}\end{minipage}}
+
+\begin{document}
+
+{\color{muted}\small Epitech · D-DAT-904 « Data to Decision » · Annexe au rapport principal}\\[6pt]
+{\LARGE\bfseries Les bénéfices, chiffre par chiffre}\\[4pt]
+{\large Que rapporte d'équiper les associations d'aide alimentaire, et que rapporteraient les camions ?}\\[2pt]
+{\small Équipe : [noms] · \today}
+
+\bigskip
+\encadre{\textbf{En une phrase.} Équiper les associations des 30 bassins de vie qui perdent le plus d'invendus (option C) récupérerait environ \textbf{\bTC{} tonnes par an}, soit \textbf{\bRC{} millions de repas}, pour un \textbf{gain net de +\bNC\M{} sur 3 ans} : chaque euro dépensé rapporte \bVpeC\,\euro{} de nourriture. Les tournées de camions vers les magasins isolés (option B) coûtent plus qu'elles ne rapportent (\bNB\M{}).}
+
+\medskip
+\noindent
+\chiffre{\bTC\,t}{récupérées en plus par an}\hfill
+\chiffre{\bRC\,M}{repas en plus par an}\hfill
+\chiffre{+\bNC\M}{gain net sur 3 ans}\hfill
+\chiffre{\bErC\,\euro{}}{coût d'un repas récupéré}
+
+\medskip
+{\small\color{muted} Tous les chiffres sont calculés par \texttt{src/benefices.py} avec les formules et les hypothèses du rapport principal (\texttt{params.json}). Ce sont des \textbf{estimations} : aucune donnée publique ne mesure les dons magasin par magasin. La section 6 donne leur incertitude.}
+
+%=====================================================================
+\section{Le point de départ : ce qu'on perd sans rien faire}
+\begin{itemize}
+\item Environ \textbf{\bPerdu{} tonnes par an} d'invendus encore consommables ne sont pas récupérées par les associations, soit environ \textbf{\bPerduRepas{} millions de repas} (1 repas $\approx$ 500\,g).
+\item Plus de 90\,\% de ces pertes ont lieu \textbf{à moins de 10\,km d'une association} : le frein est la capacité de ramasse (froid, contenants, bénévoles, véhicules), pas la distance.
+\item L'option C ne récupère que \textbf{\bPartC\,\%} de ce gisement : elle cible les 30 bassins les plus importants et vise un taux de récupération de 40\,\%, pas 100\,\%. Le gisement restant est une marge pour une deuxième phase.
+\end{itemize}
+
+%=====================================================================
+\section{Les bénéfices de chaque option}
+\begin{table}[H]\centering\small
+\input{tables/benef_indicateurs.tex}
+\caption{Les deux options sur 3 ans, scénario central. La valeur d'une tonne récupérée est fixée à \bValKg\,000\,\euro{} : le prix auquel une association devrait acheter des denrées équivalentes.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/benef_comparaison.pdf}
+\caption{Option C : 21 fois plus de nourriture que l'option B, pour un repas 2,6 fois moins cher.}
+\end{figure}
+
+\textbf{Lecture.}
+\begin{itemize}
+\item \textbf{Option C} : une tonne récupérée coûte \bEtC\,\euro{} et vaut \bValKg\,000\,\euro{}. Chaque euro dépensé rapporte \bVpeC\,\euro{} de nourriture, soit un rendement de +\bRoiC\,\% sur 3 ans.
+\item \textbf{Option B} : une tonne récupérée coûte \bEtB\,\euro{}, presque le double de sa valeur. Chaque euro dépensé ne rapporte que \bVpeB\,\euro{}. Les magasins isolés sont trop peu nombreux et trop dispersés pour rentabiliser des camions.
+\end{itemize}
+
+%=====================================================================
+\section{Dans le temps}
+\begin{figure}[H]\centering
+\includegraphics[width=.9\linewidth]{figures/benef_cumul.pdf}
+\caption{Gain net cumulé mois par mois. L'option C rapporte dès la première année ; l'option B perd un peu plus chaque mois.}
+\end{figure}
+\textbf{Limite} : le calcul suppose que le dispositif fonctionne à plein dès le premier mois. En réalité, il faudra quelques mois pour signer les conventions, installer le froid et recruter. Le gain de la première année sera donc plus faible que la courbe.
+
+%=====================================================================
+\section{Où sont les bénéfices}
+L'option C couvre \bMagC{} grandes surfaces réparties dans \bNbDep{} départements. Les gains se concentrent là où il y a le plus de magasins, c'est-à-dire dans les grandes agglomérations.
+\begin{figure}[H]\centering
+\includegraphics[width=.9\linewidth]{figures/benef_departements.pdf}
+\caption{Les 10 départements qui gagnent le plus avec l'option C.}
+\end{figure}
+\begin{table}[H]\centering\small
+\input{tables/benef_departements.tex}
+\caption{Détail des 10 premiers départements (option C, scénario central).}
+\end{table}
+\textbf{À noter} : l'Île-de-France occupe 6 des 10 premières places, car le bassin de vie de Paris compte à lui seul 2\,210 grandes surfaces. \textbf{Aucun bassin rural n'est dans les 30} : les zones rurales pauvres ne bénéficient pas de l'option C et demandent une réponse à part.
+
+%=====================================================================
+\section{Le pilote : 6 mois dans 3 bassins}
+Avant d'engager 30 bassins, nous recommandons un pilote de 6 mois à Lille (grand bassin, 22\,\% de pauvreté), Rouen (bassin moyen) et Lens (ancien bassin minier, 25\,\% de pauvreté).
+\begin{table}[H]\centering\small
+\input{tables/benef_pilote.tex}
+\caption{Pilote de 6 mois, scénario central (y compris la part de mise en place).}
+\end{table}
+\encadre{Pour environ \textbf{\bPilC\,k\euro{}}, le pilote récupérerait environ \textbf{\bPilT{} tonnes} (\bPilR\,000 repas) dans \bPilMag{} magasins, pour un gain net estimé de \textbf{+\bPilN\,k\euro{}}. Surtout, il \textbf{remplace par des mesures} les trois hypothèses qui décident du signe : le taux déjà récupéré, le taux atteignable et la valeur d'un kilo.}
+
+\textbf{Critères de passage aux 30 bassins} (fixés avant le pilote) : taux récupéré mesuré avant le pilote $\leq 35\,\%$ ; hausse mesurée d'au moins 10 points ; coût réel par magasin couvert $\leq 2\,000$\,\euro{}/an ; au moins 80\,\% des denrées supplémentaires distribuées avant leur date limite.
+
+%=====================================================================
+\section{Incertitude : les bénéfices ne sont pas garantis}
+\begin{figure}[H]\centering
+\includegraphics[width=.9\linewidth]{figures/benef_mc.pdf}
+\caption{5\,000 scénarios tirés dans les fourchettes de toutes les hypothèses (lois triangulaires).}
+\end{figure}
+\begin{itemize}
+\item Gain net de l'option C : \textbf{de \bCq{} à +\bCQ\M{}} (5\,\% à 95\,\% des scénarios), médiane +\bCmed\M{}. Rentable dans \textbf{\bPC\,\%} des scénarios ; meilleure que B dans \bPCB\,\%.
+\item Tonnes récupérées en plus par an : de \bCtBas{} à \bCtHaut{} selon les scénarios. Le bénéfice peut presque disparaître si les associations récupèrent déjà plus que le taux visé.
+\item \textbf{Seuil de rentabilité} : l'option C est rentable dès qu'un kilo récupéré vaut plus de \bSeuilC\,\euro{} ; l'option B exige \bSeuilB\,\euro{}.
+\item Option B : rentable dans \bPB\,\% des scénarios seulement.
+\end{itemize}
+
+%=====================================================================
+\section{Bénéfices non chiffrés}
+Ces bénéfices sont réels mais \textbf{ne sont pas comptés} dans les montants ci-dessus, faute de source fiable :
+\begin{itemize}
+\item \textbf{pour les magasins} : moins de déchets à faire collecter et traiter, et une obligation légale (loi Garot) mieux remplie ;
+\item \textbf{pour l'environnement} : moins de nourriture détruite, donc moins d'émissions liées à sa production et à son traitement ;
+\item \textbf{pour le réseau d'aide} : des associations mieux équipées pour tous leurs approvisionnements, pas seulement les invendus ;
+\item \textbf{pour la décision} : des mesures réelles des dons, qui n'existent aujourd'hui nulle part.
+\end{itemize}
+
+%=====================================================================
+\section{Ce qui pourrait annuler les bénéfices}
+\begin{enumerate}
+\item \textbf{Les associations récupèrent déjà beaucoup} : si le taux actuel dépasse 40\,\%, l'option C n'apporte presque rien.
+\item \textbf{Les associations ne peuvent pas distribuer plus} : plus de denrées sans plus de bénéficiaires ni de points de distribution, c'est du gaspillage déplacé.
+\item \textbf{La valeur d'un kilo est surestimée} : en dessous de \bSeuilC\,\euro{}/kg, l'option C n'est plus rentable.
+\item \textbf{Les coûts par magasin sont plus élevés} que 1\,500\,\euro{}/an : c'est le deuxième poste de coût.
+\end{enumerate}
+C'est exactement ce que le pilote doit vérifier avant d'étendre le dispositif.
+
+%=====================================================================
+\section{Méthode}
+Pour chaque grande surface $i$ couverte par une option, avec $\text{pot}_i$ les invendus donnables (7,3\,t/an pour un supermarché, 25\,t/an pour un hypermarché), $p_i$ la probabilité d'être isolé et $c$ le taux visé :
+\[
+\text{tonnes en plus}_i = \text{pot}_i \times \big[\,p_i\,(c - r_\text{isolé}) + (1-p_i)\,(c - r_\text{proche})\,\big]
+\]
+avec $r_\text{proche} = 24\,\%$ (ADEME, Grenoble) et $r_\text{isolé} = 5\,\%$. Gain net $=$ tonnes en plus $\times$ valeur $-$ coûts (mise en place, fonctionnement, logistique à 263\,\euro{}/t). Toutes les hypothèses, leurs fourchettes et leurs sources sont dans \texttt{params.json} et en annexe A du rapport principal.
+
+\end{document}

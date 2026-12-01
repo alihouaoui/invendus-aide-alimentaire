@@ -247,12 +247,12 @@ s = d.slide("Cas pratique macro", "Même endroit, trois décisions : les flux ch
             "Le bouton « Jouer les 36 mois » anime le gain cumulé des trois options.")
 d.image(s, ROOT / "soutenance/macro_C_nord.png", .5, 1.8, h=4.9)
 d.image(s, ROOT / "soutenance/macro_B_creuse_carte.png", 7.3, 1.8, h=3.6)
-d.txt(s, 7.3, 5.5, 5.6, 1.4, ["Nord, option C : 252 magasins couverts, +1 130 t/an, +706 k€ sur 3 ans.",
+d.txt(s, 7.3, 5.5, 5.6, 1.4, ["Nord, option C : 252 magasins couverts, +1 130 t sur 3 ans (377 t/an), +706 k€ sur 3 ans.",
                               "Creuse, option B : 2 magasins isolés ciblés, 11 t en plus sur 3 ans pour −72 k€ : les camions coûtent plus que la nourriture récupérée."], 14, INK2)
 
 s = d.slide("Recommandation", "Abandonner B, tester C dans 3 bassins pendant 6 mois",
-            "Pilote : un grand bassin (Lille ou Marseille), un moyen (Rouen ou Caen), un rural, pour ne pas délaisser les zones rurales.")
-d.bullets(s, ["Pilote : 3 bassins de vie, mesure des tonnes données magasin par magasin, avant et pendant",
+            "Pilote : Lille (grand), Rouen (moyen), Lens (bassin minier, 25 % de pauvreté). Aucun bassin rural dans les 30 : à traiter à part.")
+d.bullets(s, ["Pilote : Lille, Rouen et Lens pendant 6 mois, mesure des tonnes données magasin par magasin",
               "Passage aux 30 bassins seulement si, fixé maintenant :",
               "  taux récupéré mesuré avant le pilote ≤ 35 %",
               "  hausse mesurée d'au moins 10 points",
@@ -314,12 +314,12 @@ s = g.slide("Exemple concret", "Dans le Nord, équiper les associations change t
             "Démo : carte.html, onglet Macro, option C, département du Nord. Les traits bleus animés montrent la nourriture qui part vers les associations.")
 g.image(s, ROOT / "soutenance/macro_C_nord_carte.png", .5, 1.8, h=4.9)
 g.bullets(s, ["Chaque trait bleu : de la nourriture qui va d'un magasin vers une association",
-              "En 3 ans : environ 3 400 tonnes en plus, soit près de 7 millions de repas",
+              "En 3 ans : environ 1 130 tonnes en plus, soit près de 2,3 millions de repas",
               "Des camions vers les magasins isolés n'apporteraient rien ici : il n'y en a presque pas"], 7.2, 2.0, 5.7, 4.5, 18)
 
 s = g.slide("Notre conseil", "Essayer dans 3 territoires pendant 6 mois, puis décider",
             "On décide maintenant des conditions de réussite, pour ne pas les adapter après coup.")
-g.bullets(s, ["Une grande ville, une ville moyenne, une zone rurale",
+g.bullets(s, ["Lille, Rouen et Lens : une grande ville, une ville moyenne, un ancien bassin minier",
               "On mesure ce que chaque magasin donne, avant et pendant",
               "On étend à 30 territoires seulement si :",
               "  les associations récupèrent aujourd'hui moins d'un tiers des invendus",
