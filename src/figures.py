@@ -34,6 +34,7 @@ summ = json.loads((ROOT / "results/summary.json").read_text())
 audit = json.loads((ROOT / "results/audit.json").read_text())
 sens = pd.read_csv(ROOT / "results/sensitivity.csv")
 coef = json.loads((ROOT / "results/coefficients_10km.json").read_text())
+cal = json.loads((ROOT / "results/calibration.json").read_text())
 lab = S.territoire_verite.notna()
 
 
@@ -230,6 +231,9 @@ ch = {
     "mcClo": fr(mc["C_net_p5_p50_p95"][0] / 1e6, 1), "mcChi": fr(mc["C_net_p5_p50_p95"][2] / 1e6, 1),
     "mcBlo": fr(mc["B_net_p5_p50_p95"][0] / 1e6, 1), "mcBhi": fr(mc["B_net_p5_p50_p95"][2] / 1e6, 1),
     "communesPauv": fr(audit["communes_avec_taux_pauvrete"]), "communes": fr(audit["communes"]),
+    "calPred": fr(cal["10km"]["total"]["predit"]), "calReel": fr(cal["10km"]["total"]["reel"]),
+    "calPredOcc": fr(cal["10km"]["occitanie"]["predit"]), "calReelOcc": fr(cal["10km"]["occitanie"]["reel"]),
+    "isolesNatCorr": fr(round(summ["par_seuil"]["10km"]["isoles_attendus_modele"] * cal["10km"]["total"]["reel"] / cal["10km"]["total"]["predit"], -1)),
 }
 (ROOT / "rapport/chiffres.tex").write_text("\n".join(rf"\newcommand{{\{k}}}{{{v}}}" for k, v in ch.items()))
 NOMS = {"n_magasins_10": "Grandes surfaces à moins de 10 km", "n_osm_10": "Lieux d'aide OSM à moins de 10 km",

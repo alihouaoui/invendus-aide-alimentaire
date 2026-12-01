@@ -14,6 +14,7 @@
 **En ligne** : [carte interactive](https://alihouaoui.github.io/invendus-aide-alimentaire/carte.html) · [synthèse et simulateur](https://alihouaoui.github.io/invendus-aide-alimentaire/)
 
 Rendus :
+- `carte.html`, onglet **Macro** : on choisit l'option A, B ou C, la France se colore selon les tonnes récupérées, et un clic sur un département montre les **flux animés** magasins → associations et compare les trois options au même endroit sur 36 mois (lien direct : `carte.html?onglet=macro&opt=C&dep=59`) ;
 - `carte.html` : **carte interactive** (14 533 grandes surfaces colorées par probabilité d'isolement, distance OSM ou tonnes perdues ; lieux d'aide OSM et officiels ; filtres, seuil 5/10/15 km, indicateurs de la zone affichée, 30 bassins prioritaires cliquables) ;
 - `index.html` : synthèse (chiffres clés, vérification OSM vs réalité, hypothèse, simulateur des options, classements) ;
 - `soutenance/pitch_technique.pptx` (12 diapos) et `soutenance/pitch_grand_public.pptx` (7 diapos, sans jargon), notes de présentation incluses, régénérés par `soutenance/make_decks.py` ;

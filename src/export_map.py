@@ -119,3 +119,22 @@ out = {"departements": {"type": "FeatureCollection", "features": deps},
        "zones": zones[["code_bv", "bassin", "magasins", "tonnes_non_recuperees"]].values.tolist()}
 (ROOT / "results/map_agg.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 print(len(deps), "départements,", len(hexes), "hexagones,", round((ROOT / "results/map_agg.json").stat().st_size / 1024), "Ko")
+
+# ------------------------------------------------------------------ onglet Macro : un enregistrement par magasin
+# [lon, lat, hyper, p10, cible B, cible C, index du lieu d'aide OSM le plus proche, dep]
+import costs  # noqa: E402
+
+inB = np.zeros(len(s), int); inB[costs.CIBLES_B] = 1
+inC = np.zeros(len(s), int); inC[costs.CIBLES_C] = 1
+near = BallTree(np.radians(aid[["lat", "lon"]].to_numpy()), metric="haversine").query(np.radians(s[["lat", "lon"]].to_numpy()))[1][:, 0]
+macro = {
+    "stores": [[round(r.lon, 4), round(r.lat, 4), int(r.type == "hypermarche"), round(r.p_isole_10km, 3), int(b), int(c), int(n), r.dep]
+               for r, b, c, n in zip(s.itertuples(), inB, inC, near)],
+    "aid": [[round(r.lon, 4), round(r.lat, 4)] for r in aid.itertuples()],
+    "bassins_C": int(len(costs.TOP_BV)),
+    "bassins_C_par_dep": s[s.bv.isin(costs.TOP_BV)].groupby("dep").bv.nunique().to_dict(),
+    "params": {k: v["central"] for k, v in P.items() if isinstance(v, dict)},
+    "horizon": P["horizon_ans"],
+}
+(ROOT / "results/macro.json").write_text(json.dumps(macro, ensure_ascii=False, separators=(",", ":")))
+print("macro.json :", round((ROOT / "results/macro.json").stat().st_size / 1024), "Ko")

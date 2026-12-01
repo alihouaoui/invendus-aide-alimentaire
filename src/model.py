@@ -80,6 +80,7 @@ if __name__ == "__main__":
     d_true = BallTree(rad(allp), metric="haversine").query(rad(s[lab]))[0][:, 0] * R
     s.loc[lab, "d_vraie"] = d_true
 
+    calib = {}
     rows, scored = [], s[["type", "enseigne", "com", "commune", "dep", "bv", "lon", "lat"]].copy()
     scored["d_osm"] = X.d_osm.round(2)
     cols = list(X.columns)
@@ -97,6 +98,13 @@ if __name__ == "__main__":
             for m, mk in models.items():
                 oof[m][te] = mk().fit(Xl[tr][cols], y[tr]).predict_proba(Xl[te][cols])[:, 1]
         oof["regle_osm"] = Xl.d_osm.to_numpy()
+        # calibration HORS territoire d'entraînement (modèle non pondéré, comme le modèle final)
+        pc = np.zeros(len(y))
+        for test in np.unique(g):
+            tr, te = g != test, g == test
+            pc[te] = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=2000)).fit(Xl[tr][cols], y[tr]).predict_proba(Xl[te][cols])[:, 1]
+        calib[f"{int(T)}km"] = {t: {"predit": round(float(pc[g == t].sum()), 1), "reel": int(y[g == t].sum())} for t in np.unique(g)}
+        calib[f"{int(T)}km"]["total"] = {"predit": round(float(pc.sum()), 1), "reel": int(y.sum())}
         for m, p in oof.items():
             for terr_test in list(np.unique(g)) + ["tous"]:
                 msk = np.ones(len(y), bool) if terr_test == "tous" else g == terr_test
@@ -127,6 +135,8 @@ if __name__ == "__main__":
             (ROOT / "results/coefficients_10km.json").write_text(json.dumps(coef, indent=2))
     scored["territoire_verite"] = s.territoire
     scored["d_vraie"] = s.d_vraie.round(2)
+    (ROOT / "results/calibration.json").write_text(json.dumps(calib, indent=2, ensure_ascii=False))
+    print("calibration hors territoire :", json.dumps(calib["10km"], ensure_ascii=False))
     m = pd.DataFrame(rows)
     m.to_csv(ROOT / "results/metrics_model.csv", index=False)
     scored.to_csv(ROOT / "results/stores_scored.csv", index_label="id")

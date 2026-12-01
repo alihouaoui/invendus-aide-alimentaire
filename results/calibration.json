@@ -1,0 +1,56 @@
+{
+  "5km": {
+    "finistere": {
+      "predit": 38.8,
+      "reel": 30
+    },
+    "isere": {
+      "predit": 52.1,
+      "reel": 39
+    },
+    "occitanie": {
+      "predit": 119.5,
+      "reel": 225
+    },
+    "total": {
+      "predit": 210.4,
+      "reel": 294
+    }
+  },
+  "10km": {
+    "finistere": {
+      "predit": 9.7,
+      "reel": 6
+    },
+    "isere": {
+      "predit": 11.6,
+      "reel": 15
+    },
+    "occitanie": {
+      "predit": 130.5,
+      "reel": 81
+    },
+    "total": {
+      "predit": 151.8,
+      "reel": 102
+    }
+  },
+  "15km": {
+    "finistere": {
+      "predit": 1.4,
+      "reel": 0
+    },
+    "isere": {
+      "predit": 1.2,
+      "reel": 9
+    },
+    "occitanie": {
+      "predit": 112.8,
+      "reel": 20
+    },
+    "total": {
+      "predit": 115.4,
+      "reel": 29
+    }
+  }
+}

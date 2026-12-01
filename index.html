@@ -121,7 +121,7 @@ fetch("results/web_data.json").then(r => r.json()).then(D => {
   const part = S.part_tonnes_perdues_chez_isoles;
   $("tiles").innerHTML = `
     <div class="tile"><div class="big">${fmt(100*v10.osm_brut/nlab)} % → ${fmt(100*v10.vrai/nlab,1)} %</div><div class="lbl">des magasins « isolés » à plus de 10 km : selon OSM, puis en réalité (territoires de vérité)</div></div>
-    <div class="tile"><div class="big">≈ ${fmt(v10.national_modele)}</div><div class="lbl">grandes surfaces réellement isolées en métropole (sur ${fmt(D.stores.hyper.length)}), et non ${fmt(v10.national_osm)} comme le dit OSM</div></div>
+    <div class="tile"><div class="big">${fmt(Math.round(v10.national_modele*D.calibration["10km"].total.reel/D.calibration["10km"].total.predit/10)*10)} à ${fmt(v10.national_modele)}</div><div class="lbl">grandes surfaces réellement isolées en métropole (sur ${fmt(D.stores.hyper.length)}), et non ${fmt(v10.national_osm)} comme le dit OSM</div></div>
     <div class="tile"><div class="big">${fmt(100*(1-part))} %</div><div class="lbl">des invendus non récupérés le sont <b>à moins de 10 km</b> d'une association</div></div>`;
 
   // graphique 1 : barres groupées
@@ -151,7 +151,7 @@ fetch("results/web_data.json").then(r => r.json()).then(D => {
   const L = D.metrics10.find(r => r.modele==="logistique"), R = D.metrics10.find(r => r.modele==="regle_osm");
   const ratio = L.precision_rappel80 / R.precision_rappel80;
   $("hypo").innerHTML = `<b>Hypothèse fixée avant l'entraînement :</b> en territoire jamais vu, le modèle repère les magasins réellement à plus de 10 km avec une AUC ≥ 0,80 <i>et</i> une précision au moins 2 fois meilleure que la règle OSM brute.
-    <p style="margin:10px 0 0">AUC ${fmt(L.auc,2)} <span class="verdict yes">atteint</span> · précision ×${fmt(ratio,1)} au lieu de ×2 <span class="verdict no">non atteint</span> → <b>hypothèse rejetée</b>. Le modèle sert à <b>compter</b> les magasins isolés (il est bien calibré : ${fmt(v10.vrai)} prédits pour ${fmt(v10.vrai)} réels sur les territoires de vérité), pas à désigner un magasin à coup sûr.</p>`;
+    <p style="margin:10px 0 0">AUC ${fmt(L.auc,2)} <span class="verdict yes">atteint</span> · précision ×${fmt(ratio,1)} au lieu de ×2 <span class="verdict no">non atteint</span> → <b>hypothèse rejetée</b>. Le modèle sert à <b>compter</b> les magasins isolés par zone, pas à désigner un magasin à coup sûr. Attention : hors de ses territoires d'apprentissage, il en prédit ${fmt(D.calibration["10km"].total.predit)} pour ${fmt(D.calibration["10km"].total.reel)} réels (+50 %) ; l'estimation nationale est donc une fourchette.</p>`;
   const names = {regle_osm:"Règle OSM brute (méthode de départ)", logistique:"Notre modèle (régression logistique)", boosting:"Gradient boosting"};
   $("tmetrics").innerHTML = `<tr><th>Méthode, seuil 10 km</th><th class="n">AUC</th><th class="n">Signalés pour 80 % des isolés</th><th class="n">Précision</th></tr>` +
     ["regle_osm","logistique","boosting"].map(k => { const r = D.metrics10.find(x => x.modele===k);

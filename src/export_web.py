@@ -40,6 +40,7 @@ data = {
     "metrics10_terr": m[(m.seuil_km == 10)].fillna("").to_dict("records"),
     "summary": summary,
     "audit": audit,
+    "calibration": json.loads((ROOT / "results/calibration.json").read_text()),
     "zones": [dict(bassin=r.bassin, dep=r.dep, magasins=int(r.magasins), tonnes=round(r.tonnes_non_recuperees),
                    isoles=round(r.isoles_attendus, 1), pauvrete=r.taux_pauvrete) for r in zones.itertuples()],
     "isoles": [dict(commune=r.commune, dep=r.dep, type=r.type, p=round(r.p, 2), d_osm=round(r.d_osm, 1)) for r in iso.itertuples()],

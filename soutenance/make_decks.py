@@ -40,6 +40,8 @@ O, MC = S["options"], S["monte_carlo"]
 t_perdu = O["A"]["tonnes_non_recuperees_an"]
 repas_perdus = t_perdu * 1000 * P["repas_par_kg"]["central"]
 m10 = M[(M.seuil_km == 10) & (M.territoire_test == "tous")].set_index("modele")
+CAL = json.loads((ROOT / "results/calibration.json").read_text())["10km"]
+iso_corr = round(iso_nat * CAL["total"]["reel"] / CAL["total"]["predit"], -1)
 auc, prec_l, prec_o = m10.loc["logistique", "auc"], m10.loc["logistique", "precision_rappel80"], m10.loc["regle_osm", "precision_rappel80"]
 
 
@@ -196,9 +198,21 @@ s = d.slide("Verdict", "Hypothèse rejetée : on sait compter, pas désigner",
             "Selon la règle fixée à l'avance, on ne cible pas magasin par magasin. La calibration permet de compter par zone.")
 d.big(s, .6, 1.9, 3.9, fr(auc, 2), "AUC en territoire jamais vu : objectif ≥ 0,80 atteint", GREEN)
 d.big(s, 4.7, 1.9, 3.9, f"×{fr(prec_l / prec_o, 1)}", f"précision vs règle OSM ({fr(100 * prec_l)} % contre {fr(100 * prec_o)} %) : objectif ×2 non atteint", RED)
-d.big(s, 8.8, 1.9, 3.9, f"≈ {fr(iso_nat)}", f"magasins réellement isolés en métropole (OSM brut : {fr(osm_nat)})", ACC)
-d.txt(s, .6, 5.2, 12, 1.4, [f"Calibration : {vrai10} isolés prédits pour {vrai10} réels sur les territoires de vérité.",
-                            "Le gradient boosting ne fait pas mieux : avec une centaine de cas positifs, la régression logistique suffit."], 16, INK2)
+d.big(s, 8.8, 1.9, 3.9, f"{fr(iso_corr)} à {fr(iso_nat)}", f"magasins réellement isolés en métropole (OSM brut : {fr(osm_nat)})", ACC, 40)
+d.txt(s, .6, 5.2, 12, 1.4, [f"Hors territoire d'apprentissage, le modèle prédit {fr(CAL['total']['predit'])} isolés pour {CAL['total']['reel']} réels (+50 %) : l'estimation nationale est une fourchette.",
+                            "Même la borne haute reste 6 fois sous la règle OSM : la conclusion « l'isolement est rare » tient."], 16, INK2)
+
+s = d.slide("Limites du modèle", "Ce que le modèle ne sait pas faire",
+            "Demandé par l'encadrant : dire clairement les limites du modèle. Chaque limite a une conséquence sur l'usage qu'on en fait.")
+d.table(s, [["Limite", "Chiffre", "Conséquence"],
+            ["Précision faible au magasin près", f"{fr(100 * prec_l)} % à 80 % de rappel", "on compte par zone, on ne désigne pas"],
+            ["Calibration hors territoire", f"{fr(CAL['total']['predit'])} prédits / {CAL['total']['reel']} réels", "fourchette nationale, pas un point"],
+            ["Peu d'exemples pour apprendre", f"{vrai10} isolés, 3 territoires", "modèle simple ; boosting instable"],
+            ["Vérité terrain imparfaite", "annuaires incomplets, Occitanie 2021", "isolement réel = borne haute"],
+            ["Territoires absents", "montagne, Île-de-France, Corse", "à valider ailleurs avant usage"],
+            ["Ne prédit pas les dons", "distance seulement", "tonnes = calcul à hypothèses"],
+            ["Meilleure méthode selon le seuil", "5 km boosting, 15 km règle OSM", "seuil de 10 km fixé avant les tests"]],
+        .6, 1.9, [4.0, 3.9, 4.2], 14)
 
 s = d.slide("Croisement", f"{fr(pct_proche)} % des invendus perdus le sont près d'une association",
             "Tonnes : 7,3 t/an par supermarché, 25 par hypermarché ; 24 % récupérés près d'une association, 5 % si isolé.")
@@ -228,6 +242,14 @@ d.bullets(s, ["Taux récupéré aujourd'hui : si c'est déjà 50 %, il reste peu
               "Valeur d'un kilo récupéré",
               "→ ce sont exactement les mesures d'un pilote"], 8.4, 2.0, 4.5, 4.5, 17)
 
+s = d.slide("Cas pratique macro", "Même endroit, trois décisions : les flux changent",
+            "Démo en direct : onglet « Macro » de carte.html. Liens : carte.html?onglet=macro&opt=C&dep=59 et ?onglet=macro&opt=B&dep=23. "
+            "Le bouton « Jouer les 36 mois » anime le gain cumulé des trois options.")
+d.image(s, ROOT / "soutenance/macro_C_nord.png", .5, 1.8, h=4.9)
+d.image(s, ROOT / "soutenance/macro_B_creuse_carte.png", 7.3, 1.8, h=3.6)
+d.txt(s, 7.3, 5.5, 5.6, 1.4, ["Nord, option C : 252 magasins couverts, +1 130 t/an, +706 k€ sur 3 ans.",
+                              "Creuse, option B : 2 magasins isolés ciblés, 11 t en plus sur 3 ans pour −72 k€ : les camions coûtent plus que la nourriture récupérée."], 14, INK2)
+
 s = d.slide("Recommandation", "Abandonner B, tester C dans 3 bassins pendant 6 mois",
             "Pilote : un grand bassin (Lille ou Marseille), un moyen (Rouen ou Caen), un rural, pour ne pas délaisser les zones rurales.")
 d.bullets(s, ["Pilote : 3 bassins de vie, mesure des tonnes données magasin par magasin, avant et pendant",
@@ -238,7 +260,7 @@ d.bullets(s, ["Pilote : 3 bassins de vie, mesure des tonnes données magasin par
               "  au moins 80 % des denrées en plus distribuées avant leur date limite",
               "Conformité : aucune donnée personnelle ; OSM sous ODbL (attribution) ; un magasin isolé n'est pas en infraction"], size=18)
 
-s = d.slide("Limites", "Ce que nos chiffres ne disent pas", "Être explicite sur les limites rend la recommandation plus solide.")
+s = d.slide("Limites des données et du chiffrage", "Ce que nos chiffres ne disent pas", "Être explicite sur les limites rend la recommandation plus solide.")
 d.bullets(s, ["Aucune mesure publique des dons par magasin : tonnes estimées, fourchettes larges",
               "Annuaires officiels incomplets et datés (Occitanie 2021) : l'isolement réel est une borne haute",
               "Appris sur 3 territoires (15 départements), appliqué à toute la métropole",
@@ -266,7 +288,7 @@ g.image(s, FIG / "occitanie_public.png", .5, 2.2, w=7.6)
 occ = ST[ST.territoire_verite == "occitanie"]
 g.bullets(s, [f"En Occitanie, une carte en ligne laisse croire que {fr(100 * (occ.d_osm > 10).mean())} % des magasins sont loin de toute association",
               f"Avec la liste officielle, ils ne sont que {fr(100 * (occ.d_vraie > 10).mean(), 1)} %",
-              f"Dans toute la France : environ {fr(iso_nat)} magasins vraiment isolés sur {fr(len(ST))}"], 8.4, 2.2, 4.5, 4.4, 17)
+              f"Dans toute la France : entre {fr(iso_corr)} et {fr(iso_nat)} magasins vraiment isolés sur {fr(len(ST))}"], 8.4, 2.2, 4.5, 4.4, 17)
 # titre plus simple : remplacer la formule mathématique par une phrase
 s.shapes[1].text_frame.paragraphs[0].runs[0].text = f"« Les magasins sont trop loin des associations » : en réalité, rarement"
 
@@ -287,6 +309,13 @@ g.table(s, [["Choix sur 3 ans", "Nourriture en plus", "Bilan"],
          .6, 2.0, [6.4, 2.8, 2.6], 18)
 g.txt(s, .6, 4.4, 12, 2, [f"Équiper les associations rapporte plus dans {fr(100 * MC['P(C>0)'])} % de nos scénarios.",
                           "Mais le chiffre est très incertain : on ne sait pas combien les associations récupèrent déjà."], 19, INK2)
+
+s = g.slide("Exemple concret", "Dans le Nord, équiper les associations change tout",
+            "Démo : carte.html, onglet Macro, option C, département du Nord. Les traits bleus animés montrent la nourriture qui part vers les associations.")
+g.image(s, ROOT / "soutenance/macro_C_nord_carte.png", .5, 1.8, h=4.9)
+g.bullets(s, ["Chaque trait bleu : de la nourriture qui va d'un magasin vers une association",
+              "En 3 ans : environ 3 400 tonnes en plus, soit près de 7 millions de repas",
+              "Des camions vers les magasins isolés n'apporteraient rien ici : il n'y en a presque pas"], 7.2, 2.0, 5.7, 4.5, 18)
 
 s = g.slide("Notre conseil", "Essayer dans 3 territoires pendant 6 mois, puis décider",
             "On décide maintenant des conditions de réussite, pour ne pas les adapter après coup.")

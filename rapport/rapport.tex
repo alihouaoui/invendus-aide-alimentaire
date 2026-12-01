@@ -33,7 +33,7 @@
 \section*{Résumé pour l'équipe}
 \begin{itemize}
 \item \textbf{La méthode « carte des déserts » ne marche pas.} Repérer avec OpenStreetMap (OSM) les magasins éloignés de toute association signale \textbf{\facteurOSM{} fois trop} de magasins isolés : sur les \nVerite{} magasins des trois territoires dotés d'un annuaire officiel, OSM en dit \osmDixVerite{} à plus de 10\,km, il n'y en a que \vraiDixVerite{}.
-\item \textbf{Peu de magasins sont vraiment isolés} : environ \textbf{\isolesNat{} grandes surfaces sur \nMagasins{}} sont à plus de 10\,km d'un point d'aide (OSM brut : \isolesOSMNat{}).
+\item \textbf{Peu de magasins sont vraiment isolés} : entre \textbf{\isolesNatCorr{} et \isolesNat{} grandes surfaces sur \nMagasins{}} sont à plus de 10\,km d'un point d'aide (OSM brut : \isolesOSMNat{}).
 \item \textbf{\pctPerduProche\,\% des invendus non récupérés le sont à moins de 10\,km d'une association.} Le frein est la capacité de ramasse (froid, bénévoles, véhicules), pas la géographie.
 \item \textbf{Hypothèse rejetée} : le modèle atteint une AUC de \aucLog{} en territoire jamais vu (objectif $\geq 0{,}80$ atteint), mais sa précision n'est que \ratioPrec{} fois celle de la règle OSM (objectif : 2 fois).
 \item \textbf{Décision} : renoncer aux tournées vers les magasins isolés (B, \netB\M{} sur 3 ans) ; tester le renforcement de capacité (C, +\netC\M{}, rentable dans \pC\,\% des scénarios) dans \textbf{3 bassins pilotes} avant de l'étendre.
@@ -171,7 +171,9 @@ Distance OSM au 1\textsuperscript{er} et au 3\textsuperscript{e} point le plus p
 
 \textbf{Verdict.} AUC \aucLog{} : objectif atteint. Précision \precLog\,\% contre \precOSM\,\% pour la règle OSM, soit $\times$\ratioPrec{} au lieu de $\times 2$ : \textbf{objectif non atteint, hypothèse rejetée}. Selon la règle fixée à l'avance, le modèle sert à \textbf{compter} les magasins isolés par zone, pas à désigner un magasin à coup sûr. Le gradient boosting, plus complexe, ne fait pas mieux : avec une centaine d'exemples positifs, la régression logistique suffit.
 
-\textbf{Calibration.} Le modèle final (sans pondération des classes) prédit \vraiDixVerite{} magasins isolés sur les territoires de vérité, pour \vraiDixVerite{} réels. Appliqué à toute la métropole, il en attend \textbf{\isolesNat} à 10\,km et \isolesNatQuinze{} à 15\,km (OSM brut : \isolesOSMNat{} et \isolesOSMNatQuinze{}).
+\textbf{Calibration hors territoire.} Une régression logistique reproduit toujours exactement la moyenne de ses données d'entraînement : vérifier le comptage sur les territoires d'apprentissage ne prouve rien. Mesurée sur le territoire laissé de côté, la somme des probabilités donne \textbf{\calPred{} magasins isolés prédits pour \calReel{} réels} (Occitanie : \calPredOcc{} pour \calReelOcc{}). Le modèle \textbf{surestime d'environ 50\,\%} hors de ses territoires d'apprentissage.
+
+\textbf{Estimation nationale.} Appliqué à toute la métropole, le modèle final attend \isolesNat{} magasins isolés à 10\,km ; corrigé de la surestimation mesurée, on obtient environ \isolesNatCorr{}. Nous retenons donc \textbf{entre \isolesNatCorr{} et \isolesNat{}}, contre \isolesOSMNat{} pour la règle OSM brute : la conclusion (l'isolement est rare) tient dans les deux cas.
 
 \begin{table}[H]\centering\small
 \input{tables/coefficients.tex}
@@ -182,6 +184,17 @@ Distance OSM au 1\textsuperscript{er} et au 3\textsuperscript{e} point le plus p
 \includegraphics[width=\linewidth]{figures/carte_france.pdf}
 \caption{À gauche, probabilité d'isolement estimée pour les \nMagasins{} grandes surfaces. À droite, les lieux d'aide connus : OSM est clairsemé, les annuaires officiels ne couvrent que trois territoires. La carte interactive (\texttt{carte.html}) permet d'explorer magasin par magasin.}
 \end{figure}
+
+\subsection{Limites du modèle}
+\begin{enumerate}
+\item \textbf{Précision faible au magasin près} : \precLog\,\% des magasins signalés sont réellement isolés quand on veut en retrouver 80\,\%. Le modèle ne sert pas à désigner un magasin ; il sert à compter par zone. C'est pourquoi l'hypothèse est rejetée.
+\item \textbf{Calibration imparfaite hors territoire} : +50\,\% de magasins isolés prédits (\calPred{} pour \calReel{}). L'estimation nationale est une fourchette, pas un point.
+\item \textbf{Peu d'exemples} : \vraiDixVerite{} magasins isolés seulement pour apprendre, sur 3 territoires (15 départements). Un modèle plus riche (gradient boosting) n'apporte rien et devient instable (AUC 0,64 à 15\,km).
+\item \textbf{Vérité terrain elle-même imparfaite} : annuaires incomplets et datés (Occitanie 2021). Un magasin « isolé » dans nos données peut avoir une association non recensée à côté.
+\item \textbf{Territoires non représentés} : ni montagne, ni Île-de-France, ni Corse dans l'apprentissage. Or la qualité d'OSM varie selon les régions (plus de contributeurs en ville), ce qui change la relation que le modèle a apprise.
+\item \textbf{Ce que le modèle ignore} : distance par la route, horaires et capacité des associations, type de denrées. Il prédit la proximité, \textbf{pas les dons} : les tonnes viennent d'un calcul à hypothèses, pas du modèle.
+\item \textbf{Le meilleur modèle dépend du seuil} : à 5\,km le gradient boosting est meilleur, à 15\,km la règle OSM a la meilleure AUC (sur 29 cas seulement). Le seuil de 10\,km a été fixé avant les tests pour éviter de choisir le seuil qui avantage notre modèle.
+\end{enumerate}
 
 %=====================================================================
 \section{Options chiffrées}
